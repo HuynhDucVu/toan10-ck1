@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề số 41 – Môn: TOÁN</title>
+<!-- Tạo bởi De2HTML (bộ Macro tikz – Huỳnh Đức Vũ) -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEnvironments: true,
+    macros: {"LL":"\\Leftrightarrow","N":"\\mathbb{N}","Q":"\\mathbb{Q}","R":"\\mathbb{R}","Z":"\\mathbb{Z}","heva":["\\left\\{\\begin{aligned}#1\\end{aligned}\\right.",1],"hoac":["\\left[\\begin{aligned}#1\\end{aligned}\\right.",1],"mathscr":["\\mathcal{#1}",1],"tron":"\\circ"}
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-light: #eff6ff;
+    --primary-border: #bfdbfe;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --success-border: #86efac;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --danger-border: #fca5a5;
+    --warning: #b45309;
+    --warning-bg: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 84px;
+  }
+  /* Top Sticky Control Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15,23,42,0.06);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1rem;
+  }
+  .badge-code {
+    background: var(--primary);
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+  .hud {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hud-pill {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .timer-warn {
+    color: var(--danger);
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+  }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid #cbd5e1;
+  }
+  .btn-outline:hover { background: #f8fafc; }
+  .btn-sol {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    padding: 6px 12px;
+    font-size: 0.86rem;
+    margin-top: 10px;
+  }
+  .btn-sol:hover { background: #dbeafe; }
+
+  /* Layout */
+  .container {
+    max-width: 1120px;
+    margin: 18px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .container { grid-template-columns: 1fr; }
+    .sidebar { order: -1; position: static !important; }
+  }
+
+  /* Exam Header Card */
+  .exam-header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+  }
+  .header-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 16px;
+    text-align: center;
+    border-bottom: 1px dashed #cbd5e1;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 640px) {
+    .header-grid { grid-template-columns: 1fr; text-align: center; }
+  }
+  .student-inputs {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .student-inputs input {
+    flex: 1;
+    min-width: 180px;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+
+  /* Result Banner */
+  .result-banner {
+    display: none;
+    background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+    border: 2px solid #93c5fd;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+  }
+  .result-banner.show { display: block; }
+  .score-big {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .score-breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .breakdown-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+
+  /* Section Titles */
+  .section-header {
+    background: #1e293b;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    margin: 22px 0 14px 0;
+  }
+  .section-header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .section-header p {
+    margin: 4px 0 0 0;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+  }
+
+  /* Question Cards */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.03);
+    scroll-margin-top: 78px;
+  }
+  .q-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .q-num {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.02rem;
+  }
+  .q-status {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    display: none;
+  }
+  .q-status.show { display: inline-block; }
+  .st-ok { background: var(--success-bg); color: var(--success); }
+  .st-part { background: var(--warning-bg); color: var(--warning); }
+  .st-err { background: var(--danger-bg); color: var(--danger); }
+
+  .q-body-flex {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .q-stem {
+    flex: 1;
+    min-width: 0;
+  }
+  .q-fig {
+    flex-shrink: 0;
+    max-width: 260px;
+    text-align: center;
+  }
+  @media (max-width: 680px) {
+    .q-body-flex { flex-direction: column; }
+    .q-fig { max-width: 100%; align-self: center; }
+  }
+  .fig {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+  .center-block {
+    text-align: center;
+    margin: 10px 0;
+    overflow-x: auto;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 10px 0;
+  }
+  .exam-table {
+    border-collapse: collapse;
+    margin: 0 auto;
+    font-size: 0.94rem;
+  }
+  .exam-table th, .exam-table td {
+    border: 1px solid #94a3b8;
+    padding: 6px 12px;
+    text-align: center;
+  }
+  .exam-table th {
+    background: #f1f5f9;
+    font-weight: 600;
+  }
+
+  /* MC Options */
+  .mc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (max-width: 600px) {
+    .mc-grid { grid-template-columns: 1fr; }
+  }
+  .mc-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    background: #fff;
+  }
+  .mc-opt:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .mc-opt input { display: none; }
+  .opt-letter {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 700;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .mc-opt.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .mc-opt.selected .opt-letter {
+    background: var(--primary);
+    color: #fff;
+  }
+  .mc-opt.correct {
+    border-color: var(--success-border) !important;
+    background: var(--success-bg) !important;
+  }
+  .mc-opt.correct .opt-letter {
+    background: var(--success) !important;
+    color: #fff !important;
+  }
+  .mc-opt.wrong {
+    border-color: var(--danger-border) !important;
+    background: var(--danger-bg) !important;
+  }
+  .mc-opt.wrong .opt-letter {
+    background: var(--danger) !important;
+    color: #fff !important;
+  }
+
+  /* TF Table */
+  .tf-list {
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .tf-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+  }
+  .tf-row:last-child { border-bottom: none; }
+  .tf-row.tf-correct { background: var(--success-bg); }
+  .tf-row.tf-wrong { background: var(--danger-bg); }
+  .tf-statement {
+    flex: 1;
+    min-width: 0;
+  }
+  .tf-btns {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .tf-btn {
+    padding: 5px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .tf-btn.active-true {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .tf-btn.active-false {
+    background: #334155;
+    color: #fff;
+    border-color: #334155;
+  }
+  .tf-ans-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+  }
+
+  /* Short Answer */
+  .sa-box {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sa-input {
+    width: 220px;
+    padding: 9px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .sa-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  .sa-input.sa-correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: var(--success);
+  }
+  .sa-input.sa-wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+  .sa-feedback {
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  /* Solution Drawer */
+  .sol-box {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    overflow-x: auto;
+  }
+  .sol-box.open { display: block; }
+  .sol-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .tf-sol-item {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .tf-sol-label {
+    font-weight: 700;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+  .sol-list {
+    margin: 6px 0;
+    padding-left: 20px;
+  }
+
+  /* Sidebar Navigator */
+  .sidebar {
+    position: sticky;
+    top: 74px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+  }
+  .nav-group-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 10px 0 6px 0;
+    text-transform: uppercase;
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .nav-dot {
+    padding: 6px 0;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+  }
+  .nav-dot.done {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .nav-dot.res-ok {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+  }
+  .nav-dot.res-part {
+    background: var(--warning-bg);
+    border-color: var(--warning);
+    color: var(--warning);
+  }
+  .nav-dot.res-err {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+  /* ---- Bổ sung của De2HTML ---- */
+  .enum-list { margin: 6px 0; }
+  .enum-item { display: flex; gap: 8px; margin: 4px 0; }
+  .enum-lb { font-weight: 700; flex-shrink: 0; }
+  .fig-err { display:inline-block; padding:10px 16px; border:1px dashed #94a3b8; color:#64748b; border-radius:8px; font-size:.9rem; }
+  .tbox { border:1px solid #334155; padding:0 4px; }
+  .minipage { display:inline-block; vertical-align:top; }
+  .align-left { text-align:left; } .align-right { text-align:right; }
+  .sub-title { font-weight:700; margin:8px 0; }
+  .lb-true { color: var(--success); } .lb-false { color: var(--danger); }
+  .back-link { color: var(--primary); text-decoration:none; font-size:.9rem; font-weight:600; }
+  .essay-box { width:100%; min-height:90px; margin-top:10px; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:10px; font:inherit; resize:vertical; }
+  .key-wrap { margin-top:14px; overflow-x:auto; }
+  .key-table { border-collapse:collapse; font-size:.88rem; background:#fff; }
+  .key-table th, .key-table td { border:1px solid #cbd5e1; padding:4px 9px; text-align:center; }
+  .key-table th { background:#f1f5f9; }
+  .key-ok { color: var(--success); font-weight:700; } .key-err { color: var(--danger); font-weight:700; }
+  .tool-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  @media print { .topbar, .sidebar, .btn { display:none !important; } .container { display:block; } .sol-box { display:block !important; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <a class="back-link" href="index.html" title="Danh sách đề">☰</a>
+      <span id="brandText"></span>
+      <span class="badge-code" id="badgeCode"></span>
+    </div>
+    <div class="hud">
+      <div class="hud-pill">Đã làm: <span id="doneCount">0</span>/<span id="totalCount">0</span></div>
+      <div class="hud-pill" id="timerPill">⏱ <span id="timerText">00:00</span></div>
+      <button class="btn btn-primary" id="submitBtn" onclick="submitExam()">Nộp bài</button>
+      <button class="btn btn-outline" id="resetBtn" onclick="resetExam()" style="display:none;">Làm lại đề</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <main id="examMain">
+    <div class="exam-header">
+      <div class="header-grid">
+        <div>
+          <div id="hdrOrg" style="font-weight:600;"></div>
+          <div id="hdrSchool" style="font-weight:700; text-decoration:underline;"></div>
+          <div id="hdrCount" style="font-size:0.88rem; color:var(--muted); margin-top:4px;"></div>
+        </div>
+        <div>
+          <div id="hdrTitle" style="font-weight:700;"></div>
+          <div id="hdrSubject" style="font-weight:700;"></div>
+          <div id="hdrDate" style="font-weight:600;"></div>
+          <div id="hdrTime" style="font-size:0.88rem; font-style:italic;"></div>
+        </div>
+      </div>
+      <div class="student-inputs">
+        <input type="text" id="studentName" placeholder="Nhập họ và tên học sinh..." oninput="saveState()">
+        <input type="text" id="studentId" placeholder="Số báo danh / Lớp..." oninput="saveState()">
+      </div>
+    </div>
+
+    <div class="result-banner" id="resultBanner">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div style="font-size:0.9rem; font-weight:700; color:var(--muted);">KẾT QUẢ BÀI LÀM <span id="resultWho"></span></div>
+          <div class="score-big" id="totalScoreText"></div>
+          <div id="essayNote" style="font-size:.88rem; color:var(--warning); font-weight:600;"></div>
+        </div>
+        <div id="timeSpentText" style="font-weight:600; color:var(--muted);"></div>
+      </div>
+      <div class="score-breakdown" id="scoreBreakdown"></div>
+      <div class="tool-row">
+        <button class="btn btn-sol" style="margin-top:0" onclick="toggleAllSol()">📖 Hiện / ẩn tất cả lời giải</button>
+        <button class="btn btn-sol" style="margin-top:0" onclick="toggleKey()">🔑 Bảng đáp án</button>
+        <button class="btn btn-sol" style="margin-top:0" onclick="window.print()">🖨 In bài làm</button>
+      </div>
+      <div class="key-wrap" id="keyWrap" style="display:none;"></div>
+    </div>
+
+    <div id="questionsRoot"></div>
+  </main>
+
+  <aside class="sidebar">
+    <div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">Danh sách câu hỏi</div>
+    <div style="font-size:0.82rem; color:var(--muted);">Bấm vào số câu để di chuyển nhanh</div>
+    <div id="navRoot"></div>
+  </aside>
+</div>
+
+<script>
+const EXAM_DATA = {"meta":{"code":"","date":"","deso":41,"duration":90,"file":"De-so-41.html","name":"Đề số 41","ord":41,"org":"","school":"","source":"deso-ad6d1f81914951475aeef31b746d50bb","subject":"Môn: TOÁN","title":""},"scoring":{"mc":0.25,"sa":0.5,"tf":[0,0.1,0.25,0.5,1]},"options":{"autosave":true,"solAfterSubmit":true},"part1":[{"stem":"Trong số các câu sau, câu nào là mệnh đề?","fig":"","options":["Thời tiết hôm nay thật đẹp!","Các bạn có làm được bài kiểm tra này không?","Số $15$ chia hết cho $2$","Chúc các bạn đạt điểm như mong đợi!"],"answer":2,"solution":"Các câu A, D là câu cảm thán, câu B là câu hỏi nên không phải mệnh đề. Câu C là câu khẳng định có tính sai (mệnh đề sai)."},{"stem":"Cho $A=(-3;4)$, $B=[2;7]$. Hãy chọn phương án đúng.","fig":"","options":["$A\\cap B=(2;4)$","$A\\cap B=(-3;7]$","$A\\cap B=(-3;7)$","$A\\cap B=[2;4)$"],"answer":3,"solution":"$A\\cap B=\\{x\\mid -3&lt;x&lt;4\\text{ và }2\\le x\\le 7\\}=[2;4)$."},{"stem":"Trong các hệ sau, hệ nào không phải là hệ bất phương trình bậc nhất hai ẩn?","fig":"","options":["$\\begin{cases}x+y&gt;0 \\\\x&gt;1\\end{cases}$","$\\begin{cases}x+y=-2 \\\\x-y=5\\end{cases}$","$\\begin{cases}2 x+3 y&gt;10 \\\\ x-4 y&lt;1\\end{cases}$","$\\begin{cases}y&gt;0 \\\\ x-4 \\leq 1\\end{cases}$"],"answer":1,"solution":"Hệ $\\begin{cases}x+y=-2\\\\ x-y=5\\end{cases}$ chỉ gồm các phương trình nên không phải hệ bất phương trình bậc nhất hai ẩn; các hệ còn lại gồm các bất phương trình bậc nhất hai ẩn."},{"stem":"$\\tan 150^\\circ$ bằng","fig":"","options":["$-\\sqrt{3}$","$\\sqrt{3}$","$-\\dfrac{\\sqrt{3}}{3}$","$\\dfrac{\\sqrt{3}}{3}$"],"answer":2,"solution":"$\\tan 150^\\circ=-\\tan 30^\\circ=-\\dfrac{\\sqrt{3}}{3}$."},{"stem":"Cho tam giác $ABC$ có $AB=6 \\mathrm{~cm}$; $AC=9 \\mathrm{~cm}$; $\\widehat{BAC}=60^{\\circ}$. Diện tích tam giác $ABC$ là","fig":"","options":["$S=\\dfrac{27 \\sqrt{3}}{2} \\mathrm{~cm}^2$","$S=\\dfrac{27}{2} \\mathrm{~cm}^2$","$S=\\dfrac{27 \\sqrt{3}}{4} \\mathrm{~cm}^2$","$S=\\dfrac{27}{4} \\mathrm{~cm}^2$"],"answer":0,"solution":"Ta có $S_{\\triangle ABC}=\\dfrac{1}{2} \\cdot A C \\cdot A B \\cdot \\sin \\widehat{B A C}=\\dfrac{1}{2} \\cdot 6 \\cdot 9 \\cdot \\dfrac{\\sqrt{3}}{2}=\\dfrac{27 \\sqrt{3}}{2} \\mathrm{~cm}^2$."},{"stem":"Cho lục giác đều $ABCDEF$ tâm $O$ (như hình vẽ). Vectơ $\\overrightarrow{AF}$ cùng hướng với vectơ nào trong các vectơ sau?","fig":"<img class='fig' alt='Hình vẽ' src='data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjwhLS0gVGhpcyBmaWxlIHdhcyBnZW5lcmF0ZWQgYnkgZHZpc3ZnbSAyLjYuMyAtLT4NCjxzdmcgdmVyc2lvbj0nMS4xJyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHhtbG5zOnhsaW5rPSdodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rJyB3aWR0aD0nODUuOTcxMjQ4cHQnIGhlaWdodD0nNzQuOTMyMDE1cHQnIHZpZXdCb3g9Jy03MC4wMDc0NzYgLTgyLjU2Mzc2NiA4NS45NzEyNDggNzQuOTMyMDE1Jz4NCjxkZWZzPg0KPHBhdGggaWQ9J2cyLTY1JyBkPSdNMS40NzQ0NzEgLTAuOTQ4NDQzQzEuMTA3ODQ2IC0wLjM2NjYyNSAwLjc4MTA3MSAtMC4yODY5MjQgMC40OTQxNDcgLTAuMjYzMDE0QzAuNDE0NDQ2IC0wLjI1NTA0NCAwLjMxODgwNCAtMC4yNDcwNzMgMC4zMTg4MDQgLTAuMTExNTgyQzAuMzE4ODA0IC0wLjA4NzY3MSAwLjMzNDc0NSAwIDAuNDMwMzg2IDBDMC41MDIxMTcgMCAwLjU0OTkzOCAtMC4wMjM5MSAxLjEwNzg0NiAtMC4wMjM5MUMxLjY0OTgxMyAtMC4wMjM5MSAxLjgzMzEyNiAwIDEuODcyOTc2IDBTMi4wMzIzNzkgMCAyLjAzMjM3OSAtMC4xNTE0MzJDMi4wMzIzNzkgLTAuMjU1MDQ0IDEuOTI4NzY3IC0wLjI2MzAxNCAxLjg4ODkxNyAtMC4yNjMwMTRDMS43MjE1NDQgLTAuMjcwOTg0IDEuNTU0MTcyIC0wLjMzNDc0NSAxLjU1NDE3MiAtMC41MTAwODdDMS41NTQxNzIgLTAuNjI5NjM5IDEuNjE3OTMzIC0wLjczMzI1IDEuNzY5MzY1IC0wLjk2NDM4NEwyLjMxMTMzMyAtMS44NDEwOTZINC40OTUxNDNMNC42NjI1MTYgLTAuNDk0MTQ3QzQuNjYyNTE2IC0wLjM4MjU2NSA0LjUxOTA1NCAtMC4yNjMwMTQgNC4xNDQ0NTggLTAuMjYzMDE0QzQuMDI0OTA3IC0wLjI2MzAxNCAzLjkyMTI5NSAtMC4yNjMwMTQgMy45MjEyOTUgLTAuMTExNTgyQzMuOTIxMjk1IC0wLjEwMzYxMSAzLjkyOTI2NSAwIDQuMDU2Nzg3IDBDNC4xMzY0ODggMCA0LjQzOTM1MiAtMC4wMTU5NCA0LjUxMTA4MyAtMC4wMjM5MUg1LjAxMzJDNS43MzA1MTEgLTAuMDIzOTEgNS44NjYwMDIgMCA1LjkyOTc2MyAwQzUuOTYxNjQ0IDAgNi4wODkxNjYgMCA2LjA4OTE2NiAtMC4xNTE0MzJDNi4wODkxNjYgLTAuMjYzMDE0IDUuOTg1NTU0IC0wLjI2MzAxNCA1Ljg1ODAzMiAtMC4yNjMwMTRDNS40MTk2NzYgLTAuMjYzMDE0IDUuNDExNzA2IC0wLjMzNDc0NSA1LjM4Nzc5NiAtMC41MzM5OThMNC43NTgxNTcgLTUuNDU5NTI3QzQuNzM0MjQ3IC01LjYzNDg2OSA0LjcyNjI3NiAtNS42OTA2NiA0LjU5MDc4NSAtNS42OTA2NkM0LjQ0NzMyMyAtNS42OTA2NiA0LjM5OTUwMiAtNS42MTA5NTkgNC4zNTE2ODEgLTUuNTMxMjU4TDEuNDc0NDcxIC0wLjk0ODQ0M1pNMi40Nzg3MDUgLTIuMTA0MTFMNC4xMjg1MTggLTQuNzI2Mjc2TDQuNDYzMjYzIC0yLjEwNDExSDIuNDc4NzA1WicvPg0KPHBhdGggaWQ9J2cyLTY2JyBkPSdNMS4zNDY5NDkgLTAuNjI5NjM5QzEuMjc1MjE4IC0wLjMyNjc3NSAxLjI1OTI3OCAtMC4yNjMwMTQgMC42Njk0ODkgLTAuMjYzMDE0QzAuNTE4MDU3IC0wLjI2MzAxNCAwLjQyMjQxNiAtMC4yNjMwMTQgMC40MjI0MTYgLTAuMTExNTgyQzAuNDIyNDE2IDAgMC41MjYwMjcgMCAwLjY2MTUxOSAwSDMuNjE4NDMxQzQuOTMzNDk5IDAgNS45MTM4MjMgLTAuOTMyNTAzIDUuOTEzODIzIC0xLjcwNTYwNEM1LjkxMzgyMyAtMi4yODc0MjIgNS40MTE3MDYgLTIuNzU3NjU5IDQuNjE0Njk1IC0yLjg0NTMzQzUuNTM5MjI4IC0zLjAyMDY3MiA2LjMzNjIzOSAtMy42MjY0MDEgNi4zMzYyMzkgLTQuMzI3NzcxQzYuMzM2MjM5IC00LjkyNTUyOSA1Ljc1NDQyMSAtNS40NDM1ODcgNC43NTAxODcgLTUuNDQzNTg3SDEuOTY4NjE4QzEuODI1MTU2IC01LjQ0MzU4NyAxLjcyMTU0NCAtNS40NDM1ODcgMS43MjE1NDQgLTUuMjkyMTU0QzEuNzIxNTQ0IC01LjE4MDU3MyAxLjgxNzE4NiAtNS4xODA1NzMgMS45NTI2NzcgLTUuMTgwNTczQzIuMjE1NjkxIC01LjE4MDU3MyAyLjQ0NjgyNCAtNS4xODA1NzMgMi40NDY4MjQgLTUuMDUzMDUxQzIuNDQ2ODI0IC01LjAyMTE3MSAyLjQzODg1NCAtNS4wMTMyIDIuNDE0OTQ0IC00LjkwOTU4OUwxLjM0Njk0OSAtMC42Mjk2MzlaTTIuNTkwMjg2IC0yLjk0MDk3MUwzLjA3NjQ2MyAtNC44ODU2NzlDMy4xNDgxOTQgLTUuMTU2NjYzIDMuMTU2MTY0IC01LjE4MDU3MyAzLjQ4MjkzOSAtNS4xODA1NzNINC42MzA2MzVDNS40MTE3MDYgLTUuMTgwNTczIDUuNTg3MDQ5IC00LjY3MDQ4NiA1LjU4NzA0OSAtNC4zNDM3MTFDNS41ODcwNDkgLTMuNjY2MjUyIDQuODYxNzY4IC0yLjk0MDk3MSAzLjg0MTU5NCAtMi45NDA5NzFIMi41OTAyODZaTTIuMDQwMzQ5IC0wLjI2MzAxNEMxLjk2ODYxOCAtMC4yNzg5NTQgMS45NDQ3MDcgLTAuMjc4OTU0IDEuOTQ0NzA3IC0wLjMzNDc0NUMxLjk0NDcwNyAtMC4zOTg1MDYgMS45NjA2NDggLTAuNDYyMjY3IDEuOTc2NTg4IC0wLjUxMDA4N0wyLjUzNDQ5NiAtMi43MTc4MDhINC4xNTI0MjhDNC44OTM2NDkgLTIuNzE3ODA4IDUuMTQwNzIyIC0yLjIxNTY5MSA1LjE0MDcyMiAtMS43NjkzNjVDNS4xNDA3MjIgLTAuOTg4Mjk0IDQuMzc1NTkyIC0wLjI2MzAxNCAzLjQxOTE3OCAtMC4yNjMwMTRIMi4wNDAzNDlaJy8+DQo8cGF0aCBpZD0nZzItNjcnIGQ9J002LjM0NDIwOSAtNS4zOTU3NjZDNi4zNTIxNzkgLTUuNDI3NjQ2IDYuMzY4MTIgLTUuNDc1NDY3IDYuMzY4MTIgLTUuNTE1MzE4QzYuMzY4MTIgLTUuNTcxMTA4IDYuMzIwMjk5IC01LjYxMDk1OSA2LjI2NDUwOCAtNS42MTA5NTlTNi4xODQ4MDcgLTUuNTg3MDQ5IDYuMTIxMDQ2IC01LjUxNTMxOEw1LjU2MzEzOCAtNC45MDE2MTlDNS40OTE0MDcgLTUuMDA1MjMgNS4wNjg5OTEgLTUuNjEwOTU5IDQuMTM2NDg4IC01LjYxMDk1OUMyLjI4NzQyMiAtNS42MTA5NTkgMC40MjI0MTYgLTMuODk3Mzg1IDAuNDIyNDE2IC0yLjA2NDI1OUMwLjQyMjQxNiAtMC42Nzc0NiAxLjQ3NDQ3MSAwLjE2NzM3MiAyLjc0MTcxOSAwLjE2NzM3MkMzLjc4NTgwMyAwLjE2NzM3MiA0LjY3MDQ4NiAtMC40NzAyMzcgNS4xMDA4NzIgLTEuMDkxOTA1QzUuMzYzODg1IC0xLjQ4MjQ0MSA1LjQ2NzQ5NyAtMS44NjUwMDYgNS40Njc0OTcgLTEuOTEyODI3QzUuNDY3NDk3IC0xLjk4NDU1OCA1LjQxOTY3NiAtMi4wMTY0MzggNS4zNDc5NDUgLTIuMDE2NDM4QzUuMjUyMzA0IC0yLjAxNjQzOCA1LjIzNjM2NCAtMS45NzY1ODggNS4yMTI0NTMgLTEuODg4OTE3QzQuODc3NzA5IC0wLjc4OTA0MSAzLjgwMTc0MyAtMC4wOTU2NDEgMi44NDUzMyAtMC4wOTU2NDFDMi4wMzIzNzkgLTAuMDk1NjQxIDEuMTc5NTc3IC0wLjU3Mzg0OCAxLjE3OTU3NyAtMS43OTMyNzVDMS4xNzk1NzcgLTIuMDQ4MzE5IDEuMjY3MjQ4IC0zLjM3OTMyOCAyLjE1MTkzIC00LjM3NTU5MkMyLjc0OTY4OSAtNS4wNDUwODEgMy41NjI2NCAtNS4zNDc5NDUgNC4xOTIyNzkgLTUuMzQ3OTQ1QzUuMTk2NTEzIC01LjM0Nzk0NSA1LjYxMDk1OSAtNC41NDI5NjQgNS42MTA5NTkgLTMuNzg1ODAzQzUuNjEwOTU5IC0zLjY3NDIyMiA1LjU3OTA3OCAtMy41MjI3OSA1LjU3OTA3OCAtMy40MjcxNDhDNS41NzkwNzggLTMuMzIzNTM3IDUuNjgyNjkgLTMuMzIzNTM3IDUuNzE0NTcgLTMuMzIzNTM3QzUuODE4MTgyIC0zLjMyMzUzNyA1LjgzNDEyMiAtMy4zNTU0MTcgNS44NjYwMDIgLTMuNDk4ODc5TDYuMzQ0MjA5IC01LjM5NTc2NlonLz4NCjxwYXRoIGlkPSdnMi02OCcgZD0nTTEuMzMxMDA5IC0wLjYyOTYzOUMxLjI1OTI3OCAtMC4zMjY3NzUgMS4yNDMzMzcgLTAuMjYzMDE0IDAuNjUzNTQ5IC0wLjI2MzAxNEMwLjUwMjExNyAtMC4yNjMwMTQgMC40MDY0NzYgLTAuMjYzMDE0IDAuNDA2NDc2IC0wLjExMTU4MkMwLjQwNjQ3NiAwIDAuNTEwMDg3IDAgMC42NDU1NzkgMEgzLjM4NzI5OEM1LjA2ODk5MSAwIDYuNzQyNzE1IC0xLjYwOTk2MyA2Ljc0MjcxNSAtMy4zODcyOThDNi43NDI3MTUgLTQuNjA2NzI1IDUuOTI5NzYzIC01LjQ0MzU4NyA0Ljc0MjIxNyAtNS40NDM1ODdIMS45NTI2NzdDMS44MDkyMTUgLTUuNDQzNTg3IDEuNzA1NjA0IC01LjQ0MzU4NyAxLjcwNTYwNCAtNS4yOTIxNTRDMS43MDU2MDQgLTUuMTgwNTczIDEuODAxMjQ1IC01LjE4MDU3MyAxLjkzNjczNyAtNS4xODA1NzNDMi4xOTk3NTEgLTUuMTgwNTczIDIuNDMwODg0IC01LjE4MDU3MyAyLjQzMDg4NCAtNS4wNTMwNTFDMi40MzA4ODQgLTUuMDIxMTcxIDIuNDIyOTE0IC01LjAxMzIgMi4zOTkwMDQgLTQuOTA5NTg5TDEuMzMxMDA5IC0wLjYyOTYzOVpNMy4wOTI0MDMgLTQuODg1Njc5QzMuMTY0MTM0IC01LjE1NjY2MyAzLjE3MjEwNSAtNS4xODA1NzMgMy40OTg4NzkgLTUuMTgwNTczSDQuNDYzMjYzQzUuMzk1NzY2IC01LjE4MDU3MyA2LjAyNTQwNSAtNC42NDY1NzUgNi4wMjU0MDUgLTMuNjc0MjIyQzYuMDI1NDA1IC0zLjQxMTIwOCA1LjkxMzgyMyAtMi4xMTIwOCA1LjIyMDQyMyAtMS4yMTk0MjdDNC44Njk3MzggLTAuNzczMTAxIDQuMTg0MzA5IC0wLjI2MzAxNCAzLjI0MzgzNiAtMC4yNjMwMTRIMi4wNTYyODlDMS45ODQ1NTggLTAuMjc4OTU0IDEuOTYwNjQ4IC0wLjI3ODk1NCAxLjk2MDY0OCAtMC4zMzQ3NDVDMS45NjA2NDggLTAuMzk4NTA2IDEuOTc2NTg4IC0wLjQ2MjI2NyAxLjk5MjUyOCAtMC41MTAwODdMMy4wOTI0MDMgLTQuODg1Njc5WicvPg0KPHBhdGggaWQ9J2cyLTY5JyBkPSdNNS45Njk2MTQgLTEuODQ5MDY2QzUuOTg1NTU0IC0xLjg4MDk0NiA2LjAwMTQ5NCAtMS45Mjg3NjcgNi4wMDE0OTQgLTEuOTYwNjQ4QzYuMDAxNDk0IC0xLjk3NjU4OCA1Ljk5MzUyNCAtMi4wNzIyMjkgNS44ODE5NDMgLTIuMDcyMjI5QzUuNzk0MjcxIC0yLjA3MjIyOSA1Ljc4NjMwMSAtMi4wNDgzMTkgNS43MDY2IC0xLjg3Mjk3NkM1LjE5NjUxMyAtMC43MDkzNCA0LjgyMTkxOCAtMC4yNjMwMTQgMy41MjI3OSAtMC4yNjMwMTRIMi4wNzIyMjlDMi4wMDA0OTggLTAuMjc4OTU0IDEuOTc2NTg4IC0wLjI3ODk1NCAxLjk3NjU4OCAtMC4zMzQ3NDVDMS45NzY1ODggLTAuMzk4NTA2IDEuOTkyNTI4IC0wLjQ2MjI2NyAyLjAwODQ2OCAtMC41MTAwODdMMi41NTg0MDYgLTIuNjg1OTI4SDMuNDExMjA4QzMuOTkzMDI2IC0yLjY4NTkyOCA0LjExMjU3OCAtMi41OTAyODYgNC4xMTI1NzggLTIuMzM1MjQzQzQuMTEyNTc4IC0yLjMyNzI3MyA0LjExMjU3OCAtMi4xOTk3NTEgNC4wNTY3ODcgLTEuOTc2NTg4QzQuMDQwODQ3IC0xLjkzNjczNyA0LjAzMjg3NyAtMS44ODg5MTcgNC4wMzI4NzcgLTEuODY1MDA2QzQuMDMyODc3IC0xLjg1NzAzNiA0LjA0MDg0NyAtMS43NTM0MjUgNC4xNTI0MjggLTEuNzUzNDI1QzQuMjQ4MDcgLTEuNzUzNDI1IDQuMjY0MDEgLTEuODAxMjQ1IDQuMjk1ODkgLTEuOTM2NzM3TDQuNzE4MzA2IC0zLjYwMjQ5MUM0LjcyNjI3NiAtMy42MjY0MDEgNC43NTAxODcgLTMuNzQ1OTUzIDQuNzUwMTg3IC0zLjc2MTg5M0M0Ljc1MDE4NyAtMy44NDE1OTQgNC42ODY0MjYgLTMuODgxNDQ1IDQuNjMwNjM1IC0zLjg4MTQ0NUM0LjUyNzAyNCAtMy44ODE0NDUgNC41MTkwNTQgLTMuODI1NjU0IDQuNDc5MjAzIC0zLjY5MDE2MkM0LjMxOTgwMSAtMy4wNjg0OTMgNC4xMDQ2MDggLTIuOTQ4OTQxIDMuNDE5MTc4IC0yLjk0ODk0MUgyLjYyMjE2N0wzLjEwMDM3NCAtNC44NTM3OThDMy4xNzIxMDUgLTUuMTQwNzIyIDMuMTgwMDc1IC01LjE1NjY2MyAzLjUwNjg0OSAtNS4xNTY2NjNINC43NTAxODdDNS43MDY2IC01LjE1NjY2MyA2LjAwOTQ2NSAtNC45NjUzOCA2LjAwOTQ2NSAtNC4yNjQwMUM2LjAwOTQ2NSAtNC4wOTY2MzggNS45Njk2MTQgLTMuODk3Mzg1IDUuOTY5NjE0IC0zLjc0NTk1M0M1Ljk2OTYxNCAtMy42NTAzMTEgNi4wMjU0MDUgLTMuNjEwNDYxIDYuMDg5MTY2IC0zLjYxMDQ2MUM2LjIwMDc0NyAtMy42MTA0NjEgNi4yMDg3MTcgLTMuNjgyMTkyIDYuMjI0NjU4IC0zLjgxNzY4NEw2LjM2ODEyIC01LjE3MjYwM0M2LjM3NjA5IC01LjIxMjQ1MyA2LjM3NjA5IC01LjI2ODI0NCA2LjM3NjA5IC01LjMwODA5NUM2LjM3NjA5IC01LjQxOTY3NiA2LjI4MDQ0OCAtNS40MTk2NzYgNi4xMzY5ODYgLTUuNDE5Njc2SDEuOTM2NzM3QzEuNzg1MzA1IC01LjQxOTY3NiAxLjY4OTY2NCAtNS40MTk2NzYgMS42ODk2NjQgLTUuMjY4MjQ0QzEuNjg5NjY0IC01LjE1NjY2MyAxLjc5MzI3NSAtNS4xNTY2NjMgMS45Mjg3NjcgLTUuMTU2NjYzQzEuOTUyNjc3IC01LjE1NjY2MyAyLjA5NjEzOSAtNS4xNTY2NjMgMi4yMzE2MzEgLTUuMTQwNzIyQzIuMzk5MDA0IC01LjEyNDc4MiAyLjQxNDk0NCAtNS4xMDA4NzIgMi40MTQ5NDQgLTUuMDI5MTQxQzIuNDE0OTQ0IC00Ljk4OTI5IDIuMzk5MDA0IC00Ljk0MTQ2OSAyLjM5MTAzNCAtNC45MDE2MTlMMS4zMjMwMzkgLTAuNjI5NjM5QzEuMjUxMzA4IC0wLjMyNjc3NSAxLjIzNTM2NyAtMC4yNjMwMTQgMC42NDU1NzkgLTAuMjYzMDE0QzAuNDk0MTQ3IC0wLjI2MzAxNCAwLjM5ODUwNiAtMC4yNjMwMTQgMC4zOTg1MDYgLTAuMTExNTgyQzAuMzk4NTA2IDAgMC41MDIxMTcgMCAwLjYzNzYwOSAwSDQuOTQ5NDRDNS4xNDg2OTIgMCA1LjE1NjY2MyAwIDUuMjIwNDIzIC0wLjE0MzQ2Mkw1Ljk2OTYxNCAtMS44NDkwNjZaJy8+DQo8cGF0aCBpZD0nZzItNzAnIGQ9J00yLjUxODU1NSAtMi41ODIzMTZIMy4zNDc0NDdDNC4wMDA5OTYgLTIuNTgyMzE2IDQuMDMyODc3IC0yLjQ1NDc5NSA0LjAzMjg3NyAtMi4yMjM2NjFDNC4wMzI4NzcgLTIuMTY3ODcgNC4wMzI4NzcgLTIuMDg4MTY5IDMuOTc3MDg2IC0xLjg4MDk0NkMzLjk2OTExNiAtMS44NDkwNjYgMy45NjExNDYgLTEuNzg1MzA1IDMuOTYxMTQ2IC0xLjc2MTM5NUMzLjk2MTE0NiAtMS43NTM0MjUgMy45NjExNDYgLTEuNjQ5ODEzIDQuMDgwNjk3IC0xLjY0OTgxM0M0LjE3NjMzOSAtMS42NDk4MTMgNC4yMDAyNDkgLTEuNzI5NTE0IDQuMjI0MTU5IC0xLjgzMzEyNkw0LjY0NjU3NSAtMy41Mzg3M0M0LjY1NDU0NSAtMy41NTQ2NyA0LjY3ODQ1NiAtMy42NTgyODEgNC42Nzg0NTYgLTMuNjY2MjUyQzQuNjc4NDU2IC0zLjY5ODEzMiA0LjY1NDU0NSAtMy43Nzc4MzMgNC41NTA5MzQgLTMuNzc3ODMzQzQuNDU1MjkzIC0zLjc3NzgzMyA0LjQzOTM1MiAtMy43MDYxMDIgNC40MTU0NDIgLTMuNjEwNDYxQzQuMjU2MDQgLTIuOTg4NzkyIDQuMDcyNzI3IC0yLjg0NTMzIDMuMzYzMzg3IC0yLjg0NTMzSDIuNTkwMjg2TDMuMDkyNDAzIC00Ljg1Mzc5OEMzLjE2NDEzNCAtNS4xNDA3MjIgMy4xNzIxMDUgLTUuMTU2NjYzIDMuNDk4ODc5IC01LjE1NjY2M0g0LjY3MDQ4NkM1LjYxODkyOSAtNS4xNTY2NjMgNS44ODk5MTMgLTQuOTU3NDEgNS44ODk5MTMgLTQuMjcxOThDNS44ODk5MTMgLTQuMTA0NjA4IDUuODUwMDYyIC0zLjg5NzM4NSA1Ljg1MDA2MiAtMy43NDU5NTNDNS44NTAwNjIgLTMuNjUwMzExIDUuOTA1ODUzIC0zLjYxMDQ2MSA1Ljk2OTYxNCAtMy42MTA0NjFDNi4wODExOTYgLTMuNjEwNDYxIDYuMDg5MTY2IC0zLjY4MjE5MiA2LjEwNTEwNiAtMy44MTc2ODRMNi4yNDg1NjggLTUuMTcyNjAzQzYuMjU2NTM4IC01LjIxMjQ1MyA2LjI1NjUzOCAtNS4yNjgyNDQgNi4yNTY1MzggLTUuMzA4MDk1QzYuMjU2NTM4IC01LjQxOTY3NiA2LjE2MDg5NyAtNS40MTk2NzYgNi4wMTc0MzUgLTUuNDE5Njc2SDEuOTI4NzY3QzEuNzg1MzA1IC01LjQxOTY3NiAxLjY4MTY5NCAtNS40MTk2NzYgMS42ODE2OTQgLTUuMjc2MjE0QzEuNjgxNjk0IC01LjE1NjY2MyAxLjc3NzMzNSAtNS4xNTY2NjMgMS45MTI4MjcgLTUuMTU2NjYzQzEuOTY4NjE4IC01LjE1NjY2MyAyLjA4MDE5OSAtNS4xNTY2NjMgMi4yMTU2OTEgLTUuMTQwNzIyQzIuMzgzMDY0IC01LjEyNDc4MiAyLjQwNjk3NCAtNS4xMDg4NDIgMi40MDY5NzQgLTUuMDI5MTQxQzIuNDA2OTc0IC00Ljk4OTI5IDIuMzk5MDA0IC00Ljk1NzQxIDIuMzc1MDkzIC00Ljg2OTczOEwxLjMxNTA2OCAtMC42Mjk2MzlDMS4yNDMzMzcgLTAuMzI2Nzc1IDEuMjI3Mzk3IC0wLjI2MzAxNCAwLjYzNzYwOSAtMC4yNjMwMTRDMC40ODYxNzcgLTAuMjYzMDE0IDAuMzkwNTM1IC0wLjI2MzAxNCAwLjM5MDUzNSAtMC4xMTE1ODJDMC4zOTA1MzUgLTAuMDc5NzAxIDAuNDE0NDQ2IDAgMC41MTgwNTcgMEMwLjY4NTQzIDAgMC44NzY3MTIgLTAuMDIzOTEgMS4wNTIwNTUgLTAuMDIzOTFIMi4xNTE5M0MyLjMwMzM2MiAtMC4wMTU5NCAyLjU5MDI4NiAwIDIuNzQxNzE5IDBDMi43OTc1MDkgMCAyLjkwOTA5MSAwIDIuOTA5MDkxIC0wLjE1MTQzMkMyLjkwOTA5MSAtMC4yNjMwMTQgMi44MTM0NSAtMC4yNjMwMTQgMi42NDYwNzcgLTAuMjYzMDE0UzIuNDE0OTQ0IC0wLjI2MzAxNCAyLjIzMTYzMSAtMC4yNzg5NTRDMi4wMTY0MzggLTAuMzAyODY0IDEuOTkyNTI4IC0wLjMyNjc3NSAxLjk5MjUyOCAtMC40MjI0MTZDMS45OTI1MjggLTAuNDMwMzg2IDEuOTkyNTI4IC0wLjQ3ODIwNyAyLjAyNDQwOCAtMC41OTc3NThMMi41MTg1NTUgLTIuNTgyMzE2WicvPg0KPHBhdGggaWQ9J2cyLTc5JyBkPSdNNi4yMjQ2NTggLTMuNDI3MTQ4QzYuMjI0NjU4IC00LjczNDI0NyA1LjMxNjA2NSAtNS42MTA5NTkgNC4wNDA4NDcgLTUuNjEwOTU5QzIuMTgzODExIC01LjYxMDk1OSAwLjQwNjQ3NiAtMy43Njk4NjMgMC40MDY0NzYgLTEuOTkyNTI4QzAuNDA2NDc2IC0wLjc2NTEzMSAxLjI2NzI0OCAwLjE2NzM3MiAyLjYwNjIyNyAwLjE2NzM3MkM0LjM5MTUzMiAwLjE2NzM3MiA2LjIyNDY1OCAtMS41NDYyMDIgNi4yMjQ2NTggLTMuNDI3MTQ4Wk0yLjY2OTk4OCAtMC4wOTU2NDFDMS44NTcwMzYgLTAuMDk1NjQxIDEuMTk1NTE3IC0wLjY3NzQ2IDEuMTk1NTE3IC0xLjgxNzE4NkMxLjE5NTUxNyAtMS45NDQ3MDcgMS4xOTU1MTcgLTMuMjc1NzE2IDIuMTEyMDggLTQuNDA3NDcyQzIuNDA2OTc0IC00Ljc2NjEyNyAzLjEyNDI4NCAtNS4zNjM4ODUgMy45ODUwNTYgLTUuMzYzODg1QzQuNzgyMDY3IC01LjM2Mzg4NSA1LjQ4MzQzNyAtNC44MTM5NDggNS40ODM0MzcgLTMuNzA2MTAyQzUuNDgzNDM3IC0zLjI2Nzc0NiA1LjMxNjA2NSAtMi4wMjQ0MDggNC40OTUxNDMgLTEuMDUyMDU1QzQuMDMyODc3IC0wLjUwMjExNyAzLjM0NzQ0NyAtMC4wOTU2NDEgMi42Njk5ODggLTAuMDk1NjQxWicvPg0KPC9kZWZzPg0KPGcgaWQ9J3BhZ2UxNTQnPjxnIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI2LjgxMTk0NiwtNDUuMDk3NzYpc2NhbGUoMC45OTYyNjQsLTAuOTk2MjY0KSI+PGcgc3Ryb2tlPSIjMDAwIiBmaWxsPSIjMDAwIj4NCjxnIHN0cm9rZS13aWR0aD0iMC40Ij4NCjxnIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+DQo8ZyBzdHJva2UtbGluZWpvaW49InJvdW5kIj4NCjxwYXRoIGQ9Ik0gMjkuNTkyNTYgMC4wIEwgMTQuNzk2MDggMjUuNjI3NjYgTCAtMTQuNzk2MDggMjUuNjI3NjYgTCAtMjkuNTkyNTYgMC4wIEwgLTE0Ljc5NjA4IC0yNS42Mjc2NiBMIDE0Ljc5NjA4IC0yNS42Mjc2NiBaIE0gMjkuNTkyNTYgMC4wIEwgLTI5LjU5MjU2IDAuMCBNIDE0Ljc5NjA4IDI1LjYyNzY2IEwgLTE0Ljc5NjA4IC0yNS42Mjc2NiBNIC0xNC43OTYwOCAyNS42Mjc2NiBMIDE0Ljc5NjA4IC0yNS42Mjc2NiIgZmlsbD0ibm9uZSIvPg0KPHBhdGggZD0iTSAyOS41OTI1NiAwLjAgTSAzMC41NTI1NSAwLjAgQyAzMC41NTI1NSAwLjUzMDE4IDMwLjEyMjc0IDAuOTU5OTkgMjkuNTkyNTYgMC45NTk5OSBDIDI5LjA2MjM4IDAuOTU5OTkgMjguNjMyNTcgMC41MzAxOCAyOC42MzI1NyAwLjAgQyAyOC42MzI1NyAtMC41MzAxOCAyOS4wNjIzOCAtMC45NTk5OSAyOS41OTI1NiAtMC45NTk5OSBDIDMwLjEyMjc0IC0wLjk1OTk5IDMwLjU1MjU1IC0wLjUzMDE4IDMwLjU1MjU1IDAuMCBaIE0gMjkuNTkyNTYgMC4wIiBzdHJva2U9Im5vbmUiLz4NCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzLjIzNjM5LC0yLjczMzMyKSI+DQo8ZyBzdHJva2U9Im5vbmUiIHRyYW5zZm9ybT0ic2NhbGUoLTEuMDAzNzUsMS4wMDM3NSl0cmFuc2xhdGUoLTI2LjgxMTk0NiwtNDUuMDk3NzYpc2NhbGUoLTEsLTEpIj48ZyBmaWxsPSIjMDAwIj4NCjxnIHN0cm9rZT0ibm9uZSI+PHVzZSB4PSctMjYuODExOTQ2JyB5PSctNDUuMDk3NzYnIHhsaW5rOmhyZWY9JyNnMi02NScvPjwvZz48L2c+DQo8L2c+PC9nPg0KPHBhdGggZD0iTSAxNC43OTYwOCAyNS42Mjc2NiBNIDE1Ljc1NjA3IDI1LjYyNzY2IEMgMTUuNzU2MDcgMjYuMTU3ODQgMTUuMzI2MjYgMjYuNTg3NjUgMTQuNzk2MDggMjYuNTg3NjUgQyAxNC4yNjU5IDI2LjU4NzY1IDEzLjgzNjA5IDI2LjE1Nzg0IDEzLjgzNjA5IDI1LjYyNzY2IEMgMTMuODM2MDkgMjUuMDk3NDcgMTQuMjY1OSAyNC42Njc2NiAxNC43OTYwOCAyNC42Njc2NiBDIDE1LjMyNjI2IDI0LjY2NzY2IDE1Ljc1NjA3IDI1LjA5NzQ3IDE1Ljc1NjA3IDI1LjYyNzY2IFogTSAxNC43OTYwOCAyNS42Mjc2NiIgc3Ryb2tlPSJub25lIi8+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNC44MDcwNSwyOC44MDY4OCkiPg0KPGcgc3Ryb2tlPSJub25lIiB0cmFuc2Zvcm09InNjYWxlKC0xLjAwMzc1LDEuMDAzNzUpdHJhbnNsYXRlKC0yNi44MTE5NDYsLTQ1LjA5Nzc2KXNjYWxlKC0xLC0xKSI+PGcgZmlsbD0iIzAwMCI+DQo8ZyBzdHJva2U9Im5vbmUiPjx1c2UgeD0nLTI2LjgxMTk0NicgeT0nLTQ1LjA5Nzc2JyB4bGluazpocmVmPScjZzItNjYnLz48L2c+PC9nPg0KPC9nPjwvZz4NCjxwYXRoIGQ9Ik0gLTE0Ljc5NjA4IDI1LjYyNzY2IE0gLTEzLjgzNjA5IDI1LjYyNzY2IEMgLTEzLjgzNjA5IDI2LjE1Nzg0IC0xNC4yNjU5IDI2LjU4NzY1IC0xNC43OTYwOCAyNi41ODc2NSBDIC0xNS4zMjYyNiAyNi41ODc2NSAtMTUuNzU2MDcgMjYuMTU3ODQgLTE1Ljc1NjA3IDI1LjYyNzY2IEMgLTE1Ljc1NjA3IDI1LjA5NzQ3IC0xNS4zMjYyNiAyNC42Njc2NiAtMTQuNzk2MDggMjQuNjY3NjYgQyAtMTQuMjY1OSAyNC42Njc2NiAtMTMuODM2MDkgMjUuMDk3NDcgLTEzLjgzNjA5IDI1LjYyNzY2IFogTSAtMTQuNzk2MDggMjUuNjI3NjYiIHN0cm9rZT0ibm9uZSIvPg0KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIxLjUyMTU4LDI4LjgwNjg4KSI+DQo8ZyBzdHJva2U9Im5vbmUiIHRyYW5zZm9ybT0ic2NhbGUoLTEuMDAzNzUsMS4wMDM3NSl0cmFuc2xhdGUoLTI2LjgxMTk0NiwtNDUuMDk3NzYpc2NhbGUoLTEsLTEpIj48ZyBmaWxsPSIjMDAwIj4NCjxnIHN0cm9rZT0ibm9uZSI+PHVzZSB4PSctMjYuODExOTQ2JyB5PSctNDUuMDk3NzYnIHhsaW5rOmhyZWY9JyNnMi02NycvPjwvZz48L2c+DQo8L2c+PC9nPg0KPHBhdGggZD0iTSAtMjkuNTkyNTYgMC4wIE0gLTI4LjYzMjU3IDAuMCBDIC0yOC42MzI1NyAwLjUzMDE4IC0yOS4wNjIzOCAwLjk1OTk5IC0yOS41OTI1NiAwLjk1OTk5IEMgLTMwLjEyMjc0IDAuOTU5OTkgLTMwLjU1MjU1IDAuNTMwMTggLTMwLjU1MjU1IDAuMCBDIC0zMC41NTI1NSAtMC41MzAxOCAtMzAuMTIyNzQgLTAuOTU5OTkgLTI5LjU5MjU2IC0wLjk1OTk5IEMgLTI5LjA2MjM4IC0wLjk1OTk5IC0yOC42MzI1NyAtMC41MzAxOCAtMjguNjMyNTcgMC4wIFogTSAtMjkuNTkyNTYgMC4wIiBzdHJva2U9Im5vbmUiLz4NCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00MC4wMjQ1NCwtMi43MzMzMikiPg0KPGcgc3Ryb2tlPSJub25lIiB0cmFuc2Zvcm09InNjYWxlKC0xLjAwMzc1LDEuMDAzNzUpdHJhbnNsYXRlKC0yNi44MTE5NDYsLTQ1LjA5Nzc2KXNjYWxlKC0xLC0xKSI+PGcgZmlsbD0iIzAwMCI+DQo8ZyBzdHJva2U9Im5vbmUiPjx1c2UgeD0nLTI2LjgxMTk0NicgeT0nLTQ1LjA5Nzc2JyB4bGluazpocmVmPScjZzItNjgnLz48L2c+PC9nPg0KPC9nPjwvZz4NCjxwYXRoIGQ9Ik0gLTE0Ljc5NjA4IC0yNS42Mjc2NiBNIC0xMy44MzYwOSAtMjUuNjI3NjYgQyAtMTMuODM2MDkgLTI1LjA5NzQ3IC0xNC4yNjU5IC0yNC42Njc2NiAtMTQuNzk2MDggLTI0LjY2NzY2IEMgLTE1LjMyNjI2IC0yNC42Njc2NiAtMTUuNzU2MDcgLTI1LjA5NzQ3IC0xNS43NTYwNyAtMjUuNjI3NjYgQyAtMTUuNzU2MDcgLTI2LjE1Nzg0IC0xNS4zMjYyNiAtMjYuNTg3NjUgLTE0Ljc5NjA4IC0yNi41ODc2NSBDIC0xNC4yNjU5IC0yNi41ODc2NSAtMTMuODM2MDkgLTI2LjE1Nzg0IC0xMy44MzYwOSAtMjUuNjI3NjYgWiBNIC0xNC43OTYwOCAtMjUuNjI3NjYiIHN0cm9rZT0ibm9uZSIvPg0KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIxLjU0ODgsLTM0LjI3MzUzKSI+DQo8ZyBzdHJva2U9Im5vbmUiIHRyYW5zZm9ybT0ic2NhbGUoLTEuMDAzNzUsMS4wMDM3NSl0cmFuc2xhdGUoLTI2LjgxMTk0NiwtNDUuMDk3NzYpc2NhbGUoLTEsLTEpIj48ZyBmaWxsPSIjMDAwIj4NCjxnIHN0cm9rZT0ibm9uZSI+PHVzZSB4PSctMjYuODExOTQ2JyB5PSctNDUuMDk3NzYnIHhsaW5rOmhyZWY9JyNnMi02OScvPjwvZz48L2c+DQo8L2c+PC9nPg0KPHBhdGggZD0iTSAxNC43OTYwOCAtMjUuNjI3NjYgTSAxNS43NTYwNyAtMjUuNjI3NjYgQyAxNS43NTYwNyAtMjUuMDk3NDcgMTUuMzI2MjYgLTI0LjY2NzY2IDE0Ljc5NjA4IC0yNC42Njc2NiBDIDE0LjI2NTkgLTI0LjY2NzY2IDEzLjgzNjA5IC0yNS4wOTc0NyAxMy44MzYwOSAtMjUuNjI3NjYgQyAxMy44MzYwOSAtMjYuMTU3ODQgMTQuMjY1OSAtMjYuNTg3NjUgMTQuNzk2MDggLTI2LjU4NzY1IEMgMTUuMzI2MjYgLTI2LjU4NzY1IDE1Ljc1NjA3IC0yNi4xNTc4NCAxNS43NTYwNyAtMjUuNjI3NjYgWiBNIDE0Ljc5NjA4IC0yNS42Mjc2NiIgc3Ryb2tlPSJub25lIi8+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNC45Mjk5OCwtMzQuMjczNTMpIj4NCjxnIHN0cm9rZT0ibm9uZSIgdHJhbnNmb3JtPSJzY2FsZSgtMS4wMDM3NSwxLjAwMzc1KXRyYW5zbGF0ZSgtMjYuODExOTQ2LC00NS4wOTc3NilzY2FsZSgtMSwtMSkiPjxnIGZpbGw9IiMwMDAiPg0KPGcgc3Ryb2tlPSJub25lIj48dXNlIHg9Jy0yNi44MTE5NDYnIHk9Jy00NS4wOTc3NicgeGxpbms6aHJlZj0nI2cyLTcwJy8+PC9nPjwvZz4NCjwvZz48L2c+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTAuMjE4NjEsLTguOTk5NjIpIj4NCjxnIHN0cm9rZT0ibm9uZSIgdHJhbnNmb3JtPSJzY2FsZSgtMS4wMDM3NSwxLjAwMzc1KXRyYW5zbGF0ZSgtMjYuODExOTQ2LC00NS4wOTc3NilzY2FsZSgtMSwtMSkiPjxnIGZpbGw9IiMwMDAiPg0KPGcgc3Ryb2tlPSJub25lIj48dXNlIHg9Jy0yNi44MTE5NDYnIHk9Jy00NS4wOTc3NicgeGxpbms6aHJlZj0nI2cyLTc5Jy8+PC9nPjwvZz4NCjwvZz48L2c+DQo8L2c+DQo8L2c+DQo8L2c+DQo8L2c+DQo8L2c+PC9nPg0KPC9zdmc+'>","options":["$\\overrightarrow{OF}$","$\\overrightarrow{BE}$","$\\overrightarrow{EO}$","$\\overrightarrow{DC}$"],"answer":1,"solution":"Tứ giác $ABOF$ là hình thoi nên $\\overrightarrow{AF}=\\overrightarrow{BO}$, mà $O$ là trung điểm $BE$ nên $\\overrightarrow{AF}=\\dfrac{1}{2}\\overrightarrow{BE}$, tức $\\overrightarrow{AF}$ cùng hướng với $\\overrightarrow{BE}$.<br> Hai vectơ $\\overrightarrow{EO}$, $\\overrightarrow{DC}$ ngược hướng với $\\overrightarrow{AF}$; vectơ $\\overrightarrow{OF}$ không cùng phương với $\\overrightarrow{AF}$."},{"stem":"Cho ba điểm $A$, $B$, $C$ phân biệt. Khẳng định nào dưới đây đúng?","fig":"","options":["$\\overrightarrow{A B}+\\overrightarrow{A C}=\\overrightarrow{B C}$","$\\overrightarrow{A B}+\\overrightarrow{C A}=\\overrightarrow{C B}$","$\\overrightarrow{A B}-\\overrightarrow{A C}=\\overrightarrow{B C}$","$\\overrightarrow{A B}-\\overrightarrow{B C}=\\overrightarrow{A C}$"],"answer":1,"solution":"Theo tính chất giao hoán và quy tắc ba điểm, ta có $\\overrightarrow{A B}+\\overrightarrow{C A}=\\overrightarrow{C A}+\\overrightarrow{A B}=\\overrightarrow{C B}$."},{"stem":"Cho $\\triangle ABC$. Gọi $D$, $E$, $F$ lần lượt là trung điểm của các cạnh $BC$, $CA$, $AB$. Đẳng thức nào sau đây là đúng?","fig":"","options":["$\\overrightarrow{AD}+\\overrightarrow{BE}+\\overrightarrow{CF}=\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{BC}$","$\\overrightarrow{AD}+\\overrightarrow{BE}+\\overrightarrow{CF}=\\overrightarrow{AF}+\\overrightarrow{CE}+\\overrightarrow{DB}$","$\\overrightarrow{AD}+\\overrightarrow{BE}+\\overrightarrow{CF}=\\overrightarrow{AE}+\\overrightarrow{BF}+\\overrightarrow{CD}$","$\\overrightarrow{AD}+\\overrightarrow{BE}+\\overrightarrow{CF}=\\overrightarrow{BA}+\\overrightarrow{BC}+\\overrightarrow{AC}$"],"answer":2,"solution":"<div class='center-block'><img class='fig' alt='Hình vẽ' src='data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjwhLS0gVGhpcyBmaWxlIHdhcyBnZW5lcmF0ZWQgYnkgZHZpc3ZnbSAyLjYuMyAtLT4NCjxzdmcgdmVyc2lvbj0nMS4xJyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHhtbG5zOnhsaW5rPSdodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rJyB3aWR0aD0nMTQzLjcyNDI5NHB0JyBoZWlnaHQ9JzEwMi43NDE3MTlwdCcgdmlld0JveD0nLTcwLjAwNzQ3NiAtMTEwLjM3MzQ2OSAxNDMuNzI0Mjk0IDEwMi43NDE3MTknPg0KPGRlZnM+DQo8cGF0aCBpZD0nZzItNjUnIGQ9J00xLjQ3NDQ3MSAtMC45NDg0NDNDMS4xMDc4NDYgLTAuMzY2NjI1IDAuNzgxMDcxIC0wLjI4NjkyNCAwLjQ5NDE0NyAtMC4yNjMwMTRDMC40MTQ0NDYgLTAuMjU1MDQ0IDAuMzE4ODA0IC0wLjI0NzA3MyAwLjMxODgwNCAtMC4xMTE1ODJDMC4zMTg4MDQgLTAuMDg3NjcxIDAuMzM0NzQ1IDAgMC40MzAzODYgMEMwLjUwMjExNyAwIDAuNTQ5OTM4IC0wLjAyMzkxIDEuMTA3ODQ2IC0wLjAyMzkxQzEuNjQ5ODEzIC0wLjAyMzkxIDEuODMzMTI2IDAgMS44NzI5NzYgMFMyLjAzMjM3OSAwIDIuMDMyMzc5IC0wLjE1MTQzMkMyLjAzMjM3OSAtMC4yNTUwNDQgMS45Mjg3NjcgLTAuMjYzMDE0IDEuODg4OTE3IC0wLjI2MzAxNEMxLjcyMTU0NCAtMC4yNzA5ODQgMS41NTQxNzIgLTAuMzM0NzQ1IDEuNTU0MTcyIC0wLjUxMDA4N0MxLjU1NDE3MiAtMC42Mjk2MzkgMS42MTc5MzMgLTAuNzMzMjUgMS43NjkzNjUgLTAuOTY0Mzg0TDIuMzExMzMzIC0xLjg0MTA5Nkg0LjQ5NTE0M0w0LjY2MjUxNiAtMC40OTQxNDdDNC42NjI1MTYgLTAuMzgyNTY1IDQuNTE5MDU0IC0wLjI2MzAxNCA0LjE0NDQ1OCAtMC4yNjMwMTRDNC4wMjQ5MDcgLTAuMjYzMDE0IDMuOTIxMjk1IC0wLjI2MzAxNCAzLjkyMTI5NSAtMC4xMTE1ODJDMy45MjEyOTUgLTAuMTAzNjExIDMuOTI5MjY1IDAgNC4wNTY3ODcgMEM0LjEzNjQ4OCAwIDQuNDM5MzUyIC0wLjAxNTk0IDQuNTExMDgzIC0wLjAyMzkxSDUuMDEzMkM1LjczMDUxMSAtMC4wMjM5MSA1Ljg2NjAwMiAwIDUuOTI5NzYzIDBDNS45NjE2NDQgMCA2LjA4OTE2NiAwIDYuMDg5MTY2IC0wLjE1MTQzMkM2LjA4OTE2NiAtMC4yNjMwMTQgNS45ODU1NTQgLTAuMjYzMDE0IDUuODU4MDMyIC0wLjI2MzAxNEM1LjQxOTY3NiAtMC4yNjMwMTQgNS40MTE3MDYgLTAuMzM0NzQ1IDUuMzg3Nzk2IC0wLjUzMzk5OEw0Ljc1ODE1NyAtNS40NTk1MjdDNC43MzQyNDcgLTUuNjM0ODY5IDQuNzI2Mjc2IC01LjY5MDY2IDQuNTkwNzg1IC01LjY5MDY2QzQuNDQ3MzIzIC01LjY5MDY2IDQuMzk5NTAyIC01LjYxMDk1OSA0LjM1MTY4MSAtNS41MzEyNThMMS40NzQ0NzEgLTAuOTQ4NDQzWk0yLjQ3ODcwNSAtMi4xMDQxMUw0LjEyODUxOCAtNC43MjYyNzZMNC40NjMyNjMgLTIuMTA0MTFIMi40Nzg3MDVaJy8+DQo8cGF0aCBpZD0nZzItNjYnIGQ9J00xLjM0Njk0OSAtMC42Mjk2MzlDMS4yNzUyMTggLTAuMzI2Nzc1IDEuMjU5Mjc4IC0wLjI2MzAxNCAwLjY2OTQ4OSAtMC4yNjMwMTRDMC41MTgwNTcgLTAuMjYzMDE0IDAuNDIyNDE2IC0wLjI2MzAxNCAwLjQyMjQxNiAtMC4xMTE1ODJDMC40MjI0MTYgMCAwLjUyNjAyNyAwIDAuNjYxNTE5IDBIMy42MTg0MzFDNC45MzM0OTkgMCA1LjkxMzgyMyAtMC45MzI1MDMgNS45MTM4MjMgLTEuNzA1NjA0QzUuOTEzODIzIC0yLjI4NzQyMiA1LjQxMTcwNiAtMi43NTc2NTkgNC42MTQ2OTUgLTIuODQ1MzNDNS41MzkyMjggLTMuMDIwNjcyIDYuMzM2MjM5IC0zLjYyNjQwMSA2LjMzNjIzOSAtNC4zMjc3NzFDNi4zMzYyMzkgLTQuOTI1NTI5IDUuNzU0NDIxIC01LjQ0MzU4NyA0Ljc1MDE4NyAtNS40NDM1ODdIMS45Njg2MThDMS44MjUxNTYgLTUuNDQzNTg3IDEuNzIxNTQ0IC01LjQ0MzU4NyAxLjcyMTU0NCAtNS4yOTIxNTRDMS43MjE1NDQgLTUuMTgwNTczIDEuODE3MTg2IC01LjE4MDU3MyAxLjk1MjY3NyAtNS4xODA1NzNDMi4yMTU2OTEgLTUuMTgwNTczIDIuNDQ2ODI0IC01LjE4MDU3MyAyLjQ0NjgyNCAtNS4wNTMwNTFDMi40NDY4MjQgLTUuMDIxMTcxIDIuNDM4ODU0IC01LjAxMzIgMi40MTQ5NDQgLTQuOTA5NTg5TDEuMzQ2OTQ5IC0wLjYyOTYzOVpNMi41OTAyODYgLTIuOTQwOTcxTDMuMDc2NDYzIC00Ljg4NTY3OUMzLjE0ODE5NCAtNS4xNTY2NjMgMy4xNTYxNjQgLTUuMTgwNTczIDMuNDgyOTM5IC01LjE4MDU3M0g0LjYzMDYzNUM1LjQxMTcwNiAtNS4xODA1NzMgNS41ODcwNDkgLTQuNjcwNDg2IDUuNTg3MDQ5IC00LjM0MzcxMUM1LjU4NzA0OSAtMy42NjYyNTIgNC44NjE3NjggLTIuOTQwOTcxIDMuODQxNTk0IC0yLjk0MDk3MUgyLjU5MDI4NlpNMi4wNDAzNDkgLTAuMjYzMDE0QzEuOTY4NjE4IC0wLjI3ODk1NCAxLjk0NDcwNyAtMC4yNzg5NTQgMS45NDQ3MDcgLTAuMzM0NzQ1QzEuOTQ0NzA3IC0wLjM5ODUwNiAxLjk2MDY0OCAtMC40NjIyNjcgMS45NzY1ODggLTAuNTEwMDg3TDIuNTM0NDk2IC0yLjcxNzgwOEg0LjE1MjQyOEM0Ljg5MzY0OSAtMi43MTc4MDggNS4xNDA3MjIgLTIuMjE1NjkxIDUuMTQwNzIyIC0xLjc2OTM2NUM1LjE0MDcyMiAtMC45ODgyOTQgNC4zNzU1OTIgLTAuMjYzMDE0IDMuNDE5MTc4IC0wLjI2MzAxNEgyLjA0MDM0OVonLz4NCjxwYXRoIGlkPSdnMi02NycgZD0nTTYuMzQ0MjA5IC01LjM5NTc2NkM2LjM1MjE3OSAtNS40Mjc2NDYgNi4zNjgxMiAtNS40NzU0NjcgNi4zNjgxMiAtNS41MTUzMThDNi4zNjgxMiAtNS41NzExMDggNi4zMjAyOTkgLTUuNjEwOTU5IDYuMjY0NTA4IC01LjYxMDk1OVM2LjE4NDgwNyAtNS41ODcwNDkgNi4xMjEwNDYgLTUuNTE1MzE4TDUuNTYzMTM4IC00LjkwMTYxOUM1LjQ5MTQwNyAtNS4wMDUyMyA1LjA2ODk5MSAtNS42MTA5NTkgNC4xMzY0ODggLTUuNjEwOTU5QzIuMjg3NDIyIC01LjYxMDk1OSAwLjQyMjQxNiAtMy44OTczODUgMC40MjI0MTYgLTIuMDY0MjU5QzAuNDIyNDE2IC0wLjY3NzQ2IDEuNDc0NDcxIDAuMTY3MzcyIDIuNzQxNzE5IDAuMTY3MzcyQzMuNzg1ODAzIDAuMTY3MzcyIDQuNjcwNDg2IC0wLjQ3MDIzNyA1LjEwMDg3MiAtMS4wOTE5MDVDNS4zNjM4ODUgLTEuNDgyNDQxIDUuNDY3NDk3IC0xLjg2NTAwNiA1LjQ2NzQ5NyAtMS45MTI4MjdDNS40Njc0OTcgLTEuOTg0NTU4IDUuNDE5Njc2IC0yLjAxNjQzOCA1LjM0Nzk0NSAtMi4wMTY0MzhDNS4yNTIzMDQgLTIuMDE2NDM4IDUuMjM2MzY0IC0xLjk3NjU4OCA1LjIxMjQ1MyAtMS44ODg5MTdDNC44Nzc3MDkgLTAuNzg5MDQxIDMuODAxNzQzIC0wLjA5NTY0MSAyLjg0NTMzIC0wLjA5NTY0MUMyLjAzMjM3OSAtMC4wOTU2NDEgMS4xNzk1NzcgLTAuNTczODQ4IDEuMTc5NTc3IC0xLjc5MzI3NUMxLjE3OTU3NyAtMi4wNDgzMTkgMS4yNjcyNDggLTMuMzc5MzI4IDIuMTUxOTMgLTQuMzc1NTkyQzIuNzQ5Njg5IC01LjA0NTA4MSAzLjU2MjY0IC01LjM0Nzk0NSA0LjE5MjI3OSAtNS4zNDc5NDVDNS4xOTY1MTMgLTUuMzQ3OTQ1IDUuNjEwOTU5IC00LjU0Mjk2NCA1LjYxMDk1OSAtMy43ODU4MDNDNS42MTA5NTkgLTMuNjc0MjIyIDUuNTc5MDc4IC0zLjUyMjc5IDUuNTc5MDc4IC0zLjQyNzE0OEM1LjU3OTA3OCAtMy4zMjM1MzcgNS42ODI2OSAtMy4zMjM1MzcgNS43MTQ1NyAtMy4zMjM1MzdDNS44MTgxODIgLTMuMzIzNTM3IDUuODM0MTIyIC0zLjM1NTQxNyA1Ljg2NjAwMiAtMy40OTg4NzlMNi4zNDQyMDkgLTUuMzk1NzY2WicvPg0KPHBhdGggaWQ9J2cyLTY4JyBkPSdNMS4zMzEwMDkgLTAuNjI5NjM5QzEuMjU5Mjc4IC0wLjMyNjc3NSAxLjI0MzMzNyAtMC4yNjMwMTQgMC42NTM1NDkgLTAuMjYzMDE0QzAuNTAyMTE3IC0wLjI2MzAxNCAwLjQwNjQ3NiAtMC4yNjMwMTQgMC40MDY0NzYgLTAuMTExNTgyQzAuNDA2NDc2IDAgMC41MTAwODcgMCAwLjY0NTU3OSAwSDMuMzg3Mjk4QzUuMDY4OTkxIDAgNi43NDI3MTUgLTEuNjA5OTYzIDYuNzQyNzE1IC0zLjM4NzI5OEM2Ljc0MjcxNSAtNC42MDY3MjUgNS45Mjk3NjMgLTUuNDQzNTg3IDQuNzQyMjE3IC01LjQ0MzU4N0gxLjk1MjY3N0MxLjgwOTIxNSAtNS40NDM1ODcgMS43MDU2MDQgLTUuNDQzNTg3IDEuNzA1NjA0IC01LjI5MjE1NEMxLjcwNTYwNCAtNS4xODA1NzMgMS44MDEyNDUgLTUuMTgwNTczIDEuOTM2NzM3IC01LjE4MDU3M0MyLjE5OTc1MSAtNS4xODA1NzMgMi40MzA4ODQgLTUuMTgwNTczIDIuNDMwODg0IC01LjA1MzA1MUMyLjQzMDg4NCAtNS4wMjExNzEgMi40MjI5MTQgLTUuMDEzMiAyLjM5OTAwNCAtNC45MDk1ODlMMS4zMzEwMDkgLTAuNjI5NjM5Wk0zLjA5MjQwMyAtNC44ODU2NzlDMy4xNjQxMzQgLTUuMTU2NjYzIDMuMTcyMTA1IC01LjE4MDU3MyAzLjQ5ODg3OSAtNS4xODA1NzNINC40NjMyNjNDNS4zOTU3NjYgLTUuMTgwNTczIDYuMDI1NDA1IC00LjY0NjU3NSA2LjAyNTQwNSAtMy42NzQyMjJDNi4wMjU0MDUgLTMuNDExMjA4IDUuOTEzODIzIC0yLjExMjA4IDUuMjIwNDIzIC0xLjIxOTQyN0M0Ljg2OTczOCAtMC43NzMxMDEgNC4xODQzMDkgLTAuMjYzMDE0IDMuMjQzODM2IC0wLjI2MzAxNEgyLjA1NjI4OUMxLjk4NDU1OCAtMC4yNzg5NTQgMS45NjA2NDggLTAuMjc4OTU0IDEuOTYwNjQ4IC0wLjMzNDc0NUMxLjk2MDY0OCAtMC4zOTg1MDYgMS45NzY1ODggLTAuNDYyMjY3IDEuOTkyNTI4IC0wLjUxMDA4N0wzLjA5MjQwMyAtNC44ODU2NzlaJy8+DQo8cGF0aCBpZD0nZzItNjknIGQ9J001Ljk2OTYxNCAtMS44NDkwNjZDNS45ODU1NTQgLTEuODgwOTQ2IDYuMDAxNDk0IC0xLjkyODc2NyA2LjAwMTQ5NCAtMS45NjA2NDhDNi4wMDE0OTQgLTEuOTc2NTg4IDUuOTkzNTI0IC0yLjA3MjIyOSA1Ljg4MTk0MyAtMi4wNzIyMjlDNS43OTQyNzEgLTIuMDcyMjI5IDUuNzg2MzAxIC0yLjA0ODMxOSA1LjcwNjYgLTEuODcyOTc2QzUuMTk2NTEzIC0wLjcwOTM0IDQuODIxOTE4IC0wLjI2MzAxNCAzLjUyMjc5IC0wLjI2MzAxNEgyLjA3MjIyOUMyLjAwMDQ5OCAtMC4yNzg5NTQgMS45NzY1ODggLTAuMjc4OTU0IDEuOTc2NTg4IC0wLjMzNDc0NUMxLjk3NjU4OCAtMC4zOTg1MDYgMS45OTI1MjggLTAuNDYyMjY3IDIuMDA4NDY4IC0wLjUxMDA4N0wyLjU1ODQwNiAtMi42ODU5MjhIMy40MTEyMDhDMy45OTMwMjYgLTIuNjg1OTI4IDQuMTEyNTc4IC0yLjU5MDI4NiA0LjExMjU3OCAtMi4zMzUyNDNDNC4xMTI1NzggLTIuMzI3MjczIDQuMTEyNTc4IC0yLjE5OTc1MSA0LjA1Njc4NyAtMS45NzY1ODhDNC4wNDA4NDcgLTEuOTM2NzM3IDQuMDMyODc3IC0xLjg4ODkxNyA0LjAzMjg3NyAtMS44NjUwMDZDNC4wMzI4NzcgLTEuODU3MDM2IDQuMDQwODQ3IC0xLjc1MzQyNSA0LjE1MjQyOCAtMS43NTM0MjVDNC4yNDgwNyAtMS43NTM0MjUgNC4yNjQwMSAtMS44MDEyNDUgNC4yOTU4OSAtMS45MzY3MzdMNC43MTgzMDYgLTMuNjAyNDkxQzQuNzI2Mjc2IC0zLjYyNjQwMSA0Ljc1MDE4NyAtMy43NDU5NTMgNC43NTAxODcgLTMuNzYxODkzQzQuNzUwMTg3IC0zLjg0MTU5NCA0LjY4NjQyNiAtMy44ODE0NDUgNC42MzA2MzUgLTMuODgxNDQ1QzQuNTI3MDI0IC0zLjg4MTQ0NSA0LjUxOTA1NCAtMy44MjU2NTQgNC40NzkyMDMgLTMuNjkwMTYyQzQuMzE5ODAxIC0zLjA2ODQ5MyA0LjEwNDYwOCAtMi45NDg5NDEgMy40MTkxNzggLTIuOTQ4OTQxSDIuNjIyMTY3TDMuMTAwMzc0IC00Ljg1Mzc5OEMzLjE3MjEwNSAtNS4xNDA3MjIgMy4xODAwNzUgLTUuMTU2NjYzIDMuNTA2ODQ5IC01LjE1NjY2M0g0Ljc1MDE4N0M1LjcwNjYgLTUuMTU2NjYzIDYuMDA5NDY1IC00Ljk2NTM4IDYuMDA5NDY1IC00LjI2NDAxQzYuMDA5NDY1IC00LjA5NjYzOCA1Ljk2OTYxNCAtMy44OTczODUgNS45Njk2MTQgLTMuNzQ1OTUzQzUuOTY5NjE0IC0zLjY1MDMxMSA2LjAyNTQwNSAtMy42MTA0NjEgNi4wODkxNjYgLTMuNjEwNDYxQzYuMjAwNzQ3IC0zLjYxMDQ2MSA2LjIwODcxNyAtMy42ODIxOTIgNi4yMjQ2NTggLTMuODE3Njg0TDYuMzY4MTIgLTUuMTcyNjAzQzYuMzc2MDkgLTUuMjEyNDUzIDYuMzc2MDkgLTUuMjY4MjQ0IDYuMzc2MDkgLTUuMzA4MDk1QzYuMzc2MDkgLTUuNDE5Njc2IDYuMjgwNDQ4IC01LjQxOTY3NiA2LjEzNjk4NiAtNS40MTk2NzZIMS45MzY3MzdDMS43ODUzMDUgLTUuNDE5Njc2IDEuNjg5NjY0IC01LjQxOTY3NiAxLjY4OTY2NCAtNS4yNjgyNDRDMS42ODk2NjQgLTUuMTU2NjYzIDEuNzkzMjc1IC01LjE1NjY2MyAxLjkyODc2NyAtNS4xNTY2NjNDMS45NTI2NzcgLTUuMTU2NjYzIDIuMDk2MTM5IC01LjE1NjY2MyAyLjIzMTYzMSAtNS4xNDA3MjJDMi4zOTkwMDQgLTUuMTI0NzgyIDIuNDE0OTQ0IC01LjEwMDg3MiAyLjQxNDk0NCAtNS4wMjkxNDFDMi40MTQ5NDQgLTQuOTg5MjkgMi4zOTkwMDQgLTQuOTQxNDY5IDIuMzkxMDM0IC00LjkwMTYxOUwxLjMyMzAzOSAtMC42Mjk2MzlDMS4yNTEzMDggLTAuMzI2Nzc1IDEuMjM1MzY3IC0wLjI2MzAxNCAwLjY0NTU3OSAtMC4yNjMwMTRDMC40OTQxNDcgLTAuMjYzMDE0IDAuMzk4NTA2IC0wLjI2MzAxNCAwLjM5ODUwNiAtMC4xMTE1ODJDMC4zOTg1MDYgMCAwLjUwMjExNyAwIDAuNjM3NjA5IDBINC45NDk0NEM1LjE0ODY5MiAwIDUuMTU2NjYzIDAgNS4yMjA0MjMgLTAuMTQzNDYyTDUuOTY5NjE0IC0xLjg0OTA2NlonLz4NCjxwYXRoIGlkPSdnMi03MCcgZD0nTTIuNTE4NTU1IC0yLjU4MjMxNkgzLjM0NzQ0N0M0LjAwMDk5NiAtMi41ODIzMTYgNC4wMzI4NzcgLTIuNDU0Nzk1IDQuMDMyODc3IC0yLjIyMzY2MUM0LjAzMjg3NyAtMi4xNjc4NyA0LjAzMjg3NyAtMi4wODgxNjkgMy45NzcwODYgLTEuODgwOTQ2QzMuOTY5MTE2IC0xLjg0OTA2NiAzLjk2MTE0NiAtMS43ODUzMDUgMy45NjExNDYgLTEuNzYxMzk1QzMuOTYxMTQ2IC0xLjc1MzQyNSAzLjk2MTE0NiAtMS42NDk4MTMgNC4wODA2OTcgLTEuNjQ5ODEzQzQuMTc2MzM5IC0xLjY0OTgxMyA0LjIwMDI0OSAtMS43Mjk1MTQgNC4yMjQxNTkgLTEuODMzMTI2TDQuNjQ2NTc1IC0zLjUzODczQzQuNjU0NTQ1IC0zLjU1NDY3IDQuNjc4NDU2IC0zLjY1ODI4MSA0LjY3ODQ1NiAtMy42NjYyNTJDNC42Nzg0NTYgLTMuNjk4MTMyIDQuNjU0NTQ1IC0zLjc3NzgzMyA0LjU1MDkzNCAtMy43Nzc4MzNDNC40NTUyOTMgLTMuNzc3ODMzIDQuNDM5MzUyIC0zLjcwNjEwMiA0LjQxNTQ0MiAtMy42MTA0NjFDNC4yNTYwNCAtMi45ODg3OTIgNC4wNzI3MjcgLTIuODQ1MzMgMy4zNjMzODcgLTIuODQ1MzNIMi41OTAyODZMMy4wOTI0MDMgLTQuODUzNzk4QzMuMTY0MTM0IC01LjE0MDcyMiAzLjE3MjEwNSAtNS4xNTY2NjMgMy40OTg4NzkgLTUuMTU2NjYzSDQuNjcwNDg2QzUuNjE4OTI5IC01LjE1NjY2MyA1Ljg4OTkxMyAtNC45NTc0MSA1Ljg4OTkxMyAtNC4yNzE5OEM1Ljg4OTkxMyAtNC4xMDQ2MDggNS44NTAwNjIgLTMuODk3Mzg1IDUuODUwMDYyIC0zLjc0NTk1M0M1Ljg1MDA2MiAtMy42NTAzMTEgNS45MDU4NTMgLTMuNjEwNDYxIDUuOTY5NjE0IC0zLjYxMDQ2MUM2LjA4MTE5NiAtMy42MTA0NjEgNi4wODkxNjYgLTMuNjgyMTkyIDYuMTA1MTA2IC0zLjgxNzY4NEw2LjI0ODU2OCAtNS4xNzI2MDNDNi4yNTY1MzggLTUuMjEyNDUzIDYuMjU2NTM4IC01LjI2ODI0NCA2LjI1NjUzOCAtNS4zMDgwOTVDNi4yNTY1MzggLTUuNDE5Njc2IDYuMTYwODk3IC01LjQxOTY3NiA2LjAxNzQzNSAtNS40MTk2NzZIMS45Mjg3NjdDMS43ODUzMDUgLTUuNDE5Njc2IDEuNjgxNjk0IC01LjQxOTY3NiAxLjY4MTY5NCAtNS4yNzYyMTRDMS42ODE2OTQgLTUuMTU2NjYzIDEuNzc3MzM1IC01LjE1NjY2MyAxLjkxMjgyNyAtNS4xNTY2NjNDMS45Njg2MTggLTUuMTU2NjYzIDIuMDgwMTk5IC01LjE1NjY2MyAyLjIxNTY5MSAtNS4xNDA3MjJDMi4zODMwNjQgLTUuMTI0NzgyIDIuNDA2OTc0IC01LjEwODg0MiAyLjQwNjk3NCAtNS4wMjkxNDFDMi40MDY5NzQgLTQuOTg5MjkgMi4zOTkwMDQgLTQuOTU3NDEgMi4zNzUwOTMgLTQuODY5NzM4TDEuMzE1MDY4IC0wLjYyOTYzOUMxLjI0MzMzNyAtMC4zMjY3NzUgMS4yMjczOTcgLTAuMjYzMDE0IDAuNjM3NjA5IC0wLjI2MzAxNEMwLjQ4NjE3NyAtMC4yNjMwMTQgMC4zOTA1MzUgLTAuMjYzMDE0IDAuMzkwNTM1IC0wLjExMTU4MkMwLjM5MDUzNSAtMC4wNzk3MDEgMC40MTQ0NDYgMCAwLjUxODA1NyAwQzAuNjg1NDMgMCAwLjg3NjcxMiAtMC4wMjM5MSAxLjA1MjA1NSAtMC4wMjM5MUgyLjE1MTkzQzIuMzAzMzYyIC0wLjAxNTk0IDIuNTkwMjg2IDAgMi43NDE3MTkgMEMyLjc5NzUwOSAwIDIuOTA5MDkxIDAgMi45MDkwOTEgLTAuMTUxNDMyQzIuOTA5MDkxIC0wLjI2MzAxNCAyLjgxMzQ1IC0wLjI2MzAxNCAyLjY0NjA3NyAtMC4yNjMwMTRTMi40MTQ5NDQgLTAuMjYzMDE0IDIuMjMxNjMxIC0wLjI3ODk1NEMyLjAxNjQzOCAtMC4zMDI4NjQgMS45OTI1MjggLTAuMzI2Nzc1IDEuOTkyNTI4IC0wLjQyMjQxNkMxLjk5MjUyOCAtMC40MzAzODYgMS45OTI1MjggLTAuNDc4MjA3IDIuMDI0NDA4IC0wLjU5Nzc1OEwyLjUxODU1NSAtMi41ODIzMTZaJy8+DQo8L2RlZnM+DQo8ZyBpZD0ncGFnZTE1NSc+PGcgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNTQuNzkyODMzLC0yMi4xNzk0KXNjYWxlKDAuOTk2MjY0LC0wLjk5NjI2NCkiPjxnIHN0cm9rZT0iIzAwMCIgZmlsbD0iIzAwMCI+DQo8ZyBzdHJva2Utd2lkdGg9IjAuNCI+DQo8ZyBzdHJva2UtbGluZWpvaW49InJvdW5kIj4NCjxnIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+DQo8cGF0aCBkPSJNIDQyLjY3OTExIDczLjkyMjU5IEwgMTEzLjgxMDk3IDAuMCBMIDAuMCAwLjAgTCA0Mi42NzkxMSA3My45MjI1OSBNIDU2LjkwNTQ5IDAuMCBMIDc4LjI0NTA0IDM2Ljk2MTI5IEwgMjEuMzM5NTUgMzYuOTYxMjkgTCA1Ni45MDU0OSAwLjAiIGZpbGw9Im5vbmUiLz4NCjxnIHN0cm9rZT0iIzAwMCIgZmlsbD0iIzAwMCI+DQo8cGF0aCBkPSJNIDQyLjY3OTExIDczLjkyMjU5IE0gNDMuNjc5MTEgNzMuOTIyNTkgQyA0My42NzkxMSA3NC40NzQ4OCA0My4yMzE0IDc0LjkyMjU5IDQyLjY3OTExIDc0LjkyMjU5IEMgNDIuMTI2ODIgNzQuOTIyNTkgNDEuNjc5MTEgNzQuNDc0ODggNDEuNjc5MTEgNzMuOTIyNTkgQyA0MS42NzkxMSA3My4zNzAzIDQyLjEyNjgyIDcyLjkyMjU5IDQyLjY3OTExIDcyLjkyMjU5IEMgNDMuMjMxNCA3Mi45MjI1OSA0My42NzkxMSA3My4zNzAzIDQzLjY3OTExIDczLjkyMjU5IFogTSA0Mi42NzkxMSA3My45MjI1OSBNIDQyLjY3OTExIDgyLjQ1ODUiIHN0cm9rZT0ibm9uZSIvPg0KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzkuNDk1NzMsNzkuNzI1MTcpIj4NCjxnIHN0cm9rZT0ibm9uZSIgdHJhbnNmb3JtPSJzY2FsZSgtMS4wMDM3NSwxLjAwMzc1KXRyYW5zbGF0ZSgtNTQuNzkyODMzLC0yMi4xNzk0KXNjYWxlKC0xLC0xKSI+PGcgZmlsbD0iIzAwMCI+DQo8ZyBzdHJva2U9Im5vbmUiPjx1c2UgeD0nLTU0Ljc5MjgzMycgeT0nLTIyLjE3OTQnIHhsaW5rOmhyZWY9JyNnMi02NScvPjwvZz48L2c+DQo8L2c+PC9nPg0KPC9nPg0KPGcgc3Ryb2tlPSIjMDAwIiBmaWxsPSIjMDAwIj4NCjxwYXRoIGQ9Ik0gMC4wIDAuMCBNIDEuMCAwLjAgQyAxLjAgMC41NTIyOSAwLjU1MjI5IDEuMCAwLjAgMS4wIEMgLTAuNTUyMjkgMS4wIC0xLjAgMC41NTIyOSAtMS4wIDAuMCBDIC0xLjAgLTAuNTUyMjkgLTAuNTUyMjkgLTEuMCAwLjAgLTEuMCBDIDAuNTUyMjkgLTEuMCAxLjAgLTAuNTUyMjkgMS4wIDAuMCBaIE0gMC4wIDAuMCBNIC04LjUzNTkgMC4wIiBzdHJva2U9Im5vbmUiLz4NCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMS45Mzg3MiwtMi43MzMzMikiPg0KPGcgc3Ryb2tlPSJub25lIiB0cmFuc2Zvcm09InNjYWxlKC0xLjAwMzc1LDEuMDAzNzUpdHJhbnNsYXRlKC01NC43OTI4MzMsLTIyLjE3OTQpc2NhbGUoLTEsLTEpIj48ZyBmaWxsPSIjMDAwIj4NCjxnIHN0cm9rZT0ibm9uZSI+PHVzZSB4PSctNTQuNzkyODMzJyB5PSctMjIuMTc5NCcgeGxpbms6aHJlZj0nI2cyLTY2Jy8+PC9nPjwvZz4NCjwvZz48L2c+DQo8L2c+DQo8ZyBzdHJva2U9IiMwMDAiIGZpbGw9IiMwMDAiPg0KPHBhdGggZD0iTSAxMTMuODEwOTcgMC4wIE0gMTE0LjgxMDk3IDAuMCBDIDExNC44MTA5NyAwLjU1MjI5IDExNC4zNjMyNyAxLjAgMTEzLjgxMDk3IDEuMCBDIDExMy4yNTg2OCAxLjAgMTEyLjgxMDk3IDAuNTUyMjkgMTEyLjgxMDk3IDAuMCBDIDExMi44MTA5NyAtMC41NTIyOSAxMTMuMjU4NjggLTEuMCAxMTMuODEwOTcgLTEuMCBDIDExNC4zNjMyNyAtMS4wIDExNC44MTA5NyAtMC41NTIyOSAxMTQuODEwOTcgMC4wIFogTSAxMTMuODEwOTcgMC4wIE0gMTIyLjM0Njg4IDAuMCIgc3Ryb2tlPSJub25lIi8+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTkuMDM1MTcsLTIuNzMzMzIpIj4NCjxnIHN0cm9rZT0ibm9uZSIgdHJhbnNmb3JtPSJzY2FsZSgtMS4wMDM3NSwxLjAwMzc1KXRyYW5zbGF0ZSgtNTQuNzkyODMzLC0yMi4xNzk0KXNjYWxlKC0xLC0xKSI+PGcgZmlsbD0iIzAwMCI+DQo8ZyBzdHJva2U9Im5vbmUiPjx1c2UgeD0nLTU0Ljc5MjgzMycgeT0nLTIyLjE3OTQnIHhsaW5rOmhyZWY9JyNnMi02NycvPjwvZz48L2c+DQo8L2c+PC9nPg0KPC9nPg0KPGcgc3Ryb2tlPSIjMDAwIiBmaWxsPSIjMDAwIj4NCjxwYXRoIGQ9Ik0gNTYuOTA1NDkgMC4wIE0gNTcuOTA1NDkgMC4wIEMgNTcuOTA1NDkgMC41NTIyOSA1Ny40NTc3OCAxLjAgNTYuOTA1NDkgMS4wIEMgNTYuMzUzMiAxLjAgNTUuOTA1NDkgMC41NTIyOSA1NS45MDU0OSAwLjAgQyA1NS45MDU0OSAtMC41NTIyOSA1Ni4zNTMyIC0xLjAgNTYuOTA1NDkgLTEuMCBDIDU3LjQ1Nzc4IC0xLjAgNTcuOTA1NDkgLTAuNTUyMjkgNTcuOTA1NDkgMC4wIFogTSA1Ni45MDU0OSAwLjAgTSA1Ni45MDU0OSAtOC41MzU5IiBzdHJva2U9Im5vbmUiLz4NCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUzLjMwMDcyLC0xMS4yNjkyMykiPg0KPGcgc3Ryb2tlPSJub25lIiB0cmFuc2Zvcm09InNjYWxlKC0xLjAwMzc1LDEuMDAzNzUpdHJhbnNsYXRlKC01NC43OTI4MzMsLTIyLjE3OTQpc2NhbGUoLTEsLTEpIj48ZyBmaWxsPSIjMDAwIj4NCjxnIHN0cm9rZT0ibm9uZSI+PHVzZSB4PSctNTQuNzkyODMzJyB5PSctMjIuMTc5NCcgeGxpbms6aHJlZj0nI2cyLTY4Jy8+PC9nPjwvZz4NCjwvZz48L2c+DQo8L2c+DQo8ZyBzdHJva2U9IiMwMDAiIGZpbGw9IiMwMDAiPg0KPHBhdGggZD0iTSA3OC4yNDUwNCAzNi45NjEyOSBNIDc5LjI0NTA0IDM2Ljk2MTI5IEMgNzkuMjQ1MDQgMzcuNTEzNTggNzguNzk3MzMgMzcuOTYxMjkgNzguMjQ1MDQgMzcuOTYxMjkgQyA3Ny42OTI3NSAzNy45NjEyOSA3Ny4yNDUwNCAzNy41MTM1OCA3Ny4yNDUwNCAzNi45NjEyOSBDIDc3LjI0NTA0IDM2LjQwOSA3Ny42OTI3NSAzNS45NjEyOSA3OC4yNDUwNCAzNS45NjEyOSBDIDc4Ljc5NzMzIDM1Ljk2MTI5IDc5LjI0NTA0IDM2LjQwOSA3OS4yNDUwNCAzNi45NjEyOSBaIE0gNzguMjQ1MDQgMzYuOTYxMjkgTSA4Ni43ODA5NCAzNi45NjEyOSIgc3Ryb2tlPSJub25lIi8+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4My40NDIwMiwzNC4yMjc5NykiPg0KPGcgc3Ryb2tlPSJub25lIiB0cmFuc2Zvcm09InNjYWxlKC0xLjAwMzc1LDEuMDAzNzUpdHJhbnNsYXRlKC01NC43OTI4MzMsLTIyLjE3OTQpc2NhbGUoLTEsLTEpIj48ZyBmaWxsPSIjMDAwIj4NCjxnIHN0cm9rZT0ibm9uZSI+PHVzZSB4PSctNTQuNzkyODMzJyB5PSctMjIuMTc5NCcgeGxpbms6aHJlZj0nI2cyLTY5Jy8+PC9nPjwvZz4NCjwvZz48L2c+DQo8L2c+DQo8ZyBzdHJva2U9IiMwMDAiIGZpbGw9IiMwMDAiPg0KPHBhdGggZD0iTSAyMS4zMzk1NSAzNi45NjEyOSBNIDIyLjMzOTU1IDM2Ljk2MTI5IEMgMjIuMzM5NTUgMzcuNTEzNTggMjEuODkxODUgMzcuOTYxMjkgMjEuMzM5NTUgMzcuOTYxMjkgQyAyMC43ODcyNiAzNy45NjEyOSAyMC4zMzk1NSAzNy41MTM1OCAyMC4zMzk1NSAzNi45NjEyOSBDIDIwLjMzOTU1IDM2LjQwOSAyMC43ODcyNiAzNS45NjEyOSAyMS4zMzk1NSAzNS45NjEyOSBDIDIxLjg5MTg1IDM1Ljk2MTI5IDIyLjMzOTU1IDM2LjQwOSAyMi4zMzk1NSAzNi45NjEyOSBaIE0gMjEuMzM5NTUgMzYuOTYxMjkgTSAxMi44MDM2NSAzNi45NjEyOSIgc3Ryb2tlPSJub25lIi8+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5LjUyMzc2LDM0LjIyNzk3KSI+DQo8ZyBzdHJva2U9Im5vbmUiIHRyYW5zZm9ybT0ic2NhbGUoLTEuMDAzNzUsMS4wMDM3NSl0cmFuc2xhdGUoLTU0Ljc5MjgzMywtMjIuMTc5NClzY2FsZSgtMSwtMSkiPjxnIGZpbGw9IiMwMDAiPg0KPGcgc3Ryb2tlPSJub25lIj48dXNlIHg9Jy01NC43OTI4MzMnIHk9Jy0yMi4xNzk0JyB4bGluazpocmVmPScjZzItNzAnLz48L2c+PC9nPg0KPC9nPjwvZz4NCjwvZz4NCjwvZz4NCjwvZz4NCjwvZz4NCjwvZz4NCjwvZz48L2c+DQo8L3N2Zz4='><\/div> \\begin{eqnarray*}\n\\overrightarrow{AD}+\\overrightarrow{BE}+\\overrightarrow{CF}&amp;=&amp;\\overrightarrow{AE}+\\overrightarrow{ED}+\\overrightarrow{BF}+\\overrightarrow{FE}+\\overrightarrow{CD}+\\overrightarrow{DF}\\\\\n&amp;=&amp;\\overrightarrow{AE}+\\overrightarrow{BF}+\\overrightarrow{CD}+\\left(\\overrightarrow{ED}+\\overrightarrow{DF}+\\overrightarrow{FE}\\right)\\\\\n&amp;=&amp;\\overrightarrow{AE}+\\overrightarrow{BF}+\\overrightarrow{CD}.\n\\end{eqnarray*}"},{"stem":"Trong mặt phẳng tọa độ $Oxy$, tọa độ trung điểm $M$ của đoạn thẳng $AB$ với $A(3;-4)$, $B(7;2)$ là","fig":"","options":["$(5;-1)$","$(4;6)$","$(10;-2)$","$(2;3)$"],"answer":0,"solution":"$M\\left(\\dfrac{3+7}{2};\\dfrac{-4+2}{2}\\right)=(5;-1)$."},{"stem":"Cho tam giác đều $ABC$ có trọng tâm $G$. Góc giữa hai vectơ $\\overrightarrow{GA}$ và $\\overrightarrow{BG}$ bằng","fig":"","options":["$150^\\circ$","$30^\\circ$","$60^\\circ$","$120^\\circ$"],"answer":2,"solution":"<div class='q-body-flex'><div class='q-stem'>Tam giác $ABC$ đều, $G$ là trọng tâm nên $\\widehat{GAB}=\\widehat{GBA}=30^\\circ$, suy ra $\\widehat{AGB}=120^\\circ$.<br> Lấy điểm $D$ sao cho $\\overrightarrow{GD}=\\overrightarrow{BG}$ ($D$ thuộc tia đối của tia $GB$). Khi đó \\[\\left(\\overrightarrow{GA},\\overrightarrow{BG}\\right)=\\left(\\overrightarrow{GA},\\overrightarrow{GD}\\right)=\\widehat{AGD}=180^\\circ-\\widehat{AGB}=60^\\circ.\\]<\/div><div class='q-fig'><img class='fig' alt='Hình vẽ' src='data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjwhLS0gVGhpcyBmaWxlIHdhcyBnZW5lcmF0ZWQgYnkgZHZpc3ZnbSAyLjYuMyAtLT4NCjxzdmcgdmVyc2lvbj0nMS4xJyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHhtbG5zOnhsaW5rPSdodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rJyB3aWR0aD0nOTUuNjc4Njk1cHQnIGhlaWdodD0nODMuNDkxNzQ2cHQnIHZpZXdCb3g9Jy03MC4wMDc0NzYgLTkxLjEyMzQ5NyA5NS42Nzg2OTUgODMuNDkxNzQ2Jz4NCjxkZWZzPg0KPHBhdGggaWQ9J2cyLTY1JyBkPSdNMS40NzQ0NzEgLTAuOTQ4NDQzQzEuMTA3ODQ2IC0wLjM2NjYyNSAwLjc4MTA3MSAtMC4yODY5MjQgMC40OTQxNDcgLTAuMjYzMDE0QzAuNDE0NDQ2IC0wLjI1NTA0NCAwLjMxODgwNCAtMC4yNDcwNzMgMC4zMTg4MDQgLTAuMTExNTgyQzAuMzE4ODA0IC0wLjA4NzY3MSAwLjMzNDc0NSAwIDAuNDMwMzg2IDBDMC41MDIxMTcgMCAwLjU0OTkzOCAtMC4wMjM5MSAxLjEwNzg0NiAtMC4wMjM5MUMxLjY0OTgxMyAtMC4wMjM5MSAxLjgzMzEyNiAwIDEuODcyOTc2IDBTMi4wMzIzNzkgMCAyLjAzMjM3OSAtMC4xNTE0MzJDMi4wMzIzNzkgLTAuMjU1MDQ0IDEuOTI4NzY3IC0wLjI2MzAxNCAxLjg4ODkxNyAtMC4yNjMwMTRDMS43MjE1NDQgLTAuMjcwOTg0IDEuNTU0MTcyIC0wLjMzNDc0NSAxLjU1NDE3MiAtMC41MTAwODdDMS41NTQxNzIgLTAuNjI5NjM5IDEuNjE3OTMzIC0wLjczMzI1IDEuNzY5MzY1IC0wLjk2NDM4NEwyLjMxMTMzMyAtMS44NDEwOTZINC40OTUxNDNMNC42NjI1MTYgLTAuNDk0MTQ3QzQuNjYyNTE2IC0wLjM4MjU2NSA0LjUxOTA1NCAtMC4yNjMwMTQgNC4xNDQ0NTggLTAuMjYzMDE0QzQuMDI0OTA3IC0wLjI2MzAxNCAzLjkyMTI5NSAtMC4yNjMwMTQgMy45MjEyOTUgLTAuMTExNTgyQzMuOTIxMjk1IC0wLjEwMzYxMSAzLjkyOTI2NSAwIDQuMDU2Nzg3IDBDNC4xMzY0ODggMCA0LjQzOTM1MiAtMC4wMTU5NCA0LjUxMTA4MyAtMC4wMjM5MUg1LjAxMzJDNS43MzA1MTEgLTAuMDIzOTEgNS44NjYwMDIgMCA1LjkyOTc2MyAwQzUuOTYxNjQ0IDAgNi4wODkxNjYgMCA2LjA4OTE2NiAtMC4xNTE0MzJDNi4wODkxNjYgLTAuMjYzMDE0IDUuOTg1NTU0IC0wLjI2MzAxNCA1Ljg1ODAzMiAtMC4yNjMwMTRDNS40MTk2NzYgLTAuMjYzMDE0IDUuNDExNzA2IC0wLjMzNDc0NSA1LjM4Nzc5NiAtMC41MzM5OThMNC43NTgxNTcgLTUuNDU5NTI3QzQuNzM0MjQ3IC01LjYzNDg2OSA0LjcyNjI3NiAtNS42OTA2NiA0LjU5MDc4NSAtNS42OTA2NkM0LjQ0NzMyMyAtNS42OTA2NiA0LjM5OTUwMiAtNS42MTA5NTkgNC4zNTE2ODEgLTUuNTMxMjU4TDEuNDc0NDcxIC0wLjk0ODQ0M1pNMi40Nzg3MDUgLTIuMTA0MTFMNC4xMjg1MTggLTQuNzI2Mjc2TDQuNDYzMjYzIC0yLjEwNDExSDIuNDc4NzA1WicvPg0KPHBhdGggaWQ9J2cyLTY2JyBkPSdNMS4zNDY5NDkgLTAuNjI5NjM5QzEuMjc1MjE4IC0wLjMyNjc3NSAxLjI1OTI3OCAtMC4yNjMwMTQgMC42Njk0ODkgLTAuMjYzMDE0QzAuNTE4MDU3IC0wLjI2MzAxNCAwLjQyMjQxNiAtMC4yNjMwMTQgMC40MjI0MTYgLTAuMTExNTgyQzAuNDIyNDE2IDAgMC41MjYwMjcgMCAwLjY2MTUxOSAwSDMuNjE4NDMxQzQuOTMzNDk5IDAgNS45MTM4MjMgLTAuOTMyNTAzIDUuOTEzODIzIC0xLjcwNTYwNEM1LjkxMzgyMyAtMi4yODc0MjIgNS40MTE3MDYgLTIuNzU3NjU5IDQuNjE0Njk1IC0yLjg0NTMzQzUuNTM5MjI4IC0zLjAyMDY3MiA2LjMzNjIzOSAtMy42MjY0MDEgNi4zMzYyMzkgLTQuMzI3NzcxQzYuMzM2MjM5IC00LjkyNTUyOSA1Ljc1NDQyMSAtNS40NDM1ODcgNC43NTAxODcgLTUuNDQzNTg3SDEuOTY4NjE4QzEuODI1MTU2IC01LjQ0MzU4NyAxLjcyMTU0NCAtNS40NDM1ODcgMS43MjE1NDQgLTUuMjkyMTU0QzEuNzIxNTQ0IC01LjE4MDU3MyAxLjgxNzE4NiAtNS4xODA1NzMgMS45NTI2NzcgLTUuMTgwNTczQzIuMjE1NjkxIC01LjE4MDU3MyAyLjQ0NjgyNCAtNS4xODA1NzMgMi40NDY4MjQgLTUuMDUzMDUxQzIuNDQ2ODI0IC01LjAyMTE3MSAyLjQzODg1NCAtNS4wMTMyIDIuNDE0OTQ0IC00LjkwOTU4OUwxLjM0Njk0OSAtMC42Mjk2MzlaTTIuNTkwMjg2IC0yLjk0MDk3MUwzLjA3NjQ2MyAtNC44ODU2NzlDMy4xNDgxOTQgLTUuMTU2NjYzIDMuMTU2MTY0IC01LjE4MDU3MyAzLjQ4MjkzOSAtNS4xODA1NzNINC42MzA2MzVDNS40MTE3MDYgLTUuMTgwNTczIDUuNTg3MDQ5IC00LjY3MDQ4NiA1LjU4NzA0OSAtNC4zNDM3MTFDNS41ODcwNDkgLTMuNjY2MjUyIDQuODYxNzY4IC0yLjk0MDk3MSAzLjg0MTU5NCAtMi45NDA5NzFIMi41OTAyODZaTTIuMDQwMzQ5IC0wLjI2MzAxNEMxLjk2ODYxOCAtMC4yNzg5NTQgMS45NDQ3MDcgLTAuMjc4OTU0IDEuOTQ0NzA3IC0wLjMzNDc0NUMxLjk0NDcwNyAtMC4zOTg1MDYgMS45NjA2NDggLTAuNDYyMjY3IDEuOTc2NTg4IC0wLjUxMDA4N0wyLjUzNDQ5NiAtMi43MTc4MDhINC4xNTI0MjhDNC44OTM2NDkgLTIuNzE3ODA4IDUuMTQwNzIyIC0yLjIxNTY5MSA1LjE0MDcyMiAtMS43NjkzNjVDNS4xNDA3MjIgLTAuOTg4Mjk0IDQuMzc1NTkyIC0wLjI2MzAxNCAzLjQxOTE3OCAtMC4yNjMwMTRIMi4wNDAzNDlaJy8+DQo8cGF0aCBpZD0nZzItNjcnIGQ9J002LjM0NDIwOSAtNS4zOTU3NjZDNi4zNTIxNzkgLTUuNDI3NjQ2IDYuMzY4MTIgLTUuNDc1NDY3IDYuMzY4MTIgLTUuNTE1MzE4QzYuMzY4MTIgLTUuNTcxMTA4IDYuMzIwMjk5IC01LjYxMDk1OSA2LjI2NDUwOCAtNS42MTA5NTlTNi4xODQ4MDcgLTUuNTg3MDQ5IDYuMTIxMDQ2IC01LjUxNTMxOEw1LjU2MzEzOCAtNC45MDE2MTlDNS40OTE0MDcgLTUuMDA1MjMgNS4wNjg5OTEgLTUuNjEwOTU5IDQuMTM2NDg4IC01LjYxMDk1OUMyLjI4NzQyMiAtNS42MTA5NTkgMC40MjI0MTYgLTMuODk3Mzg1IDAuNDIyNDE2IC0yLjA2NDI1OUMwLjQyMjQxNiAtMC42Nzc0NiAxLjQ3NDQ3MSAwLjE2NzM3MiAyLjc0MTcxOSAwLjE2NzM3MkMzLjc4NTgwMyAwLjE2NzM3MiA0LjY3MDQ4NiAtMC40NzAyMzcgNS4xMDA4NzIgLTEuMDkxOTA1QzUuMzYzODg1IC0xLjQ4MjQ0MSA1LjQ2NzQ5NyAtMS44NjUwMDYgNS40Njc0OTcgLTEuOTEyODI3QzUuNDY3NDk3IC0xLjk4NDU1OCA1LjQxOTY3NiAtMi4wMTY0MzggNS4zNDc5NDUgLTIuMDE2NDM4QzUuMjUyMzA0IC0yLjAxNjQzOCA1LjIzNjM2NCAtMS45NzY1ODggNS4yMTI0NTMgLTEuODg4OTE3QzQuODc3NzA5IC0wLjc4OTA0MSAzLjgwMTc0MyAtMC4wOTU2NDEgMi44NDUzMyAtMC4wOTU2NDFDMi4wMzIzNzkgLTAuMDk1NjQxIDEuMTc5NTc3IC0wLjU3Mzg0OCAxLjE3OTU3NyAtMS43OTMyNzVDMS4xNzk1NzcgLTIuMDQ4MzE5IDEuMjY3MjQ4IC0zLjM3OTMyOCAyLjE1MTkzIC00LjM3NTU5MkMyLjc0OTY4OSAtNS4wNDUwODEgMy41NjI2NCAtNS4zNDc5NDUgNC4xOTIyNzkgLTUuMzQ3OTQ1QzUuMTk2NTEzIC01LjM0Nzk0NSA1LjYxMDk1OSAtNC41NDI5NjQgNS42MTA5NTkgLTMuNzg1ODAzQzUuNjEwOTU5IC0zLjY3NDIyMiA1LjU3OTA3OCAtMy41MjI3OSA1LjU3OTA3OCAtMy40MjcxNDhDNS41NzkwNzggLTMuMzIzNTM3IDUuNjgyNjkgLTMuMzIzNTM3IDUuNzE0NTcgLTMuMzIzNTM3QzUuODE4MTgyIC0zLjMyMzUzNyA1LjgzNDEyMiAtMy4zNTU0MTcgNS44NjYwMDIgLTMuNDk4ODc5TDYuMzQ0MjA5IC01LjM5NTc2NlonLz4NCjxwYXRoIGlkPSdnMi02OCcgZD0nTTEuMzMxMDA5IC0wLjYyOTYzOUMxLjI1OTI3OCAtMC4zMjY3NzUgMS4yNDMzMzcgLTAuMjYzMDE0IDAuNjUzNTQ5IC0wLjI2MzAxNEMwLjUwMjExNyAtMC4yNjMwMTQgMC40MDY0NzYgLTAuMjYzMDE0IDAuNDA2NDc2IC0wLjExMTU4MkMwLjQwNjQ3NiAwIDAuNTEwMDg3IDAgMC42NDU1NzkgMEgzLjM4NzI5OEM1LjA2ODk5MSAwIDYuNzQyNzE1IC0xLjYwOTk2MyA2Ljc0MjcxNSAtMy4zODcyOThDNi43NDI3MTUgLTQuNjA2NzI1IDUuOTI5NzYzIC01LjQ0MzU4NyA0Ljc0MjIxNyAtNS40NDM1ODdIMS45NTI2NzdDMS44MDkyMTUgLTUuNDQzNTg3IDEuNzA1NjA0IC01LjQ0MzU4NyAxLjcwNTYwNCAtNS4yOTIxNTRDMS43MDU2MDQgLTUuMTgwNTczIDEuODAxMjQ1IC01LjE4MDU3MyAxLjkzNjczNyAtNS4xODA1NzNDMi4xOTk3NTEgLTUuMTgwNTczIDIuNDMwODg0IC01LjE4MDU3MyAyLjQzMDg4NCAtNS4wNTMwNTFDMi40MzA4ODQgLTUuMDIxMTcxIDIuNDIyOTE0IC01LjAxMzIgMi4zOTkwMDQgLTQuOTA5NTg5TDEuMzMxMDA5IC0wLjYyOTYzOVpNMy4wOTI0MDMgLTQuODg1Njc5QzMuMTY0MTM0IC01LjE1NjY2MyAzLjE3MjEwNSAtNS4xODA1NzMgMy40OTg4NzkgLTUuMTgwNTczSDQuNDYzMjYzQzUuMzk1NzY2IC01LjE4MDU3MyA2LjAyNTQwNSAtNC42NDY1NzUgNi4wMjU0MDUgLTMuNjc0MjIyQzYuMDI1NDA1IC0zLjQxMTIwOCA1LjkxMzgyMyAtMi4xMTIwOCA1LjIyMDQyMyAtMS4yMTk0MjdDNC44Njk3MzggLTAuNzczMTAxIDQuMTg0MzA5IC0wLjI2MzAxNCAzLjI0MzgzNiAtMC4yNjMwMTRIMi4wNTYyODlDMS45ODQ1NTggLTAuMjc4OTU0IDEuOTYwNjQ4IC0wLjI3ODk1NCAxLjk2MDY0OCAtMC4zMzQ3NDVDMS45NjA2NDggLTAuMzk4NTA2IDEuOTc2NTg4IC0wLjQ2MjI2NyAxLjk5MjUyOCAtMC41MTAwODdMMy4wOTI0MDMgLTQuODg1Njc5WicvPg0KPHBhdGggaWQ9J2cyLTcxJyBkPSdNNi4zNTIxNzkgLTUuMzk1NzY2QzYuMzYwMTQ5IC01LjQyNzY0NiA2LjM3NjA5IC01LjQ3NTQ2NyA2LjM3NjA5IC01LjUxNTMxOEM2LjM3NjA5IC01LjU3MTEwOCA2LjMyODI2OSAtNS42MTA5NTkgNi4yNzI0NzggLTUuNjEwOTU5UzYuMTkyNzc3IC01LjU4NzA0OSA2LjEyOTAxNiAtNS41MTUzMThMNS41NzExMDggLTQuOTAxNjE5QzUuMjA0NDgzIC01LjQxMTcwNiA0LjY4NjQyNiAtNS42MTA5NTkgNC4xNDQ0NTggLTUuNjEwOTU5QzIuMjc5NDUyIC01LjYxMDk1OSAwLjQyMjQxNiAtMy44ODk0MTUgMC40MjI0MTYgLTIuMDY0MjU5QzAuNDIyNDE2IC0wLjczMzI1IDEuNDEwNzEgMC4xNjczNzIgMi43NjU2MjkgMC4xNjczNzJDMy42MjY0MDEgMC4xNjczNzIgNC4yNjQwMSAtMC4xNDM0NjIgNC41NTg5MDQgLTAuNDg2MTc3QzQuNjU0NTQ1IC0wLjIzMTEzMyA0Ljg0NTgyOCAtMC4wMDc5NyA0LjkyNTUyOSAtMC4wMDc5N0M0Ljk1NzQxIC0wLjAwNzk3IDQuOTk3MjYgLTAuMDIzOTEgNS4wMTMyIC0wLjA1NTc5MUM1LjA2MTAyMSAtMC4xOTEyODMgNS4yNTIzMDQgLTEuMDA0MjM0IDUuMzA4MDk1IC0xLjIyNzM5N0M1LjM3OTgyNiAtMS41NDYyMDIgNS40MzU2MTYgLTEuNzY5MzY1IDUuNDgzNDM3IC0xLjgzMzEyNkM1LjU1NTE2OCAtMS45Mjg3NjcgNS43MDY2IC0xLjkzNjczNyA1Ljk0NTcwNCAtMS45MzY3MzdDNS45ODU1NTQgLTEuOTM2NzM3IDYuMTA1MTA2IC0xLjkzNjczNyA2LjEwNTEwNiAtMi4wODAxOTlDNi4xMDUxMDYgLTIuMTU5OSA2LjA0OTMxNSAtMi4xOTk3NTEgNS45ODU1NTQgLTIuMTk5NzUxQzUuOTI5NzYzIC0yLjE5OTc1MSA1LjgzNDEyMiAtMi4xNzU4NDEgNS4wNjEwMjEgLTIuMTc1ODQxQzQuODYxNzY4IC0yLjE3NTg0MSA0LjU5MDc4NSAtMi4xNzU4NDEgNC40NzEyMzMgLTIuMTgzODExUzQuMDMyODc3IC0yLjE5OTc1MSAzLjkxMzMyNSAtMi4xOTk3NTFDMy44NjU1MDQgLTIuMTk5NzUxIDMuNzQ1OTUzIC0yLjE5OTc1MSAzLjc0NTk1MyAtMi4wNDgzMTlDMy43NDU5NTMgLTEuOTM2NzM3IDMuODMzNjI0IC0xLjkzNjczNyA0LjA0MDg0NyAtMS45MzY3MzdDNC4yMDgyMTkgLTEuOTM2NzM3IDQuNTExMDgzIC0xLjkzNjczNyA0LjcwMjM2NiAtMS44NjUwMDZDNC43MTAzMzYgLTEuODQ5MDY2IDQuNzE4MzA2IC0xLjgwMTI0NSA0LjcxODMwNiAtMS43NjkzNjVDNC43MTgzMDYgLTEuNzI5NTE0IDQuNjcwNDg2IC0xLjU1NDE3MiA0LjY0NjU3NSAtMS40NTA1NkM0LjU5ODc1NSAtMS4yNDMzMzcgNC41MTEwODMgLTAuOTA4NTkzIDQuNDc5MjAzIC0wLjgyODg5MkM0LjIyNDE1OSAtMC4yOTQ4OTQgMy40NTEwNTkgLTAuMDk1NjQxIDIuOTAxMTIxIC0wLjA5NTY0MUMyLjExMjA4IC0wLjA5NTY0MSAxLjE4NzU0NyAtMC41MTAwODcgMS4xODc1NDcgLTEuODA5MjE1QzEuMTg3NTQ3IC0yLjQ3MDczNSAxLjQ1ODUzMSAtMy42MTg0MzEgMi4xNTk5IC00LjM4MzU2MkMyLjkyNTAzMSAtNS4yMTI0NTMgMy43ODU4MDMgLTUuMzQ3OTQ1IDQuMjAwMjQ5IC01LjM0Nzk0NUM1LjE3MjYwMyAtNS4zNDc5NDUgNS42MTg5MjkgLTQuNTgyODE0IDUuNjE4OTI5IC0zLjc3NzgzM0M1LjYxODkyOSAtMy42NjYyNTIgNS41ODcwNDkgLTMuNTIyNzkgNS41ODcwNDkgLTMuNDI3MTQ4QzUuNTg3MDQ5IC0zLjMyMzUzNyA1LjY5MDY2IC0zLjMyMzUzNyA1LjcyMjU0IC0zLjMyMzUzN0M1LjgyNjE1MiAtMy4zMjM1MzcgNS44NDIwOTIgLTMuMzU1NDE3IDUuODczOTczIC0zLjQ5ODg3OUw2LjM1MjE3OSAtNS4zOTU3NjZaJy8+DQo8L2RlZnM+DQo8ZyBpZD0ncGFnZTE1Nic+PGcgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNTYuMzg2OTY4LC0xOS45MTgyNzIpc2NhbGUoMC45OTYyNjQsLTAuOTk2MjY0KSI+PGcgc3Ryb2tlPSIjMDAwIiBmaWxsPSIjMDAwIj4NCjxnIHN0cm9rZS13aWR0aD0iMC40Ij4NCjxnIHN0cm9rZS1saW5lam9pbj0icm91bmQiPg0KPGcgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCjxwYXRoIGQ9Ik0gMzQuMTQ1MTkgNTkuMTM5NjUgTCAwLjAgMC4wIEwgNjguMjkwNDIgMC4wIFogTSAzNC4xNDUxOSA1OS4xMzk2NSBMIDM0LjE0NTE5IDE5LjcxMzA5IE0gMC4wIDAuMCBMIDY4LjI5MDQyIDM5LjQyNjIxIE0gNjguMjkwNDIgMC4wIEwgMzQuMTQ1MTkgMTkuNzEzMDkiIGZpbGw9Im5vbmUiLz4NCjxwYXRoIGQ9Ik0gMzQuMTQ1MTkgNTkuMTM5NjUgTSAzNS4xMDUxOCA1OS4xMzk2NSBDIDM1LjEwNTE4IDU5LjY2OTgzIDM0LjY3NTM3IDYwLjA5OTY0IDM0LjE0NTE5IDYwLjA5OTY0IEMgMzMuNjE1IDYwLjA5OTY0IDMzLjE4NTIgNTkuNjY5ODMgMzMuMTg1MiA1OS4xMzk2NSBDIDMzLjE4NTIgNTguNjA5NDcgMzMuNjE1IDU4LjE3OTY2IDM0LjE0NTE5IDU4LjE3OTY2IEMgMzQuNjc1MzcgNTguMTc5NjYgMzUuMTA1MTggNTguNjA5NDcgMzUuMTA1MTggNTkuMTM5NjUgWiBNIDM0LjE0NTE5IDU5LjEzOTY1IiBzdHJva2U9Im5vbmUiLz4NCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwLjk2MTgsNjIuNjcyNjIpIj4NCjxnIHN0cm9rZT0ibm9uZSIgdHJhbnNmb3JtPSJzY2FsZSgtMS4wMDM3NSwxLjAwMzc1KXRyYW5zbGF0ZSgtNTYuMzg2OTY4LC0xOS45MTgyNzIpc2NhbGUoLTEsLTEpIj48ZyBmaWxsPSIjMDAwIj4NCjxnIHN0cm9rZT0ibm9uZSI+PHVzZSB4PSctNTYuMzg2OTY4JyB5PSctMTkuOTE4MjcyJyB4bGluazpocmVmPScjZzItNjUnLz48L2c+PC9nPg0KPC9nPjwvZz4NCjxwYXRoIGQ9Ik0gMC4wIDAuMCBNIDAuOTU5OTkgMC4wIEMgMC45NTk5OSAwLjUzMDE4IDAuNTMwMTggMC45NTk5OSAwLjAgMC45NTk5OSBDIC0wLjUzMDE4IDAuOTU5OTkgLTAuOTU5OTkgMC41MzAxOCAtMC45NTk5OSAwLjAgQyAtMC45NTk5OSAtMC41MzAxOCAtMC41MzAxOCAtMC45NTk5OSAwLjAgLTAuOTU5OTkgQyAwLjUzMDE4IC0wLjk1OTk5IDAuOTU5OTkgLTAuNTMwMTggMC45NTk5OSAwLjAgWiBNIDAuMCAwLjAiIHN0cm9rZT0ibm9uZSIvPg0KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEwLjMzODYxLC04Ljk5OTYyKSI+DQo8ZyBzdHJva2U9Im5vbmUiIHRyYW5zZm9ybT0ic2NhbGUoLTEuMDAzNzUsMS4wMDM3NSl0cmFuc2xhdGUoLTU2LjM4Njk2OCwtMTkuOTE4MjcyKXNjYWxlKC0xLC0xKSI+PGcgZmlsbD0iIzAwMCI+DQo8ZyBzdHJva2U9Im5vbmUiPjx1c2UgeD0nLTU2LjM4Njk2OCcgeT0nLTE5LjkxODI3MicgeGxpbms6aHJlZj0nI2cyLTY2Jy8+PC9nPjwvZz4NCjwvZz48L2c+DQo8cGF0aCBkPSJNIDY4LjI5MDQyIDAuMCBNIDY5LjI1MDQxIDAuMCBDIDY5LjI1MDQxIDAuNTMwMTggNjguODIwNiAwLjk1OTk5IDY4LjI5MDQyIDAuOTU5OTkgQyA2Ny43NjAyNCAwLjk1OTk5IDY3LjMzMDQzIDAuNTMwMTggNjcuMzMwNDMgMC4wIEMgNjcuMzMwNDMgLTAuNTMwMTggNjcuNzYwMjQgLTAuOTU5OTkgNjguMjkwNDIgLTAuOTU5OTkgQyA2OC44MjA2IC0wLjk1OTk5IDY5LjI1MDQxIC0wLjUzMDE4IDY5LjI1MDQxIDAuMCBaIE0gNjguMjkwNDIgMC4wIiBzdHJva2U9Im5vbmUiLz4NCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcxLjgyMzQsLTguOTk5NjIpIj4NCjxnIHN0cm9rZT0ibm9uZSIgdHJhbnNmb3JtPSJzY2FsZSgtMS4wMDM3NSwxLjAwMzc1KXRyYW5zbGF0ZSgtNTYuMzg2OTY4LC0xOS45MTgyNzIpc2NhbGUoLTEsLTEpIj48ZyBmaWxsPSIjMDAwIj4NCjxnIHN0cm9rZT0ibm9uZSI+PHVzZSB4PSctNTYuMzg2OTY4JyB5PSctMTkuOTE4MjcyJyB4bGluazpocmVmPScjZzItNjcnLz48L2c+PC9nPg0KPC9nPjwvZz4NCjxwYXRoIGQ9Ik0gMzQuMTQ1MTkgMTkuNzEzMDkgTSAzNS4xMDUxOCAxOS43MTMwOSBDIDM1LjEwNTE4IDIwLjI0MzI3IDM0LjY3NTM3IDIwLjY3MzA4IDM0LjE0NTE5IDIwLjY3MzA4IEMgMzMuNjE1IDIwLjY3MzA4IDMzLjE4NTIgMjAuMjQzMjcgMzMuMTg1MiAxOS43MTMwOSBDIDMzLjE4NTIgMTkuMTgyOSAzMy42MTUgMTguNzUzMSAzNC4xNDUxOSAxOC43NTMxIEMgMzQuNjc1MzcgMTguNzUzMSAzNS4xMDUxOCAxOS4xODI5IDM1LjEwNTE4IDE5LjcxMzA5IFogTSAzNC4xNDUxOSAxOS43MTMwOSIgc3Ryb2tlPSJub25lIi8+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMC44MzM0OCwxMC43MTM0NykiPg0KPGcgc3Ryb2tlPSJub25lIiB0cmFuc2Zvcm09InNjYWxlKC0xLjAwMzc1LDEuMDAzNzUpdHJhbnNsYXRlKC01Ni4zODY5NjgsLTE5LjkxODI3MilzY2FsZSgtMSwtMSkiPjxnIGZpbGw9IiMwMDAiPg0KPGcgc3Ryb2tlPSJub25lIj48dXNlIHg9Jy01Ni4zODY5NjgnIHk9Jy0xOS45MTgyNzInIHhsaW5rOmhyZWY9JyNnMi03MScvPjwvZz48L2c+DQo8L2c+PC9nPg0KPHBhdGggZD0iTSA2OC4yOTA0MiAzOS40MjYyMSBNIDY5LjI1MDQxIDM5LjQyNjIxIEMgNjkuMjUwNDEgMzkuOTU2MzkgNjguODIwNiA0MC4zODYyIDY4LjI5MDQyIDQwLjM4NjIgQyA2Ny43NjAyNCA0MC4zODYyIDY3LjMzMDQzIDM5Ljk1NjM5IDY3LjMzMDQzIDM5LjQyNjIxIEMgNjcuMzMwNDMgMzguODk2MDMgNjcuNzYwMjQgMzguNDY2MjIgNjguMjkwNDIgMzguNDY2MjIgQyA2OC44MjA2IDM4LjQ2NjIyIDY5LjI1MDQxIDM4Ljg5NjAzIDY5LjI1MDQxIDM5LjQyNjIxIFogTSA2OC4yOTA0MiAzOS40MjYyMSIgc3Ryb2tlPSJub25lIi8+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MS44MjM0LDM2LjY5Mjg5KSI+DQo8ZyBzdHJva2U9Im5vbmUiIHRyYW5zZm9ybT0ic2NhbGUoLTEuMDAzNzUsMS4wMDM3NSl0cmFuc2xhdGUoLTU2LjM4Njk2OCwtMTkuOTE4MjcyKXNjYWxlKC0xLC0xKSI+PGcgZmlsbD0iIzAwMCI+DQo8ZyBzdHJva2U9Im5vbmUiPjx1c2UgeD0nLTU2LjM4Njk2OCcgeT0nLTE5LjkxODI3MicgeGxpbms6aHJlZj0nI2cyLTY4Jy8+PC9nPjwvZz4NCjwvZz48L2c+DQo8L2c+DQo8L2c+DQo8L2c+DQo8L2c+DQo8L2c+PC9nPg0KPC9zdmc+'><\/div><\/div>"},{"stem":"Số quy tròn của số $352764$ đến hàng trăm là","fig":"","options":["$352000$","$352700$","$352800$","$352760$"],"answer":2,"solution":"Quy tròn đến hàng trăm: chữ số hàng chục là $6\\ge 5$ nên tăng chữ số hàng trăm thêm $1$ và thay các chữ số sau bằng $0$: $352\\,764\\approx 352\\,800$."},{"stem":"Cho mẫu số liệu $10$, $8$, $6$, $2$, $4$. Số trung bình cộng của mẫu số liệu đã cho là","fig":"","options":["$2{,}8$","$2{,}4$","$6$","$8$"],"answer":2,"solution":"Số trung bình $\\overline{x}=\\dfrac{2+4+6+8+10}{5}=6$."}],"part2":[{"stem":"Trên mặt phẳng toạ độ $Oxy$, cho tam giác $ABC$ có $A(2;-1)$, $B(-4;3)$, $C(6;8)$. Xét tính đúng sai của các mệnh đề sau:","fig":"","options":["$\\overrightarrow{OA}=2\\overrightarrow{i}-\\overrightarrow{j}$","$\\overrightarrow{AC}=(-4;-9)$","Trọng tâm của tam giác $ABC$ có tọa độ là $\\left(\\dfrac{4}{3};\\dfrac{10}{3}\\right)$","$\\widehat{ABC}\\approx 60^\\circ$ (kết quả làm tròn đến độ)"],"answers":[true,false,true,true],"solution":"<div class='tf-sol-list'><div class='tf-sol-item'><span class='tf-sol-label'>a)<\/span><div><b class='lb-true'>Đúng.<\/b> $A(2;-1)$ nên $\\overrightarrow{OA}=2\\overrightarrow{i}-\\overrightarrow{j}$.<\/div><\/div><div class='tf-sol-item'><span class='tf-sol-label'>b)<\/span><div><b class='lb-false'>Sai.<\/b> $\\overrightarrow{AC}=(6-2;8+1)=(4;9)$.<\/div><\/div><div class='tf-sol-item'><span class='tf-sol-label'>c)<\/span><div><b class='lb-true'>Đúng.<\/b> $G\\left(\\dfrac{2-4+6}{3};\\dfrac{-1+3+8}{3}\\right)=\\left(\\dfrac{4}{3};\\dfrac{10}{3}\\right)$.<\/div><\/div><div class='tf-sol-item'><span class='tf-sol-label'>d)<\/span><div><b class='lb-true'>Đúng.<\/b> $\\overrightarrow{BA}=(6;-4)$, $\\overrightarrow{BC}=(10;5)$, $\\cos\\widehat{ABC}=\\dfrac{60-20}{\\sqrt{52}\\cdot\\sqrt{125}}=\\dfrac{40}{10\\sqrt{65}}=\\dfrac{4}{\\sqrt{65}}\\approx 0{,}496$ nên $\\widehat{ABC}\\approx 60{,}26^\\circ\\approx 60^\\circ$.<\/div><\/div><\/div>"},{"stem":"Cho tam giác $ABC$. Lấy các điểm $M$, $N$, $P$, $Q$ sao cho $\\overrightarrow{BM}=\\dfrac{1}{4}\\overrightarrow{BC}$, $\\overrightarrow{AN}=\\dfrac{2}{3}\\overrightarrow{AB}$, $\\overrightarrow{AP}=\\dfrac{1}{2}\\overrightarrow{AM}$, $\\overrightarrow{AQ}=\\dfrac{2}{7}\\overrightarrow{AC}$.","fig":"<img class='fig' alt='Hình vẽ' src='data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjwhLS0gVGhpcyBmaWxlIHdhcyBnZW5lcmF0ZWQgYnkgZHZpc3ZnbSAyLjYuMyAtLT4NCjxzdmcgdmVyc2lvbj0nMS4xJyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHhtbG5zOnhsaW5rPSdodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rJyB3aWR0aD0nMTQwLjQ1MTYzNnB0JyBoZWlnaHQ9JzEwMy45NDc1MzdwdCcgdmlld0JveD0nLTcwLjAwNzQ3NiAtMTExLjU3OTI4OCAxNDAuNDUxNjM2IDEwMy45NDc1MzcnPg0KPGRlZnM+DQo8cGF0aCBpZD0nZzItNjUnIGQ9J00xLjQ3NDQ3MSAtMC45NDg0NDNDMS4xMDc4NDYgLTAuMzY2NjI1IDAuNzgxMDcxIC0wLjI4NjkyNCAwLjQ5NDE0NyAtMC4yNjMwMTRDMC40MTQ0NDYgLTAuMjU1MDQ0IDAuMzE4ODA0IC0wLjI0NzA3MyAwLjMxODgwNCAtMC4xMTE1ODJDMC4zMTg4MDQgLTAuMDg3NjcxIDAuMzM0NzQ1IDAgMC40MzAzODYgMEMwLjUwMjExNyAwIDAuNTQ5OTM4IC0wLjAyMzkxIDEuMTA3ODQ2IC0wLjAyMzkxQzEuNjQ5ODEzIC0wLjAyMzkxIDEuODMzMTI2IDAgMS44NzI5NzYgMFMyLjAzMjM3OSAwIDIuMDMyMzc5IC0wLjE1MTQzMkMyLjAzMjM3OSAtMC4yNTUwNDQgMS45Mjg3NjcgLTAuMjYzMDE0IDEuODg4OTE3IC0wLjI2MzAxNEMxLjcyMTU0NCAtMC4yNzA5ODQgMS41NTQxNzIgLTAuMzM0NzQ1IDEuNTU0MTcyIC0wLjUxMDA4N0MxLjU1NDE3MiAtMC42Mjk2MzkgMS42MTc5MzMgLTAuNzMzMjUgMS43NjkzNjUgLTAuOTY0Mzg0TDIuMzExMzMzIC0xLjg0MTA5Nkg0LjQ5NTE0M0w0LjY2MjUxNiAtMC40OTQxNDdDNC42NjI1MTYgLTAuMzgyNTY1IDQuNTE5MDU0IC0wLjI2MzAxNCA0LjE0NDQ1OCAtMC4yNjMwMTRDNC4wMjQ5MDcgLTAuMjYzMDE0IDMuOTIxMjk1IC0wLjI2MzAxNCAzLjkyMTI5NSAtMC4xMTE1ODJDMy45MjEyOTUgLTAuMTAzNjExIDMuOTI5MjY1IDAgNC4wNTY3ODcgMEM0LjEzNjQ4OCAwIDQuNDM5MzUyIC0wLjAxNTk0IDQuNTExMDgzIC0wLjAyMzkxSDUuMDEzMkM1LjczMDUxMSAtMC4wMjM5MSA1Ljg2NjAwMiAwIDUuOTI5NzYzIDBDNS45NjE2NDQgMCA2LjA4OTE2NiAwIDYuMDg5MTY2IC0wLjE1MTQzMkM2LjA4OTE2NiAtMC4yNjMwMTQgNS45ODU1NTQgLTAuMjYzMDE0IDUuODU4MDMyIC0wLjI2MzAxNEM1LjQxOTY3NiAtMC4yNjMwMTQgNS40MTE3MDYgLTAuMzM0NzQ1IDUuMzg3Nzk2IC0wLjUzMzk5OEw0Ljc1ODE1NyAtNS40NTk1MjdDNC43MzQyNDcgLTUuNjM0ODY5IDQuNzI2Mjc2IC01LjY5MDY2IDQuNTkwNzg1IC01LjY5MDY2QzQuNDQ3MzIzIC01LjY5MDY2IDQuMzk5NTAyIC01LjYxMDk1OSA0LjM1MTY4MSAtNS41MzEyNThMMS40NzQ0NzEgLTAuOTQ4NDQzWk0yLjQ3ODcwNSAtMi4xMDQxMUw0LjEyODUxOCAtNC43MjYyNzZMNC40NjMyNjMgLTIuMTA0MTFIMi40Nzg3MDVaJy8+DQo8cGF0aCBpZD0nZzItNjYnIGQ9J00xLjM0Njk0OSAtMC42Mjk2MzlDMS4yNzUyMTggLTAuMzI2Nzc1IDEuMjU5Mjc4IC0wLjI2MzAxNCAwLjY2OTQ4OSAtMC4yNjMwMTRDMC41MTgwNTcgLTAuMjYzMDE0IDAuNDIyNDE2IC0wLjI2MzAxNCAwLjQyMjQxNiAtMC4xMTE1ODJDMC40MjI0MTYgMCAwLjUyNjAyNyAwIDAuNjYxNTE5IDBIMy42MTg0MzFDNC45MzM0OTkgMCA1LjkxMzgyMyAtMC45MzI1MDMgNS45MTM4MjMgLTEuNzA1NjA0QzUuOTEzODIzIC0yLjI4NzQyMiA1LjQxMTcwNiAtMi43NTc2NTkgNC42MTQ2OTUgLTIuODQ1MzNDNS41MzkyMjggLTMuMDIwNjcyIDYuMzM2MjM5IC0zLjYyNjQwMSA2LjMzNjIzOSAtNC4zMjc3NzFDNi4zMzYyMzkgLTQuOTI1NTI5IDUuNzU0NDIxIC01LjQ0MzU4NyA0Ljc1MDE4NyAtNS40NDM1ODdIMS45Njg2MThDMS44MjUxNTYgLTUuNDQzNTg3IDEuNzIxNTQ0IC01LjQ0MzU4NyAxLjcyMTU0NCAtNS4yOTIxNTRDMS43MjE1NDQgLTUuMTgwNTczIDEuODE3MTg2IC01LjE4MDU3MyAxLjk1MjY3NyAtNS4xODA1NzNDMi4yMTU2OTEgLTUuMTgwNTczIDIuNDQ2ODI0IC01LjE4MDU3MyAyLjQ0NjgyNCAtNS4wNTMwNTFDMi40NDY4MjQgLTUuMDIxMTcxIDIuNDM4ODU0IC01LjAxMzIgMi40MTQ5NDQgLTQuOTA5NTg5TDEuMzQ2OTQ5IC0wLjYyOTYzOVpNMi41OTAyODYgLTIuOTQwOTcxTDMuMDc2NDYzIC00Ljg4NTY3OUMzLjE0ODE5NCAtNS4xNTY2NjMgMy4xNTYxNjQgLTUuMTgwNTczIDMuNDgyOTM5IC01LjE4MDU3M0g0LjYzMDYzNUM1LjQxMTcwNiAtNS4xODA1NzMgNS41ODcwNDkgLTQuNjcwNDg2IDUuNTg3MDQ5IC00LjM0MzcxMUM1LjU4NzA0OSAtMy42NjYyNTIgNC44NjE3NjggLTIuOTQwOTcxIDMuODQxNTk0IC0yLjk0MDk3MUgyLjU5MDI4NlpNMi4wNDAzNDkgLTAuMjYzMDE0QzEuOTY4NjE4IC0wLjI3ODk1NCAxLjk0NDcwNyAtMC4yNzg5NTQgMS45NDQ3MDcgLTAuMzM0NzQ1QzEuOTQ0NzA3IC0wLjM5ODUwNiAxLjk2MDY0OCAtMC40NjIyNjcgMS45NzY1ODggLTAuNTEwMDg3TDIuNTM0NDk2IC0yLjcxNzgwOEg0LjE1MjQyOEM0Ljg5MzY0OSAtMi43MTc4MDggNS4xNDA3MjIgLTIuMjE1NjkxIDUuMTQwNzIyIC0xLjc2OTM2NUM1LjE0MDcyMiAtMC45ODgyOTQgNC4zNzU1OTIgLTAuMjYzMDE0IDMuNDE5MTc4IC0wLjI2MzAxNEgyLjA0MDM0OVonLz4NCjxwYXRoIGlkPSdnMi02NycgZD0nTTYuMzQ0MjA5IC01LjM5NTc2NkM2LjM1MjE3OSAtNS40Mjc2NDYgNi4zNjgxMiAtNS40NzU0NjcgNi4zNjgxMiAtNS41MTUzMThDNi4zNjgxMiAtNS41NzExMDggNi4zMjAyOTkgLTUuNjEwOTU5IDYuMjY0NTA4IC01LjYxMDk1OVM2LjE4NDgwNyAtNS41ODcwNDkgNi4xMjEwNDYgLTUuNTE1MzE4TDUuNTYzMTM4IC00LjkwMTYxOUM1LjQ5MTQwNyAtNS4wMDUyMyA1LjA2ODk5MSAtNS42MTA5NTkgNC4xMzY0ODggLTUuNjEwOTU5QzIuMjg3NDIyIC01LjYxMDk1OSAwLjQyMjQxNiAtMy44OTczODUgMC40MjI0MTYgLTIuMDY0MjU5QzAuNDIyNDE2IC0wLjY3NzQ2IDEuNDc0NDcxIDAuMTY3MzcyIDIuNzQxNzE5IDAuMTY3MzcyQzMuNzg1ODAzIDAuMTY3MzcyIDQuNjcwNDg2IC0wLjQ3MDIzNyA1LjEwMDg3MiAtMS4wOTE5MDVDNS4zNjM4ODUgLTEuNDgyNDQxIDUuNDY3NDk3IC0xLjg2NTAwNiA1LjQ2NzQ5NyAtMS45MTI4MjdDNS40Njc0OTcgLTEuOTg0NTU4IDUuNDE5Njc2IC0yLjAxNjQzOCA1LjM0Nzk0NSAtMi4wMTY0MzhDNS4yNTIzMDQgLTIuMDE2NDM4IDUuMjM2MzY0IC0xLjk3NjU4OCA1LjIxMjQ1MyAtMS44ODg5MTdDNC44Nzc3MDkgLTAuNzg5MDQxIDMuODAxNzQzIC0wLjA5NTY0MSAyLjg0NTMzIC0wLjA5NTY0MUMyLjAzMjM3OSAtMC4wOTU2NDEgMS4xNzk1NzcgLTAuNTczODQ4IDEuMTc5NTc3IC0xLjc5MzI3NUMxLjE3OTU3NyAtMi4wNDgzMTkgMS4yNjcyNDggLTMuMzc5MzI4IDIuMTUxOTMgLTQuMzc1NTkyQzIuNzQ5Njg5IC01LjA0NTA4MSAzLjU2MjY0IC01LjM0Nzk0NSA0LjE5MjI3OSAtNS4zNDc5NDVDNS4xOTY1MTMgLTUuMzQ3OTQ1IDUuNjEwOTU5IC00LjU0Mjk2NCA1LjYxMDk1OSAtMy43ODU4MDNDNS42MTA5NTkgLTMuNjc0MjIyIDUuNTc5MDc4IC0zLjUyMjc5IDUuNTc5MDc4IC0zLjQyNzE0OEM1LjU3OTA3OCAtMy4zMjM1MzcgNS42ODI2OSAtMy4zMjM1MzcgNS43MTQ1NyAtMy4zMjM1MzdDNS44MTgxODIgLTMuMzIzNTM3IDUuODM0MTIyIC0zLjM1NTQxNyA1Ljg2NjAwMiAtMy40OTg4NzlMNi4zNDQyMDkgLTUuMzk1NzY2WicvPg0KPHBhdGggaWQ9J2cyLTc3JyBkPSdNNy43Mzg5NzkgLTQuNzk4MDA3QzcuODE4NjggLTUuMTA4ODQyIDcuODM0NjIgLTUuMTgwNTczIDguMzkyNTI4IC01LjE4MDU3M0M4LjU3NTg0MSAtNS4xODA1NzMgOC42NzE0ODIgLTUuMTgwNTczIDguNjcxNDgyIC01LjMzMjAwNUM4LjY3MTQ4MiAtNS40NDM1ODcgOC41Njc4NyAtNS40NDM1ODcgOC40MjQ0MDggLTUuNDQzNTg3SDcuMzk2MjY0QzcuMTgxMDcxIC01LjQ0MzU4NyA3LjE1NzE2MSAtNS40NDM1ODcgNy4wNTM1NDkgLTUuMjg0MTg0TDQuMDQ4ODE3IC0wLjczMzI1TDMuMzM5NDc3IC01LjIyODM5NEMzLjMwNzU5NyAtNS40Mjc2NDYgMy4yOTk2MjYgLTUuNDQzNTg3IDMuMDYwNTIzIC01LjQ0MzU4N0gxLjk4NDU1OEMxLjg0MTA5NiAtNS40NDM1ODcgMS43Mzc0ODQgLTUuNDQzNTg3IDEuNzM3NDg0IC01LjI5MjE1NEMxLjczNzQ4NCAtNS4xODA1NzMgMS44NDEwOTYgLTUuMTgwNTczIDEuOTY4NjE4IC01LjE4MDU3M0MyLjIzMTYzMSAtNS4xODA1NzMgMi40NjI3NjUgLTUuMTgwNTczIDIuNDYyNzY1IC01LjA1MzA1MUMyLjQ2Mjc2NSAtNS4wMjExNzEgMi40NTQ3OTUgLTUuMDEzMiAyLjQzMDg4NCAtNC45MDk1ODlMMS40MTg2OCAtMC44NTI4MDJDMS4zMjMwMzkgLTAuNDU0Mjk2IDEuMTE1ODE2IC0wLjI3ODk1NCAwLjU4MTgxOCAtMC4yNjMwMTRDMC41MzM5OTggLTAuMjYzMDE0IDAuNDM4MzU2IC0wLjI1NTA0NCAwLjQzODM1NiAtMC4xMTE1ODJDMC40MzgzNTYgLTAuMDYzNzYxIDAuNDc4MjA3IDAgMC41NTc5MDggMEMwLjU4OTc4OCAwIDAuNzczMTAxIC0wLjAyMzkxIDEuMzQ2OTQ5IC0wLjAyMzkxQzEuOTc2NTg4IC0wLjAyMzkxIDIuMDk2MTM5IDAgMi4xNjc4NyAwQzIuMTk5NzUxIDAgMi4zMTkzMDMgMCAyLjMxOTMwMyAtMC4xNTE0MzJDMi4zMTkzMDMgLTAuMjQ3MDczIDIuMjMxNjMxIC0wLjI2MzAxNCAyLjE3NTg0MSAtMC4yNjMwMTRDMS44ODg5MTcgLTAuMjcwOTg0IDEuNjQ5ODEzIC0wLjMxODgwNCAxLjY0OTgxMyAtMC41OTc3NThDMS42NDk4MTMgLTAuNjM3NjA5IDEuNjczNzI0IC0wLjc0OTE5MSAxLjY3MzcyNCAtMC43NTcxNjFMMi43NTc2NTkgLTUuMDg0OTMySDIuNzY1NjI5TDMuNTM4NzMgLTAuMjE1MTkzQzMuNTYyNjQgLTAuMDg3NjcxIDMuNTcwNjEgMCAzLjY4MjE5MiAwUzMuODQ5NTY0IC0wLjA4NzY3MSAzLjg5NzM4NSAtMC4xNTk0MDJMNy4xNzMxMDEgLTUuMTQ4NjkyTDcuMTgxMDcxIC01LjE0MDcyMkw2LjA1NzI4NSAtMC42Mjk2MzlDNS45ODU1NTQgLTAuMzI2Nzc1IDUuOTY5NjE0IC0wLjI2MzAxNCA1LjM3OTgyNiAtMC4yNjMwMTRDNS4yMjgzOTQgLTAuMjYzMDE0IDUuMTMyNzUyIC0wLjI2MzAxNCA1LjEzMjc1MiAtMC4xMTE1ODJDNS4xMzI3NTIgLTAuMDc5NzAxIDUuMTU2NjYzIDAgNS4yNjAyNzQgMFM1LjYwMjk4OSAtMC4wMTU5NCA1LjcxNDU3IC0wLjAyMzkxSDYuMjI0NjU4QzYuOTY1ODc4IC0wLjAyMzkxIDcuMTU3MTYxIDAgNy4yMTI5NTEgMEM3LjI2MDc3MiAwIDcuMzcyMzU0IDAgNy4zNzIzNTQgLTAuMTUxNDMyQzcuMzcyMzU0IC0wLjI2MzAxNCA3LjI2ODc0MiAtMC4yNjMwMTQgNy4xMzMyNSAtMC4yNjMwMTRDNy4xMDkzNCAtMC4yNjMwMTQgNi45NjU4NzggLTAuMjYzMDE0IDYuODMwMzg2IC0wLjI3ODk1NEM2LjY2MzAxNCAtMC4yOTQ4OTQgNi42NDcwNzMgLTAuMzE4ODA0IDYuNjQ3MDczIC0wLjM5MDUzNUM2LjY0NzA3MyAtMC40MzAzODYgNi42NjMwMTQgLTAuNDc4MjA3IDYuNjcwOTg0IC0wLjUxODA1N0w3LjczODk3OSAtNC43OTgwMDdaJy8+DQo8cGF0aCBpZD0nZzItNzgnIGQ9J002LjMxMjMyOSAtNC41NzQ4NDRDNi40MDc5NyAtNC45NjUzOCA2LjU4MzMxMyAtNS4xNTY2NjMgNy4xNTcxNjEgLTUuMTgwNTczQzcuMjM2ODYyIC01LjE4MDU3MyA3LjMwMDYyMyAtNS4yMjgzOTQgNy4zMDA2MjMgLTUuMzMyMDA1QzcuMzAwNjIzIC01LjM3OTgyNiA3LjI2MDc3MiAtNS40NDM1ODcgNy4xODEwNzEgLTUuNDQzNTg3QzcuMTI1MjggLTUuNDQzNTg3IDYuOTczODQ4IC01LjQxOTY3NiA2LjM4NDA2IC01LjQxOTY3NkM1Ljc0NjQ1MSAtNS40MTk2NzYgNS42NDI4MzkgLTUuNDQzNTg3IDUuNTcxMTA4IC01LjQ0MzU4N0M1LjQ0MzU4NyAtNS40NDM1ODcgNS40MTk2NzYgLTUuMzU1OTE1IDUuNDE5Njc2IC01LjI5MjE1NEM1LjQxOTY3NiAtNS4xODg1NDMgNS41MjMyODggLTUuMTgwNTczIDUuNTk1MDE5IC01LjE4MDU3M0M2LjA4MTE5NiAtNS4xNjQ2MzMgNi4wODExOTYgLTQuOTQ5NDQgNi4wODExOTYgLTQuODM3ODU4QzYuMDgxMTk2IC00Ljc5ODAwNyA2LjA4MTE5NiAtNC43NTgxNTcgNi4wNDkzMTUgLTQuNjMwNjM1TDUuMTcyNjAzIC0xLjEzOTcyNkwzLjI1MTgwNiAtNS4zMDAxMjVDMy4xODgwNDUgLTUuNDQzNTg3IDMuMTcyMTA1IC01LjQ0MzU4NyAyLjk4MDgyMiAtNS40NDM1ODdIMS45NDQ3MDdDMS44MDEyNDUgLTUuNDQzNTg3IDEuNjk3NjM0IC01LjQ0MzU4NyAxLjY5NzYzNCAtNS4yOTIxNTRDMS42OTc2MzQgLTUuMTgwNTczIDEuNzkzMjc1IC01LjE4MDU3MyAxLjk2MDY0OCAtNS4xODA1NzNDMi4wMjQ0MDggLTUuMTgwNTczIDIuMjYzNTEyIC01LjE4MDU3MyAyLjQ0NjgyNCAtNS4xMzI3NTJMMS4zNzg4MjkgLTAuODUyODAyQzEuMjgzMTg4IC0wLjQ1NDI5NiAxLjA3NTk2NSAtMC4yNzg5NTQgMC41NDE5NjggLTAuMjYzMDE0QzAuNDk0MTQ3IC0wLjI2MzAxNCAwLjM5ODUwNiAtMC4yNTUwNDQgMC4zOTg1MDYgLTAuMTExNTgyQzAuMzk4NTA2IC0wLjA2Mzc2MSAwLjQzODM1NiAwIDAuNTE4MDU3IDBDMC41NDk5MzggMCAwLjczMzI1IC0wLjAyMzkxIDEuMzA3MDk4IC0wLjAyMzkxQzEuOTM2NzM3IC0wLjAyMzkxIDIuMDU2Mjg5IDAgMi4xMjgwMiAwQzIuMTU5OSAwIDIuMjc5NDUyIDAgMi4yNzk0NTIgLTAuMTUxNDMyQzIuMjc5NDUyIC0wLjI0NzA3MyAyLjE5MTc4MSAtMC4yNjMwMTQgMi4xMzU5OSAtMC4yNjMwMTRDMS44NDkwNjYgLTAuMjcwOTg0IDEuNjA5OTYzIC0wLjMxODgwNCAxLjYwOTk2MyAtMC41OTc3NThDMS42MDk5NjMgLTAuNjM3NjA5IDEuNjMzODczIC0wLjc0OTE5MSAxLjYzMzg3MyAtMC43NTcxNjFMMi42Nzc5NTggLTQuOTE3NTU5SDIuNjg1OTI4TDQuOTAxNjE5IC0wLjE0MzQ2MkM0Ljk1NzQxIC0wLjAxNTk0IDQuOTY1MzggMCA1LjA1MzA1MSAwQzUuMTY0NjMzIDAgNS4xNzI2MDMgLTAuMDMxODggNS4yMDQ0ODMgLTAuMTY3MzcyTDYuMzEyMzI5IC00LjU3NDg0NFonLz4NCjxwYXRoIGlkPSdnMi04MCcgZD0nTTIuNTEwNTg1IC0yLjQ4NjY3NUgzLjk2MTE0NkM1LjEwODg0MiAtMi40ODY2NzUgNi4zMDQzNTkgLTMuMjgzNjg2IDYuMzA0MzU5IC00LjIyNDE1OUM2LjMwNDM1OSAtNC45MDE2MTkgNS42NjY3NSAtNS40NDM1ODcgNC42Mzg2MDUgLTUuNDQzNTg3SDEuOTUyNjc3QzEuODA5MjE1IC01LjQ0MzU4NyAxLjcwNTYwNCAtNS40NDM1ODcgMS43MDU2MDQgLTUuMjkyMTU0QzEuNzA1NjA0IC01LjE4MDU3MyAxLjgwOTIxNSAtNS4xODA1NzMgMS45MzY3MzcgLTUuMTgwNTczQzIuMTk5NzUxIC01LjE4MDU3MyAyLjQzMDg4NCAtNS4xODA1NzMgMi40MzA4ODQgLTUuMDUzMDUxQzIuNDMwODg0IC01LjAyMTE3MSAyLjQyMjkxNCAtNS4wMTMyIDIuMzk5MDA0IC00LjkwOTU4OUwxLjMzMTAwOSAtMC42Mjk2MzlDMS4yNTkyNzggLTAuMzM0NzQ1IDEuMjQzMzM3IC0wLjI2MzAxNCAwLjY3NzQ2IC0wLjI2MzAxNEMwLjQ5NDE0NyAtMC4yNjMwMTQgMC40MDY0NzYgLTAuMjYzMDE0IDAuNDA2NDc2IC0wLjExMTU4MkMwLjQwNjQ3NiAtMC4wNzk3MDEgMC40MzAzODYgMCAwLjUzMzk5OCAwQzAuNjg1NDMgMCAwLjg3NjcxMiAtMC4wMTU5NCAxLjAyODE0NCAtMC4wMjM5MUgxLjUzODIzMkMyLjMwMzM2MiAtMC4wMjM5MSAyLjUxMDU4NSAwIDIuNTY2Mzc2IDBDMi42MTQxOTcgMCAyLjcyNTc3OCAwIDIuNzI1Nzc4IC0wLjE1MTQzMkMyLjcyNTc3OCAtMC4yNjMwMTQgMi42MjIxNjcgLTAuMjYzMDE0IDIuNDg2Njc1IC0wLjI2MzAxNEMyLjQ2Mjc2NSAtMC4yNjMwMTQgMi4zMTkzMDMgLTAuMjYzMDE0IDIuMTgzODExIC0wLjI3ODk1NEMyLjAxNjQzOCAtMC4yOTQ4OTQgMi4wMDA0OTggLTAuMzE4ODA0IDIuMDAwNDk4IC0wLjM5MDUzNUMyLjAwMDQ5OCAtMC40MzAzODYgMi4wMTY0MzggLTAuNDc4MjA3IDIuMDI0NDA4IC0wLjUxODA1N0wyLjUxMDU4NSAtMi40ODY2NzVaTTMuMDkyNDAzIC00Ljg4NTY3OUMzLjE2NDEzNCAtNS4xNTY2NjMgMy4xNzIxMDUgLTUuMTgwNTczIDMuNDk4ODc5IC01LjE4MDU3M0g0LjM3NTU5MkM1LjAyOTE0MSAtNS4xODA1NzMgNS41MzEyNTggLTQuOTg5MjkgNS41MzEyNTggLTQuMzk5NTAyQzUuNTMxMjU4IC00LjI5NTg5IDUuNDkxNDA3IC0zLjU4NjU1IDUuMDQ1MDgxIC0zLjE0ODE5NEM0LjkyNTUyOSAtMy4wMjg2NDMgNC41NDI5NjQgLTIuNzI1Nzc4IDMuNzYxODkzIC0yLjcyNTc3OEgyLjU1MDQzNkwzLjA5MjQwMyAtNC44ODU2NzlaJy8+DQo8cGF0aCBpZD0nZzItODEnIGQ9J00zLjczNzk4MyAtMC4wNTU3OTFDNC45ODEzMiAtMC41MDIxMTcgNi4yMjQ2NTggLTEuODY1MDA2IDYuMjI0NjU4IC0zLjQyNzE0OEM2LjIyNDY1OCAtNC43MzQyNDcgNS4zMTYwNjUgLTUuNjEwOTU5IDQuMDQwODQ3IC01LjYxMDk1OUMyLjE4MzgxMSAtNS42MTA5NTkgMC40MDY0NzYgLTMuNzY5ODYzIDAuNDA2NDc2IC0xLjk5MjUyOEMwLjQwNjQ3NiAtMC43NjUxMzEgMS4yNjcyNDggMC4xNjczNzIgMi42MDYyMjcgMC4xNjczNzJDMi44MjE0MiAwLjE2NzM3MiAzLjA5MjQwMyAwLjE0MzQ2MiAzLjQxMTIwOCAwLjA1NTc5MUMzLjQxMTIwOCAwLjE1MTQzMiAzLjM5NTI2OCAwLjQ1NDI5NiAzLjM5NTI2OCAwLjUxODA1N0MzLjM5NTI2OCAwLjg0NDgzMiAzLjM5NTI2OCAxLjU0NjIwMiA0LjEyMDU0OCAxLjU0NjIwMkM1LjA2ODk5MSAxLjU0NjIwMiA1LjUwNzM0NyAwLjE0MzQ2MiA1LjUwNzM0NyAwQzUuNTA3MzQ3IC0wLjA1NTc5MSA1LjQ1OTUyNyAtMC4xMTE1ODIgNS4zOTU3NjYgLTAuMTExNTgyQzUuMzE2MDY1IC0wLjExMTU4MiA1LjI5MjE1NCAtMC4wMzE4OCA1LjI4NDE4NCAtMC4wMDc5N0M1LjExNjgxMiAwLjUxODA1NyA0LjY1NDU0NSAwLjc0MTIyIDQuMzE5ODAxIDAuNzQxMjJDNC4wNDA4NDcgMC43NDEyMiAzLjg0OTU2NCAwLjYzNzYwOSAzLjczNzk4MyAtMC4wNTU3OTFaTTIuMDk2MTM5IC0wLjE4MzMxM0MxLjQ2NjUwMSAtMC40MzAzODYgMS4xNTU2NjYgLTEuMDA0MjM0IDEuMTU1NjY2IC0xLjc3NzMzNUMxLjE1NTY2NiAtMi4zMTkzMDMgMS4zMzg5NzkgLTMuMzU1NDE3IDEuOTg0NTU4IC00LjIzMjEzQzIuNTAyNjE1IC00LjkyNTUyOSAzLjI3NTcxNiAtNS4zNjM4ODUgMy45NzcwODYgLTUuMzYzODg1QzQuODEzOTQ4IC01LjM2Mzg4NSA1LjQ4MzQzNyAtNC43NzQwOTcgNS40ODM0MzcgLTMuNjUwMzExQzUuNDgzNDM3IC0zLjIyNzg5NSA1LjMyNDAzNSAtMS4yNzUyMTggMy42OTAxNjIgLTAuMzUwNjg1QzMuNTk0NTIxIC0wLjgwNDk4MSAzLjQzNTExOCAtMS4yMDM0ODcgMi45MTcwNjEgLTEuMjAzNDg3QzIuNDYyNzY1IC0xLjIwMzQ4NyAyLjA1NjI4OSAtMC43OTcwMTEgMi4wNTYyODkgLTAuMzkwNTM1QzIuMDU2Mjg5IC0wLjMxODgwNCAyLjA3MjIyOSAtMC4yNDcwNzMgMi4wOTYxMzkgLTAuMTgzMzEzWk0zLjQxOTE3OCAtMC4yMzExMzNDMy4yNTE4MDYgLTAuMTU5NDAyIDIuOTY0ODgyIC0wLjA3OTcwMSAyLjY2MjAxNyAtMC4wNzk3MDFDMi41NjYzNzYgLTAuMDc5NzAxIDIuMjc5NDUyIC0wLjA3OTcwMSAyLjI3OTQ1MiAtMC4zOTA1MzVDMi4yNzk0NTIgLTAuNjY5NDg5IDIuNTc0MzQ2IC0wLjk4MDMyNCAyLjkyNTAzMSAtMC45ODAzMjRTMy40MTEyMDggLTAuNzY1MTMxIDMuNDE5MTc4IC0wLjIzMTEzM1onLz4NCjwvZGVmcz4NCjxnIGlkPSdwYWdlMTU3Jz48ZyBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC01Ni4zODY5NjgsLTE5LjkxODI3MilzY2FsZSgwLjk5NjI2NCwtMC45OTYyNjQpIj48ZyBzdHJva2U9IiMwMDAiIGZpbGw9IiMwMDAiPg0KPGcgc3Ryb2tlLXdpZHRoPSIwLjQiPg0KPGcgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCjxnIHN0cm9rZS1saW5lam9pbj0icm91bmQiPg0KPHBhdGggZD0iTSAzMS44Njg3MSA3OS42NzIxNSBMIDAuMCAwLjAgTCAxMTMuODE3MzggMC4wIFoiIGZpbGw9Im5vbmUiLz4NCjxwYXRoIGQ9Ik0gMzEuODY4NzEgNzkuNjcyMTUgTCAyOC40NTQzMyAwLjAiIGZpbGw9Im5vbmUiLz4NCjxnIHN0cm9rZS1kYXNoYXJyYXk9IjMuMCwzLjAiIHN0cm9rZS1kYXNob2Zmc2V0PSIwLjAiPg0KPHBhdGggZD0iTSAxMC42MjM4IDI2LjU1ODE4IEwgNTUuMjgzNDYgNTYuOTA4NjgiIGZpbGw9Im5vbmUiLz4NCjwvZz4NCjxwYXRoIGQ9Ik0gMzEuODY4NzEgNzkuNjcyMTUgTSAzMy4wNjg3MSA3OS42NzIxNSBDIDMzLjA2ODcxIDgwLjMzNDg4IDMyLjUzMTQ1IDgwLjg3MjE1IDMxLjg2ODcxIDgwLjg3MjE1IEMgMzEuMjA1OTggODAuODcyMTUgMzAuNjY4NzIgODAuMzM0ODggMzAuNjY4NzIgNzkuNjcyMTUgQyAzMC42Njg3MiA3OS4wMDk0MSAzMS4yMDU5OCA3OC40NzIxNSAzMS44Njg3MSA3OC40NzIxNSBDIDMyLjUzMTQ1IDc4LjQ3MjE1IDMzLjA2ODcxIDc5LjAwOTQxIDMzLjA2ODcxIDc5LjY3MjE1IFogTSAzMS44Njg3MSA3OS42NzIxNSIgc3Ryb2tlPSJub25lIi8+DQo8cGF0aCBkPSJNIDAuMCAwLjAgTSAxLjIgMC4wIEMgMS4yIDAuNjYyNzMgMC42NjI3MyAxLjIgMC4wIDEuMiBDIC0wLjY2MjczIDEuMiAtMS4yIDAuNjYyNzMgLTEuMiAwLjAgQyAtMS4yIC0wLjY2MjczIC0wLjY2MjczIC0xLjIgMC4wIC0xLjIgQyAwLjY2MjczIC0xLjIgMS4yIC0wLjY2MjczIDEuMiAwLjAgWiBNIDAuMCAwLjAiIHN0cm9rZT0ibm9uZSIvPg0KPHBhdGggZD0iTSAxMTMuODE3MzggMC4wIE0gMTE1LjAxNzM4IDAuMCBDIDExNS4wMTczOCAwLjY2MjczIDExNC40ODAxMiAxLjIgMTEzLjgxNzM4IDEuMiBDIDExMy4xNTQ2NSAxLjIgMTEyLjYxNzM5IDAuNjYyNzMgMTEyLjYxNzM5IDAuMCBDIDExMi42MTczOSAtMC42NjI3MyAxMTMuMTU0NjUgLTEuMiAxMTMuODE3MzggLTEuMiBDIDExNC40ODAxMiAtMS4yIDExNS4wMTczOCAtMC42NjI3MyAxMTUuMDE3MzggMC4wIFogTSAxMTMuODE3MzggMC4wIiBzdHJva2U9Im5vbmUiLz4NCjxwYXRoIGQ9Ik0gMjguNDU0MzMgMC4wIE0gMjkuNjU0MzMgMC4wIEMgMjkuNjU0MzMgMC42NjI3MyAyOS4xMTcwNyAxLjIgMjguNDU0MzMgMS4yIEMgMjcuNzkxNiAxLjIgMjcuMjU0MzMgMC42NjI3MyAyNy4yNTQzMyAwLjAgQyAyNy4yNTQzMyAtMC42NjI3MyAyNy43OTE2IC0xLjIgMjguNDU0MzMgLTEuMiBDIDI5LjExNzA3IC0xLjIgMjkuNjU0MzMgLTAuNjYyNzMgMjkuNjU0MzMgMC4wIFogTSAyOC40NTQzMyAwLjAiIHN0cm9rZT0ibm9uZSIvPg0KPHBhdGggZD0iTSAxMC42MjM4IDI2LjU1ODE4IE0gMTEuODIzNzkgMjYuNTU4MTggQyAxMS44MjM3OSAyNy4yMjA5MiAxMS4yODY1MyAyNy43NTgxOCAxMC42MjM4IDI3Ljc1ODE4IEMgOS45NjEwNiAyNy43NTgxOCA5LjQyMzggMjcuMjIwOTIgOS40MjM4IDI2LjU1ODE4IEMgOS40MjM4IDI1Ljg5NTQ1IDkuOTYxMDYgMjUuMzU4MTggMTAuNjIzOCAyNS4zNTgxOCBDIDExLjI4NjUzIDI1LjM1ODE4IDExLjgyMzc5IDI1Ljg5NTQ1IDExLjgyMzc5IDI2LjU1ODE4IFogTSAxMC42MjM4IDI2LjU1ODE4IiBzdHJva2U9Im5vbmUiLz4NCjxwYXRoIGQ9Ik0gMzAuMTYxNSAzOS44MzYwNyBNIDMxLjM2MTUgMzkuODM2MDcgQyAzMS4zNjE1IDQwLjQ5ODgxIDMwLjgyNDIzIDQxLjAzNjA3IDMwLjE2MTUgNDEuMDM2MDcgQyAyOS40OTg3NiA0MS4wMzYwNyAyOC45NjE1IDQwLjQ5ODgxIDI4Ljk2MTUgMzkuODM2MDcgQyAyOC45NjE1IDM5LjE3MzM0IDI5LjQ5ODc2IDM4LjYzNjA4IDMwLjE2MTUgMzguNjM2MDggQyAzMC44MjQyMyAzOC42MzYwOCAzMS4zNjE1IDM5LjE3MzM0IDMxLjM2MTUgMzkuODM2MDcgWiBNIDMwLjE2MTUgMzkuODM2MDciIHN0cm9rZT0ibm9uZSIvPg0KPHBhdGggZD0iTSA1NS4yODM0NiA1Ni45MDg2OCBNIDU2LjQ4MzQ2IDU2LjkwODY4IEMgNTYuNDgzNDYgNTcuNTcxNDEgNTUuOTQ2MiA1OC4xMDg2NyA1NS4yODM0NiA1OC4xMDg2NyBDIDU0LjYyMDczIDU4LjEwODY3IDU0LjA4MzQ3IDU3LjU3MTQxIDU0LjA4MzQ3IDU2LjkwODY4IEMgNTQuMDgzNDcgNTYuMjQ1OTQgNTQuNjIwNzMgNTUuNzA4NjggNTUuMjgzNDYgNTUuNzA4NjggQyA1NS45NDYyIDU1LjcwODY4IDU2LjQ4MzQ2IDU2LjI0NTk0IDU2LjQ4MzQ2IDU2LjkwODY4IFogTSA1NS4yODM0NiA1Ni45MDg2OCIgc3Ryb2tlPSJub25lIi8+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOC42ODUzMyw4My4yMDUxMikiPg0KPGcgc3Ryb2tlPSJub25lIiB0cmFuc2Zvcm09InNjYWxlKC0xLjAwMzc1LDEuMDAzNzUpdHJhbnNsYXRlKC01Ni4zODY5NjgsLTE5LjkxODI3MilzY2FsZSgtMSwtMSkiPjxnIGZpbGw9IiMwMDAiPg0KPGcgc3Ryb2tlPSJub25lIj48dXNlIHg9Jy01Ni4zODY5NjgnIHk9Jy0xOS45MTgyNzInIHhsaW5rOmhyZWY9JyNnMi02NScvPjwvZz48L2c+DQo8L2c+PC9nPg0KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEwLjMzODYxLC04Ljk5OTYyKSI+DQo8ZyBzdHJva2U9Im5vbmUiIHRyYW5zZm9ybT0ic2NhbGUoLTEuMDAzNzUsMS4wMDM3NSl0cmFuc2xhdGUoLTU2LjM4Njk2OCwtMTkuOTE4MjcyKXNjYWxlKC0xLC0xKSI+PGcgZmlsbD0iIzAwMCI+DQo8ZyBzdHJva2U9Im5vbmUiPjx1c2UgeD0nLTU2LjM4Njk2OCcgeT0nLTE5LjkxODI3MicgeGxpbms6aHJlZj0nI2cyLTY2Jy8+PC9nPjwvZz4NCjwvZz48L2c+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTcuMzUwMzYsLTguOTk5NjIpIj4NCjxnIHN0cm9rZT0ibm9uZSIgdHJhbnNmb3JtPSJzY2FsZSgtMS4wMDM3NSwxLjAwMzc1KXRyYW5zbGF0ZSgtNTYuMzg2OTY4LC0xOS45MTgyNzIpc2NhbGUoLTEsLTEpIj48ZyBmaWxsPSIjMDAwIj4NCjxnIHN0cm9rZT0ibm9uZSI+PHVzZSB4PSctNTYuMzg2OTY4JyB5PSctMTkuOTE4MjcyJyB4bGluazpocmVmPScjZzItNjcnLz48L2c+PC9nPg0KPC9nPjwvZz4NCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzLjk0NjY0LC04Ljk5OTYyKSI+DQo8ZyBzdHJva2U9Im5vbmUiIHRyYW5zZm9ybT0ic2NhbGUoLTEuMDAzNzUsMS4wMDM3NSl0cmFuc2xhdGUoLTU2LjM4Njk2OCwtMTkuOTE4MjcyKXNjYWxlKC0xLC0xKSI+PGcgZmlsbD0iIzAwMCI+DQo8ZyBzdHJva2U9Im5vbmUiPjx1c2UgeD0nLTU2LjM4Njk2OCcgeT0nLTE5LjkxODI3MicgeGxpbms6aHJlZj0nI2cyLTc3Jy8+PC9nPjwvZz4NCjwvZz48L2c+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMC41MDc4NywyMy44MjQ4NikiPg0KPGcgc3Ryb2tlPSJub25lIiB0cmFuc2Zvcm09InNjYWxlKC0xLjAwMzc1LDEuMDAzNzUpdHJhbnNsYXRlKC01Ni4zODY5NjgsLTE5LjkxODI3MilzY2FsZSgtMSwtMSkiPjxnIGZpbGw9IiMwMDAiPg0KPGcgc3Ryb2tlPSJub25lIj48dXNlIHg9Jy01Ni4zODY5NjgnIHk9Jy0xOS45MTgyNzInIHhsaW5rOmhyZWY9JyNnMi03OCcvPjwvZz48L2c+DQo8L2c+PC9nPg0KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzMuNjk0NDcsMzcuMTAyNzUpIj4NCjxnIHN0cm9rZT0ibm9uZSIgdHJhbnNmb3JtPSJzY2FsZSgtMS4wMDM3NSwxLjAwMzc1KXRyYW5zbGF0ZSgtNTYuMzg2OTY4LC0xOS45MTgyNzIpc2NhbGUoLTEsLTEpIj48ZyBmaWxsPSIjMDAwIj4NCjxnIHN0cm9rZT0ibm9uZSI+PHVzZSB4PSctNTYuMzg2OTY4JyB5PSctMTkuOTE4MjcyJyB4bGluazpocmVmPScjZzItODAnLz48L2c+PC9nPg0KPC9nPjwvZz4NCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU4LjgxNjQ0LDYxLjk5NzIxKSI+DQo8ZyBzdHJva2U9Im5vbmUiIHRyYW5zZm9ybT0ic2NhbGUoLTEuMDAzNzUsMS4wMDM3NSl0cmFuc2xhdGUoLTU2LjM4Njk2OCwtMTkuOTE4MjcyKXNjYWxlKC0xLC0xKSI+PGcgZmlsbD0iIzAwMCI+DQo8ZyBzdHJva2U9Im5vbmUiPjx1c2UgeD0nLTU2LjM4Njk2OCcgeT0nLTE5LjkxODI3MicgeGxpbms6aHJlZj0nI2cyLTgxJy8+PC9nPjwvZz4NCjwvZz48L2c+DQo8L2c+DQo8L2c+DQo8L2c+DQo8L2c+DQo8L2c+PC9nPg0KPC9zdmc+'>","options":["$\\overrightarrow{AM}=\\dfrac{3}{4}\\overrightarrow{AB}+\\dfrac{1}{4}\\overrightarrow{AC}$","$\\overrightarrow{NP}=-\\dfrac{7}{24}\\overrightarrow{AB}+\\dfrac{1}{4}\\overrightarrow{AC}$","$\\overrightarrow{NQ}=\\dfrac{16}{7}\\overrightarrow{NP}$","$PQ=2PN$"],"answers":[true,false,true,false],"solution":"<div class='tf-sol-list'><div class='tf-sol-item'><span class='tf-sol-label'>a)<\/span><div><b class='lb-true'>Đúng.<\/b> $\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{BM}=\\overrightarrow{AB}+\\dfrac{1}{4}\\left(\\overrightarrow{AC}-\\overrightarrow{AB}\\right)=\\dfrac{3}{4}\\overrightarrow{AB}+\\dfrac{1}{4}\\overrightarrow{AC}$.<\/div><\/div><div class='tf-sol-item'><span class='tf-sol-label'>b)<\/span><div><b class='lb-false'>Sai.<\/b> $\\overrightarrow{AP}=\\dfrac{1}{2}\\overrightarrow{AM}=\\dfrac{3}{8}\\overrightarrow{AB}+\\dfrac{1}{8}\\overrightarrow{AC}$, nên $\\overrightarrow{NP}=\\overrightarrow{AP}-\\overrightarrow{AN}=\\left(\\dfrac{3}{8}-\\dfrac{2}{3}\\right)\\overrightarrow{AB}+\\dfrac{1}{8}\\overrightarrow{AC}=-\\dfrac{7}{24}\\overrightarrow{AB}+\\dfrac{1}{8}\\overrightarrow{AC}$.<\/div><\/div><div class='tf-sol-item'><span class='tf-sol-label'>c)<\/span><div><b class='lb-true'>Đúng.<\/b> $\\overrightarrow{NQ}=\\overrightarrow{AQ}-\\overrightarrow{AN}=-\\dfrac{2}{3}\\overrightarrow{AB}+\\dfrac{2}{7}\\overrightarrow{AC}=\\dfrac{16}{7}\\left(-\\dfrac{7}{24}\\overrightarrow{AB}+\\dfrac{1}{8}\\overrightarrow{AC}\\right)=\\dfrac{16}{7}\\overrightarrow{NP}$ (do đó $N$, $P$, $Q$ thẳng hàng).<\/div><\/div><div class='tf-sol-item'><span class='tf-sol-label'>d)<\/span><div><b class='lb-false'>Sai.<\/b> <b>Cách 1.<\/b> Từ $\\overrightarrow{NQ}=\\dfrac{16}{7}\\overrightarrow{NP}$, $P$ nằm giữa $N$ và $Q$, $\\overrightarrow{PQ}=\\overrightarrow{NQ}-\\overrightarrow{NP}=\\dfrac{9}{7}\\overrightarrow{NP}$, nên $PQ=\\dfrac{9}{7}PN\\ne 2PN$.<br> <b>Cách 2 (tọa độ).<\/b> Các hệ thức chỉ phụ thuộc hệ số phân tích theo $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ nên chọn $A(0;0)$, $B(1;0)$, $C(0;1)$: $N\\left(\\dfrac{2}{3};0\\right)$, $P\\left(\\dfrac{3}{8};\\dfrac{1}{8}\\right)$, $Q\\left(0;\\dfrac{2}{7}\\right)$; $\\overrightarrow{PN}=\\left(\\dfrac{7}{24};-\\dfrac{1}{8}\\right)$, $\\overrightarrow{PQ}=\\left(-\\dfrac{3}{8};\\dfrac{9}{56}\\right)=-\\dfrac{9}{7}\\overrightarrow{PN}$, nên $PQ=\\dfrac{9}{7}PN$.<\/div><\/div><\/div>"}],"part3":[{"stem":"Bác Hà có $8$ sào đất trồng hoa màu. Biết rằng $1$ sào trồng đậu cần $20$ công và lãi được $3$ triệu đồng, $1$ sào trồng cà cần $30$ công và lãi được $4$ triệu đồng. Biết rằng tổng số công không quá $180$. Hỏi Bác Hà thu được tiền lãi cao nhất là bao nhiêu triệu đồng?","fig":"","answer":"26","solution":"Gọi $x$, $y$ (sào) là diện tích trồng đậu, trồng cà. Ta có $\\begin{cases}x\\ge 0,\\ y\\ge 0\\\\ x+y\\le 8\\\\ 20x+30y\\le 180\\end{cases}\\Leftrightarrow\\begin{cases}x\\ge 0,\\ y\\ge 0\\\\ x+y\\le 8\\\\ 2x+3y\\le 18\\end{cases}$; tiền lãi $F=3x+4y$ (triệu đồng).<br> <b>Cách 1.<\/b> Miền nghiệm là tứ giác với các đỉnh $O(0;0)$, $(8;0)$, $(6;2)$, $(0;6)$; $F$ tại đó lần lượt bằng $0$, $24$, $26$, $24$. Vậy lãi cao nhất là $26$ triệu đồng (trồng $6$ sào đậu, $2$ sào cà).<br> <b>Cách 2 (đánh giá).<\/b> $F=3x+4y=(x+y)+(2x+3y)\\le 8+18=26$, dấu bằng khi $x+y=8$, $2x+3y=18$, tức $x=6$, $y=2$. Vậy $F_{\\max}=26$."},{"stem":"Điểm trung bình thi học kì môn Toán của học sinh nam và nữ của hai trường $A$ và $B$ cũng như của mỗi trường được thống kê trong bảng sau: <div class='center-block'><div class='table-wrap'><table class='exam-table'><tr><td>Trường<\/td><td>$A$<\/td><td>$B$<\/td><td>$A$ và $B$<\/td><\/tr><tr><td>Nam<\/td><td>$7{,}1$<\/td><td>$8{,}1$<\/td><td>$7{,}9$<\/td><\/tr><tr><td>Nữ<\/td><td>$7{,}6$<\/td><td>$9{,}0$<\/td><td><\/td><\/tr><tr><td>Nam và nữ<\/td><td>$7{,}4$<\/td><td>$8{,}4$<\/td><td><\/td><\/tr><\/table><\/div><\/div> Tính điểm trung bình của học sinh cả hai trường $A$ và $B$ (làm tròn kết quả đến hàng phần chục).","fig":"","answer":"8,1","solution":"Gọi $a$, $b$ là số học sinh nam, nữ trường $A$; $c$, $d$ là số học sinh nam, nữ trường $B$.<br> <b>Cách 1.<\/b> Trường $A$: $7{,}1a+7{,}6b=7{,}4(a+b)\\Leftrightarrow 0{,}3a=0{,}2b\\Leftrightarrow b=1{,}5a$. Trường $B$: $8{,}1c+9d=8{,}4(c+d)\\Leftrightarrow 0{,}3c=0{,}6d\\Leftrightarrow c=2d$. Nam hai trường: $7{,}1a+8{,}1c=7{,}9(a+c)\\Leftrightarrow 0{,}8a=0{,}2c\\Leftrightarrow c=4a$, suy ra $d=2a$.<br> Điểm trung bình chung: $\\overline{x}=\\dfrac{7{,}4\\cdot 2{,}5a+8{,}4\\cdot 6a}{2{,}5a+6a}=\\dfrac{68{,}9a}{8{,}5a}=\\dfrac{689}{85}\\approx 8{,}1$.<br> <b>Cách 2 (tính qua tổng điểm theo giới).<\/b> Với $a=2$: $b=3$, $c=8$, $d=4$. Tổng điểm nam: $7{,}9\\cdot 10=79$; tổng điểm nữ: $7{,}6\\cdot 3+9\\cdot 4=58{,}8$. Điểm trung bình chung $\\dfrac{79+58{,}8}{17}=\\dfrac{137{,}8}{17}=\\dfrac{689}{85}\\approx 8{,}1$."},{"stem":"Một ngọn hải đăng đặt tại vị trí $A$ cách bờ biển một khoảng cách $AB = 4\\text{ km}$. Trên bờ biển có một cái kho ở vị trí $C$ cách $B$ một khoảng là $7\\text{ km}$. Người canh hải đăng có thể chèo thuyền từ $A$ đến vị trí $M$ trên bờ biển với vận tốc $3\\text{ km/h}$ rồi đi bộ đến $C$ với vận tốc $5\\text{ km/h}$, biết thời gian người đó đi từ $A$ đến $C$ là $148$ phút. Tính khoảng cách từ vị trí $B$ đến $M$ (đơn vị: km).","fig":"","answer":"3","solution":"Đặt $BM=x$ ($0\\le x\\le 7$, km). Tam giác $ABM$ vuông tại $B$ nên $AM=\\sqrt{16+x^2}$, $MC=7-x$; $148$ phút $=\\dfrac{37}{15}$ giờ.<br> <b>Cách 1.<\/b> $\\dfrac{\\sqrt{16+x^2}}{3}+\\dfrac{7-x}{5}=\\dfrac{37}{15}\\Leftrightarrow 5\\sqrt{16+x^2}=3x+16$. Bình phương (vế phải dương): $25x^2+400=9x^2+96x+256\\Leftrightarrow 16x^2-96x+144=0\\Leftrightarrow(x-3)^2=0\\Leftrightarrow x=3$. Vậy $BM=3$ km.<br> <b>Cách 2 (thử lại và đánh giá).<\/b> Với $x=3$: $AM=5$, thời gian $\\dfrac{5}{3}+\\dfrac{4}{5}=\\dfrac{37}{15}$ giờ, đúng $148$ phút. Mặt khác $5\\sqrt{16+x^2}\\ge 3x+16$ với mọi $x$ (vì $25(16+x^2)-(3x+16)^2=16(x-3)^2\\ge 0$), dấu bằng chỉ khi $x=3$, nên $BM=3$ km là giá trị duy nhất."},{"stem":"Trên một khu vực bằng phẳng, người ta gắn hệ trục tọa độ $Oxy$, mỗi đơn vị trên trục ứng với $1$ km. Một trạm viễn thông $T$ có tọa độ $(1;2)$. Một người đang gọi điện thoại di động trên chiếc ô tô chạy trên đoạn đường cao tốc thẳng đi qua hai điểm $E(-2;0)$ và $F(2;-3)$. Tính khoảng cách ngắn nhất (đơn vị: km) giữa người đó và trạm viễn thông $T$.","fig":"","answer":"3,4","solution":"Điểm $M$ thuộc đường cao tốc khi $\\overrightarrow{EM}=s\\overrightarrow{EF}$, $\\overrightarrow{EF}=(4;-3)$, tức $M(-2+4s;-3s)$. Khoảng cách ngắn nhất là $TM$ với $M$ là hình chiếu của $T$ lên đường thẳng $EF$.<br> <b>Cách 1 (tích vô hướng).<\/b> $\\overrightarrow{TM}=(-3+4s;-2-3s)$. $\\overrightarrow{TM}\\perp\\overrightarrow{EF}\\Leftrightarrow 4(-3+4s)-3(-2-3s)=0\\Leftrightarrow 25s=6\\Leftrightarrow s=\\dfrac{6}{25}$. Khi đó $\\overrightarrow{TM}=\\left(-\\dfrac{51}{25};-\\dfrac{68}{25}\\right)$, $TM=\\dfrac{17}{25}\\sqrt{9+16}=\\dfrac{17}{5}=3{,}4$ km.<br> <b>Cách 2 (diện tích).<\/b> $\\overrightarrow{TE}=(-3;-2)$, $\\overrightarrow{TF}=(1;-5)$, $EF=5$. Diện tích tam giác $TEF$ là $S=\\dfrac{1}{2}\\left|(-3)(-5)-(-2)\\cdot 1\\right|=\\dfrac{17}{2}$, nên khoảng cách từ $T$ đến đường $EF$ là $\\dfrac{2S}{EF}=\\dfrac{17}{5}=3{,}4$ km."},{"stem":"Cho tam giác $ABC$ với phân giác trong $AD$. Biết $AB=5$, $BC=6$, $CA=7$. Tính độ dài đoạn $AD$ (làm tròn kết quả đến hàng phần trăm).","fig":"","answer":"5,12","solution":"$\\dfrac{DB}{DC}=\\dfrac{AB}{AC}=\\dfrac{5}{7}$ nên $\\overrightarrow{BD}=\\dfrac{5}{12}\\overrightarrow{BC}$ và $\\overrightarrow{AD}=\\dfrac{7}{12}\\overrightarrow{AB}+\\dfrac{5}{12}\\overrightarrow{AC}$.<br> <b>Cách 1 (vectơ).<\/b> $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\dfrac{AB^2+AC^2-BC^2}{2}=\\dfrac{25+49-36}{2}=19$. Do đó $AD^2=\\dfrac{49}{144}\\cdot 25+\\dfrac{25}{144}\\cdot 49+2\\cdot\\dfrac{35}{144}\\cdot 19=\\dfrac{3780}{144}=\\dfrac{105}{4}$, $AD=\\dfrac{\\sqrt{105}}{2}\\approx 5{,}12$.<br> <b>Cách 2 (định lí côsin).<\/b> $BD=\\dfrac{5}{12}\\cdot 6=\\dfrac{5}{2}$, $\\cos B=\\dfrac{25+36-49}{2\\cdot 5\\cdot 6}=\\dfrac{1}{5}$. $AD^2=AB^2+BD^2-2\\cdot AB\\cdot BD\\cos B=25+\\dfrac{25}{4}-5=\\dfrac{105}{4}$, $AD\\approx 5{,}12$."},{"stem":"Cho $\\triangle ABC$. Gọi $M$, $N$ là các điểm thỏa mãn $\\overrightarrow{MA}+\\overrightarrow{MB}=\\overrightarrow{0}$, $2\\overrightarrow{NA}+3\\overrightarrow{NC}=\\overrightarrow{0}$ và $\\overrightarrow{BC}=k\\overrightarrow{BP}$. Tìm $k$ để ba điểm $M$, $N$, $P$ thẳng hàng (làm tròn kết quả đến hàng phần trăm).","fig":"","answer":"0,33","solution":"Đặt $\\overrightarrow{AB}=\\overrightarrow{b}$, $\\overrightarrow{AC}=\\overrightarrow{c}$: $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{b}$, $\\overrightarrow{AN}=\\dfrac{3}{5}\\overrightarrow{c}$, $\\overrightarrow{BP}=\\dfrac{1}{k}\\overrightarrow{BC}$ nên $\\overrightarrow{AP}=\\left(1-\\dfrac{1}{k}\\right)\\overrightarrow{b}+\\dfrac{1}{k}\\overrightarrow{c}$.<br> <b>Cách 1.<\/b> $\\overrightarrow{MN}=-\\dfrac{1}{2}\\overrightarrow{b}+\\dfrac{3}{5}\\overrightarrow{c}$, $\\overrightarrow{MP}=\\left(\\dfrac{1}{2}-\\dfrac{1}{k}\\right)\\overrightarrow{b}+\\dfrac{1}{k}\\overrightarrow{c}$. $M$, $N$, $P$ thẳng hàng $\\Leftrightarrow\\dfrac{3}{5}\\left(\\dfrac{1}{2}-\\dfrac{1}{k}\\right)=-\\dfrac{1}{2}\\cdot\\dfrac{1}{k}\\Leftrightarrow\\dfrac{3}{10}=\\dfrac{1}{10k}\\Leftrightarrow k=\\dfrac{1}{3}\\approx 0{,}33$.<br> <b>Cách 2 (định lí Menelaus cho tam giác $ABC$).<\/b> $\\dfrac{MA}{MB}\\cdot\\dfrac{PB}{PC}\\cdot\\dfrac{NC}{NA}=1\\Leftrightarrow 1\\cdot\\dfrac{PB}{PC}\\cdot\\dfrac{2}{3}=1$, $PB=\\dfrac{3}{2}PC$, $P$ nằm ngoài đoạn $BC$ về phía $C$: $BP=3BC$ và $\\overrightarrow{BC}=\\dfrac{1}{3}\\overrightarrow{BP}$, $k=\\dfrac{1}{3}$."}],"part4":[{"stem":"Người ta chọn một số bút bi của hai hãng sản xuất $A$ và $B$ và thử xem sử dụng một bút sau bao nhiêu giờ thì hết mực. Kết quả như sau (đơn vị: giờ): <div class='center-block'>Loại bút $A$: $23\\quad 25\\quad 27\\quad 28\\quad 30\\quad 35$<br> Loại bút $B$: $16\\quad 22\\quad 28\\quad 33\\quad 46$<\/div> Tính số trung bình và độ lệch chuẩn về thời gian sử dụng của mỗi loại bút (làm tròn đến hàng phần trăm). Giả sử hai loại bút có cùng một giá, dựa vào khảo sát trên ta nên mua loại bút nào?","fig":"","solution":"Loại $A$: $\\overline{x}_A=\\dfrac{168}{6}=28$; $s_A^2=\\dfrac{25+9+1+0+4+49}{6}=\\dfrac{44}{3}$, $s_A\\approx 3{,}83$. Loại $B$: $\\overline{x}_B=\\dfrac{145}{5}=29$; $s_B^2=\\dfrac{169+49+1+16+289}{5}=\\dfrac{524}{5}$, $s_B\\approx 10{,}24$.<br>Thời gian sử dụng trung bình của hai loại gần bằng nhau ($28$ và $29$ giờ) nhưng $s_A$ nhỏ hơn nhiều so với $s_B$, tức thời gian sử dụng của bút $A$ ổn định hơn. Vậy nên mua bút loại $A$."},{"stem":"Chất điểm $A$ chịu tác động của ba lực $\\overrightarrow{F_1}$, $\\overrightarrow{F_2}$, $\\overrightarrow{F_3}$ như hình bên và ở trạng thái cân bằng (tức là $\\overrightarrow{F_1}+\\overrightarrow{F_2}+\\overrightarrow{F_3}=\\overrightarrow{0}$). Biết $\\left|\\overrightarrow{F_1}\\right|=20\\text{ N}$, tính $\\left|\\overrightarrow{F_3}\\right|+\\left|\\overrightarrow{F_2}\\right|$.","fig":"<img class='fig' alt='Hình vẽ' src='data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4NCjwhLS0gVGhpcyBmaWxlIHdhcyBnZW5lcmF0ZWQgYnkgZHZpc3ZnbSAyLjYuMyAtLT4NCjxzdmcgdmVyc2lvbj0nMS4xJyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHhtbG5zOnhsaW5rPSdodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rJyB3aWR0aD0nMTAzLjM5ODk5NHB0JyBoZWlnaHQ9JzE0OC44MjExMDFwdCcgdmlld0JveD0nLTcwLjAwNzQ3NiAtMTU2LjQ1Mjg1MiAxMDMuMzk4OTk0IDE0OC44MjExMDEnPg0KPGRlZnM+DQo8cGF0aCBpZD0nZzEtMCcgZD0nTTUuNTcxMTA4IC0xLjgwOTIxNUM1LjY5ODYzIC0xLjgwOTIxNSA1Ljg3Mzk3MyAtMS44MDkyMTUgNS44NzM5NzMgLTEuOTkyNTI4UzUuNjk4NjMgLTIuMTc1ODQxIDUuNTcxMTA4IC0yLjE3NTg0MUgxLjAwNDIzNEMwLjg3NjcxMiAtMi4xNzU4NDEgMC43MDEzNyAtMi4xNzU4NDEgMC43MDEzNyAtMS45OTI1MjhTMC44NzY3MTIgLTEuODA5MjE1IDEuMDA0MjM0IC0xLjgwOTIxNUg1LjU3MTEwOFonLz4NCjxwYXRoIGlkPSdnMS0zMycgZD0nTTYuOTU3OTA4IC0xLjgwOTIxNUM2LjY4NjkyNCAtMS42MDk5NjMgNi40Mzk4NTEgLTEuMzU0OTE5IDYuMjQ4NTY4IC0xLjA2Nzk5NUM1LjkwNTg1MyAtMC41NDk5MzggNS44MTgxODIgLTAuMDM5ODUxIDUuODE4MTgyIC0wLjAwNzk3QzUuODE4MTgyIDAuMTExNTgyIDUuOTI5NzYzIDAuMTExNTgyIDYuMDAxNDk0IDAuMTExNTgyQzYuMDg5MTY2IDAuMTExNTgyIDYuMTYwODk3IDAuMTExNTgyIDYuMTg0ODA3IDAuMDA3OTdDNi4zOTIwMyAtMC44NzY3MTIgNi45MDIxMTcgLTEuNTQ2MjAyIDcuODY2NTAxIC0xLjg3Mjk3NkM3LjkzMDI2MiAtMS44ODg5MTcgNy45OTQwMjIgLTEuOTEyODI3IDcuOTk0MDIyIC0xLjk5MjUyOFM3LjkyMjI5MSAtMi4wOTYxMzkgNy44OTA0MTEgLTIuMTA0MTFDNi44MzAzODYgLTIuNDYyNzY1IDYuMzY4MTIgLTMuMjExOTU1IDYuMjAwNzQ3IC0zLjkxMzMyNUM2LjE2MDg5NyAtNC4wNzI3MjcgNi4xNjA4OTcgLTQuMDk2NjM4IDYuMDAxNDk0IC00LjA5NjYzOEM1LjkyOTc2MyAtNC4wOTY2MzggNS44MTgxODIgLTQuMDk2NjM4IDUuODE4MTgyIC0zLjk3NzA4NkM1LjgxODE4MiAtMy45NjExNDYgNS44OTc4ODMgLTMuNDM1MTE4IDYuMjQ4NTY4IC0yLjkwOTA5MUM2LjQ3OTcwMSAtMi41NzQzNDYgNi43NTg2NTUgLTIuMzI3MjczIDYuOTU3OTA4IC0yLjE3NTg0MUgwLjc3MzEwMUMwLjY0NTU3OSAtMi4xNzU4NDEgMC40NzAyMzcgLTIuMTc1ODQxIDAuNDcwMjM3IC0xLjk5MjUyOFMwLjY0NTU3OSAtMS44MDkyMTUgMC43NzMxMDEgLTEuODA5MjE1SDYuOTU3OTA4WicvPg0KPHBhdGggaWQ9J2cyLTY1JyBkPSdNMS40NzQ0NzEgLTAuOTQ4NDQzQzEuMTA3ODQ2IC0wLjM2NjYyNSAwLjc4MTA3MSAtMC4yODY5MjQgMC40OTQxNDcgLTAuMjYzMDE0QzAuNDE0NDQ2IC0wLjI1NTA0NCAwLjMxODgwNCAtMC4yNDcwNzMgMC4zMTg4MDQgLTAuMTExNTgyQzAuMzE4ODA0IC0wLjA4NzY3MSAwLjMzNDc0NSAwIDAuNDMwMzg2IDBDMC41MDIxMTcgMCAwLjU0OTkzOCAtMC4wMjM5MSAxLjEwNzg0NiAtMC4wMjM5MUMxLjY0OTgxMyAtMC4wMjM5MSAxLjgzMzEyNiAwIDEuODcyOTc2IDBTMi4wMzIzNzkgMCAyLjAzMjM3OSAtMC4xNTE0MzJDMi4wMzIzNzkgLTAuMjU1MDQ0IDEuOTI4NzY3IC0wLjI2MzAxNCAxLjg4ODkxNyAtMC4yNjMwMTRDMS43MjE1NDQgLTAuMjcwOTg0IDEuNTU0MTcyIC0wLjMzNDc0NSAxLjU1NDE3MiAtMC41MTAwODdDMS41NTQxNzIgLTAuNjI5NjM5IDEuNjE3OTMzIC0wLjczMzI1IDEuNzY5MzY1IC0wLjk2NDM4NEwyLjMxMTMzMyAtMS44NDEwOTZINC40OTUxNDNMNC42NjI1MTYgLTAuNDk0MTQ3QzQuNjYyNTE2IC0wLjM4MjU2NSA0LjUxOTA1NCAtMC4yNjMwMTQgNC4xNDQ0NTggLTAuMjYzMDE0QzQuMDI0OTA3IC0wLjI2MzAxNCAzLjkyMTI5NSAtMC4yNjMwMTQgMy45MjEyOTUgLTAuMTExNTgyQzMuOTIxMjk1IC0wLjEwMzYxMSAzLjkyOTI2NSAwIDQuMDU2Nzg3IDBDNC4xMzY0ODggMCA0LjQzOTM1MiAtMC4wMTU5NCA0LjUxMTA4MyAtMC4wMjM5MUg1LjAxMzJDNS43MzA1MTEgLTAuMDIzOTEgNS44NjYwMDIgMCA1LjkyOTc2MyAwQzUuOTYxNjQ0IDAgNi4wODkxNjYgMCA2LjA4OTE2NiAtMC4xNTE0MzJDNi4wODkxNjYgLTAuMjYzMDE0IDUuOTg1NTU0IC0wLjI2MzAxNCA1Ljg1ODAzMiAtMC4yNjMwMTRDNS40MTk2NzYgLTAuMjYzMDE0IDUuNDExNzA2IC0wLjMzNDc0NSA1LjM4Nzc5NiAtMC41MzM5OThMNC43NTgxNTcgLTUuNDU5NTI3QzQuNzM0MjQ3IC01LjYzNDg2OSA0LjcyNjI3NiAtNS42OTA2NiA0LjU5MDc4NSAtNS42OTA2NkM0LjQ0NzMyMyAtNS42OTA2NiA0LjM5OTUwMiAtNS42MTA5NTkgNC4zNTE2ODEgLTUuNTMxMjU4TDEuNDc0NDcxIC0wLjk0ODQ0M1pNMi40Nzg3MDUgLTIuMTA0MTFMNC4xMjg1MTggLTQuNzI2Mjc2TDQuNDYzMjYzIC0yLjEwNDExSDIuNDc4NzA1WicvPg0KPHBhdGggaWQ9J2cyLTcwJyBkPSdNMi41MTg1NTUgLTIuNTgyMzE2SDMuMzQ3NDQ3QzQuMDAwOTk2IC0yLjU4MjMxNiA0LjAzMjg3NyAtMi40NTQ3OTUgNC4wMzI4NzcgLTIuMjIzNjYxQzQuMDMyODc3IC0yLjE2Nzg3IDQuMDMyODc3IC0yLjA4ODE2OSAzLjk3NzA4NiAtMS44ODA5NDZDMy45NjkxMTYgLTEuODQ5MDY2IDMuOTYxMTQ2IC0xLjc4NTMwNSAzLjk2MTE0NiAtMS43NjEzOTVDMy45NjExNDYgLTEuNzUzNDI1IDMuOTYxMTQ2IC0xLjY0OTgxMyA0LjA4MDY5NyAtMS42NDk4MTNDNC4xNzYzMzkgLTEuNjQ5ODEzIDQuMjAwMjQ5IC0xLjcyOTUxNCA0LjIyNDE1OSAtMS44MzMxMjZMNC42NDY1NzUgLTMuNTM4NzNDNC42NTQ1NDUgLTMuNTU0NjcgNC42Nzg0NTYgLTMuNjU4MjgxIDQuNjc4NDU2IC0zLjY2NjI1MkM0LjY3ODQ1NiAtMy42OTgxMzIgNC42NTQ1NDUgLTMuNzc3ODMzIDQuNTUwOTM0IC0zLjc3NzgzM0M0LjQ1NTI5MyAtMy43Nzc4MzMgNC40MzkzNTIgLTMuNzA2MTAyIDQuNDE1NDQyIC0zLjYxMDQ2MUM0LjI1NjA0IC0yLjk4ODc5MiA0LjA3MjcyNyAtMi44NDUzMyAzLjM2MzM4NyAtMi44NDUzM0gyLjU5MDI4NkwzLjA5MjQwMyAtNC44NTM3OThDMy4xNjQxMzQgLTUuMTQwNzIyIDMuMTcyMTA1IC01LjE1NjY2MyAzLjQ5ODg3OSAtNS4xNTY2NjNINC42NzA0ODZDNS42MTg5MjkgLTUuMTU2NjYzIDUuODg5OTEzIC00Ljk1NzQxIDUuODg5OTEzIC00LjI3MTk4QzUuODg5OTEzIC00LjEwNDYwOCA1Ljg1MDA2MiAtMy44OTczODUgNS44NTAwNjIgLTMuNzQ1OTUzQzUuODUwMDYyIC0zLjY1MDMxMSA1LjkwNTg1MyAtMy42MTA0NjEgNS45Njk2MTQgLTMuNjEwNDYxQzYuMDgxMTk2IC0zLjYxMDQ2MSA2LjA4OTE2NiAtMy42ODIxOTIgNi4xMDUxMDYgLTMuODE3Njg0TDYuMjQ4NTY4IC01LjE3MjYwM0M2LjI1NjUzOCAtNS4yMTI0NTMgNi4yNTY1MzggLTUuMjY4MjQ0IDYuMjU2NTM4IC01LjMwODA5NUM2LjI1NjUzOCAtNS40MTk2NzYgNi4xNjA4OTcgLTUuNDE5Njc2IDYuMDE3NDM1IC01LjQxOTY3NkgxLjkyODc2N0MxLjc4NTMwNSAtNS40MTk2NzYgMS42ODE2OTQgLTUuNDE5Njc2IDEuNjgxNjk0IC01LjI3NjIxNEMxLjY4MTY5NCAtNS4xNTY2NjMgMS43NzczMzUgLTUuMTU2NjYzIDEuOTEyODI3IC01LjE1NjY2M0MxLjk2ODYxOCAtNS4xNTY2NjMgMi4wODAxOTkgLTUuMTU2NjYzIDIuMjE1NjkxIC01LjE0MDcyMkMyLjM4MzA2NCAtNS4xMjQ3ODIgMi40MDY5NzQgLTUuMTA4ODQyIDIuNDA2OTc0IC01LjAyOTE0MUMyLjQwNjk3NCAtNC45ODkyOSAyLjM5OTAwNCAtNC45NTc0MSAyLjM3NTA5MyAtNC44Njk3MzhMMS4zMTUwNjggLTAuNjI5NjM5QzEuMjQzMzM3IC0wLjMyNjc3NSAxLjIyNzM5NyAtMC4yNjMwMTQgMC42Mzc2MDkgLTAuMjYzMDE0QzAuNDg2MTc3IC0wLjI2MzAxNCAwLjM5MDUzNSAtMC4yNjMwMTQgMC4zOTA1MzUgLTAuMTExNTgyQzAuMzkwNTM1IC0wLjA3OTcwMSAwLjQxNDQ0NiAwIDAuNTE4MDU3IDBDMC42ODU0MyAwIDAuODc2NzEyIC0wLjAyMzkxIDEuMDUyMDU1IC0wLjAyMzkxSDIuMTUxOTNDMi4zMDMzNjIgLTAuMDE1OTQgMi41OTAyODYgMCAyLjc0MTcxOSAwQzIuNzk3NTA5IDAgMi45MDkwOTEgMCAyLjkwOTA5MSAtMC4xNTE0MzJDMi45MDkwOTEgLTAuMjYzMDE0IDIuODEzNDUgLTAuMjYzMDE0IDIuNjQ2MDc3IC0wLjI2MzAxNFMyLjQxNDk0NCAtMC4yNjMwMTQgMi4yMzE2MzEgLTAuMjc4OTU0QzIuMDE2NDM4IC0wLjMwMjg2NCAxLjk5MjUyOCAtMC4zMjY3NzUgMS45OTI1MjggLTAuNDIyNDE2QzEuOTkyNTI4IC0wLjQzMDM4NiAxLjk5MjUyOCAtMC40NzgyMDcgMi4wMjQ0MDggLTAuNTk3NzU4TDIuNTE4NTU1IC0yLjU4MjMxNlonLz4NCjxwYXRoIGlkPSdnMy00OScgZD0nTTIuMTQ1OTUzIC0zLjc5NTc2NkMyLjE0NTk1MyAtMy45NzUwOTMgMi4xMjIwNDIgLTMuOTc1MDkzIDEuOTQyNzE1IC0zLjk3NTA5M0MxLjU0ODE5NCAtMy41OTI1MjggMC45Mzg0ODEgLTMuNTkyNTI4IDAuNzIzMjg4IC0zLjU5MjUyOFYtMy4zNTk0MDJDMC44Nzg3MDUgLTMuMzU5NDAyIDEuMjczMjI1IC0zLjM1OTQwMiAxLjYzMTg4IC0zLjUyNjc3NVYtMC41MDgwOTVDMS42MzE4OCAtMC4zMTA4MzQgMS42MzE4OCAtMC4yMzMxMjYgMS4wMTYxODkgLTAuMjMzMTI2SDAuNzU5MTUzVjBDMS4wODc5MiAtMC4wMjM5MSAxLjU1NDE3MiAtMC4wMjM5MSAxLjg4ODkxNyAtMC4wMjM5MVMyLjY4OTkxMyAtMC4wMjM5MSAzLjAxODY4IDBWLTAuMjMzMTI2SDIuNzYxNjQ0QzIuMTQ1OTUzIC0wLjIzMzEyNiAyLjE0NTk1MyAtMC4zMTA4MzQgMi4xNDU5NTMgLTAuNTA4MDk1Vi0zLjc5NTc2NlonLz4NCjxwYXRoIGlkPSdnMy01MCcgZD0nTTMuMjE1OTQgLTEuMTE3ODA4SDIuOTk0NzdDMi45ODI4MTQgLTEuMDM0MTIyIDIuOTIzMDM5IC0wLjYzOTYwMSAyLjgzMzM3NSAtMC41NzM4NDhDMi43OTE1MzIgLTAuNTM3OTgzIDIuMzA3MzQ3IC0wLjUzNzk4MyAyLjIyMzY2MSAtMC41Mzc5ODNIMS4xMDU4NTNMMS44NzA5ODQgLTEuMTU5NjUxQzIuMDc0MjIyIC0xLjMyMTA0NiAyLjYwNjIyNyAtMS43MDM2MTEgMi43OTE1MzIgLTEuODgyOTM5QzIuOTcwODU5IC0yLjA2MjI2NyAzLjIxNTk0IC0yLjM2NzEyMyAzLjIxNTk0IC0yLjc5MTUzMkMzLjIxNTk0IC0zLjUzODczIDIuNTQwNDczIC0zLjk3NTA5MyAxLjczOTQ3NyAtMy45NzUwOTNDMC45NjgzNjkgLTMuOTc1MDkzIDAuNDMwMzg2IC0zLjQ2Njk5OSAwLjQzMDM4NiAtMi45MDUxMDZDMC40MzAzODYgLTIuNjAwMjQ5IDAuNjg3NDIyIC0yLjU2NDM4NCAwLjc1MzE3NiAtMi41NjQzODRDMC45MDI2MTUgLTIuNTY0Mzg0IDEuMDc1OTY1IC0yLjY3MTk4IDEuMDc1OTY1IC0yLjg4NzE3M0MxLjA3NTk2NSAtMy4wMTg2OCAwLjk5ODI1NyAtMy4yMDk5NjMgMC43MzUyNDMgLTMuMjA5OTYzQzAuODcyNzI3IC0zLjUxNDgxOSAxLjIzNzM2IC0zLjc0MTk2OCAxLjY0OTgxMyAtMy43NDE5NjhDMi4yNzc0NiAtMy43NDE5NjggMi42MTIyMDQgLTMuMjc1NzE2IDIuNjEyMjA0IC0yLjc5MTUzMkMyLjYxMjIwNCAtMi4zNjcxMjMgMi4zMzEyNTggLTEuOTMwNzYgMS45MTI4MjcgLTEuNTQ4MTk0TDAuNDk2MTM5IC0wLjI1MTA1OUMwLjQzNjM2NCAtMC4xOTEyODMgMC40MzAzODYgLTAuMTg1MzA1IDAuNDMwMzg2IDBIMy4wMzA2MzVMMy4yMTU5NCAtMS4xMTc4MDhaJy8+DQo8cGF0aCBpZD0nZzMtNTEnIGQ9J00xLjc1NzQxIC0xLjk4NDU1OEMyLjI2NTUwNCAtMS45ODQ1NTggMi42MDYyMjcgLTEuNjQzODM2IDIuNjA2MjI3IC0xLjAzNDEyMkMyLjYwNjIyNyAtMC4zNzY1ODggMi4yMTE3MDYgLTAuMDg5NjY0IDEuNzc1MzQyIC0wLjA4OTY2NEMxLjYxMzk0OCAtMC4wODk2NjQgMC45OTgyNTcgLTAuMTI1NTI5IDAuNzI5MjY1IC0wLjQ3MjIyOUMwLjk2MjM5MSAtMC40OTYxMzkgMS4wNTgwMzIgLTAuNjUxNTU3IDEuMDU4MDMyIC0wLjgxMjk1MUMxLjA1ODAzMiAtMS4wMTYxODkgMC45MTQ1NyAtMS4xNTM2NzQgMC43MTczMSAtMS4xNTM2NzRDMC41NTU5MTUgLTEuMTUzNjc0IDAuMzc2NTg4IC0xLjA1MjA1NSAwLjM3NjU4OCAtMC44MDA5OTZDMC4zNzY1ODggLTAuMjA5MjE1IDEuMDM0MTIyIDAuMTI1NTI5IDEuNzkzMjc1IDAuMTI1NTI5QzIuNjc3OTU4IDAuMTI1NTI5IDMuMjY5NzM4IC0wLjQ0MjM0MSAzLjI2OTczOCAtMS4wMzQxMjJDMy4yNjk3MzggLTEuNDcwNDg2IDIuOTM0OTk0IC0xLjkzMDc2IDIuMjIzNjYxIC0yLjExMDA4N0MyLjY5NTg5IC0yLjI2NTUwNCAzLjA3ODQ1NiAtMi42NDgwNyAzLjA3ODQ1NiAtMy4xMzgyMzJDMy4wNzg0NTYgLTMuNjE2NDM4IDIuNTE2NTYzIC0zLjk3NTA5MyAxLjc5OTI1MyAtMy45NzUwOTNDMS4wOTk4NzUgLTMuOTc1MDkzIDAuNTY3ODcgLTMuNjUyMzA0IDAuNTY3ODcgLTMuMTYyMTQyQzAuNTY3ODcgLTIuOTA1MTA2IDAuNzY1MTMxIC0yLjgzMzM3NSAwLjg4NDY4MiAtMi44MzMzNzVDMS4wNDAxIC0yLjgzMzM3NSAxLjIwMTQ5NCAtMi45NDA5NzEgMS4yMDE0OTQgLTMuMTUwMTg3QzEuMjAxNDk0IC0zLjMzNTQ5MiAxLjA2OTk4OCAtMy40NDMwODggMC45MDg1OTMgLTMuNDY2OTk5QzEuMTg5NTM5IC0zLjc3NzgzMyAxLjczMzQ5OSAtMy43Nzc4MzMgMS43ODcyOTggLTMuNzc3ODMzQzIuMDkyMTU0IC0zLjc3NzgzMyAyLjQ3NDcyIC0zLjYzNDM3MSAyLjQ3NDcyIC0zLjEzODIzMkMyLjQ3NDcyIC0yLjgwOTQ2NSAyLjI4OTQxNSAtMi4yMzU2MTYgMS42OTE2NTYgLTIuMTk5NzUxQzEuNTg0MDYgLTIuMTkzNzczIDEuNDIyNjY1IC0yLjE4MTgxOCAxLjM2ODg2NyAtMi4xODE4MThDMS4zMDkwOTEgLTIuMTc1ODQxIDEuMjQzMzM3IC0yLjE2OTg2MyAxLjI0MzMzNyAtMi4wODAxOTlDMS4yNDMzMzcgLTEuOTg0NTU4IDEuMzA5MDkxIC0xLjk4NDU1OCAxLjQxMDcxIC0xLjk4NDU1OEgxLjc1NzQxWicvPg0KPHBhdGggaWQ9J2c0LTQ4JyBkPSdNMy44OTczODUgLTIuNTQyNDY2QzMuODk3Mzg1IC0zLjM5NTI2OCAzLjgwOTcxNCAtMy45MTMzMjUgMy41NDY3IC00LjQyMzQxMkMzLjE5NjAxNSAtNS4xMjQ3ODIgMi41NTA0MzYgLTUuMzAwMTI1IDIuMTEyMDggLTUuMzAwMTI1QzEuMTA3ODQ2IC01LjMwMDEyNSAwLjc0MTIyIC00LjU1MDkzNCAwLjYyOTYzOSAtNC4zMjc3NzFDMC4zNDI3MTUgLTMuNzQ1OTUzIDAuMzI2Nzc1IC0yLjk1NjkxMiAwLjMyNjc3NSAtMi41NDI0NjZDMC4zMjY3NzUgLTIuMDE2NDM4IDAuMzUwNjg1IC0xLjIxMTQ1NyAwLjczMzI1IC0wLjU3Mzg0OEMxLjA5OTg3NSAwLjAxNTk0IDEuNjg5NjY0IDAuMTY3MzcyIDIuMTEyMDggMC4xNjczNzJDMi40OTQ2NDUgMC4xNjczNzIgMy4xODAwNzUgMC4wNDc4MjEgMy41Nzg1OCAtMC43NDEyMkMzLjg3MzQ3NCAtMS4zMTUwNjggMy44OTczODUgLTIuMDI0NDA4IDMuODk3Mzg1IC0yLjU0MjQ2NlpNMi4xMTIwOCAtMC4wNTU3OTFDMS44NDEwOTYgLTAuMDU1NzkxIDEuMjkxMTU4IC0wLjE4MzMxMyAxLjEyMzc4NiAtMS4wMjAxNzRDMS4wMzYxMTUgLTEuNDc0NDcxIDEuMDM2MTE1IC0yLjIyMzY2MSAxLjAzNjExNSAtMi42MzgxMDdDMS4wMzYxMTUgLTMuMTg4MDQ1IDEuMDM2MTE1IC0zLjc0NTk1MyAxLjEyMzc4NiAtNC4xODQzMDlDMS4yOTExNTggLTQuOTk3MjYgMS45MTI4MjcgLTUuMDc2OTYxIDIuMTEyMDggLTUuMDc2OTYxQzIuMzgzMDY0IC01LjA3Njk2MSAyLjkzMzAwMSAtNC45NDE0NjkgMy4wOTI0MDMgLTQuMjE2MTg5QzMuMTg4MDQ1IC0zLjc3NzgzMyAzLjE4ODA0NSAtMy4xODAwNzUgMy4xODgwNDUgLTIuNjM4MTA3QzMuMTg4MDQ1IC0yLjE2Nzg3IDMuMTg4MDQ1IC0xLjQ1MDU2IDMuMDkyNDAzIC0xLjAwNDIzNEMyLjkyNTAzMSAtMC4xNjczNzIgMi4zNzUwOTMgLTAuMDU1NzkxIDIuMTEyMDggLTAuMDU1NzkxWicvPg0KPHBhdGggaWQ9J2c0LTQ5JyBkPSdNMi41MDI2MTUgLTUuMDc2OTYxQzIuNTAyNjE1IC01LjI5MjE1NCAyLjQ4NjY3NSAtNS4zMDAxMjUgMi4yNzE0ODIgLTUuMzAwMTI1QzEuOTQ0NzA3IC00Ljk4MTMyIDEuNTIyMjkxIC00Ljc5MDAzNyAwLjc2NTEzMSAtNC43OTAwMzdWLTQuNTI3MDI0QzAuOTgwMzI0IC00LjUyNzAyNCAxLjQxMDcxIC00LjUyNzAyNCAxLjg3Mjk3NiAtNC43NDIyMTdWLTAuNjUzNTQ5QzEuODcyOTc2IC0wLjM1ODY1NSAxLjg0OTA2NiAtMC4yNjMwMTQgMS4wOTE5MDUgLTAuMjYzMDE0SDAuODEyOTUxVjBDMS4xMzk3MjYgLTAuMDIzOTEgMS44MjUxNTYgLTAuMDIzOTEgMi4xODM4MTEgLTAuMDIzOTFTMy4yMzU4NjYgLTAuMDIzOTEgMy41NjI2NCAwVi0wLjI2MzAxNEgzLjI4MzY4NkMyLjUyNjUyNiAtMC4yNjMwMTQgMi41MDI2MTUgLTAuMzU4NjU1IDIuNTAyNjE1IC0wLjY1MzU0OVYtNS4wNzY5NjFaJy8+DQo8cGF0aCBpZD0nZzQtNTAnIGQ9J00yLjI0NzU3MiAtMS42MjU5MDNDMi4zNzUwOTMgLTEuNzQ1NDU1IDIuNzA5ODM4IC0yLjAwODQ2OCAyLjgzNzM2IC0yLjEyMDA1QzMuMzMxNTA3IC0yLjU3NDM0NiAzLjgwMTc0MyAtMy4wMTI3MDIgMy44MDE3NDMgLTMuNzM3OTgzQzMuODAxNzQzIC00LjY4NjQyNiAzLjAwNDczMiAtNS4zMDAxMjUgMi4wMDg0NjggLTUuMzAwMTI1QzEuMDUyMDU1IC01LjMwMDEyNSAwLjQyMjQxNiAtNC41NzQ4NDQgMC40MjI0MTYgLTMuODY1NTA0QzAuNDIyNDE2IC0zLjQ3NDk2OSAwLjczMzI1IC0zLjQxOTE3OCAwLjg0NDgzMiAtMy40MTkxNzhDMS4wMTIyMDQgLTMuNDE5MTc4IDEuMjU5Mjc4IC0zLjUzODczIDEuMjU5Mjc4IC0zLjg0MTU5NEMxLjI1OTI3OCAtNC4yNTYwNCAwLjg2MDc3MiAtNC4yNTYwNCAwLjc2NTEzMSAtNC4yNTYwNEMwLjk5NjI2NCAtNC44Mzc4NTggMS41MzAyNjIgLTUuMDM3MTExIDEuOTIwNzk3IC01LjAzNzExMUMyLjY2MjAxNyAtNS4wMzcxMTEgMy4wNDQ1ODMgLTQuNDA3NDcyIDMuMDQ0NTgzIC0zLjczNzk4M0MzLjA0NDU4MyAtMi45MDkwOTEgMi40NjI3NjUgLTIuMzAzMzYyIDEuNTIyMjkxIC0xLjMzODk3OUwwLjUxODA1NyAtMC4zMDI4NjRDMC40MjI0MTYgLTAuMjE1MTkzIDAuNDIyNDE2IC0wLjE5OTI1MyAwLjQyMjQxNiAwSDMuNTcwNjFMMy44MDE3NDMgLTEuNDI2NjVIMy41NTQ2N0MzLjUzMDc2IC0xLjI2NzI0OCAzLjQ2Njk5OSAtMC44Njg3NDIgMy4zNzEzNTcgLTAuNzE3MzFDMy4zMjM1MzcgLTAuNjUzNTQ5IDIuNzE3ODA4IC0wLjY1MzU0OSAyLjU5MDI4NiAtMC42NTM1NDlIMS4xNzE2MDZMMi4yNDc1NzIgLTEuNjI1OTAzWicvPg0KPHBhdGggaWQ9J2cwLTE0JyBkPSdNMy4yNTc3ODMgLTEuNDk0Mzk2QzMuMjU3NzgzIC0yLjI1MzU0OSAyLjY0ODA3IC0yLjg1MTMwOCAxLjkwNjg0OSAtMi44NTEzMDhTMC41NTU5MTUgLTIuMjQ3NTcyIDAuNTU1OTE1IC0xLjQ5NDM5NkMwLjU1NTkxNSAtMC43MzUyNDMgMS4xNjU2MjkgLTAuMTM3NDg0IDEuOTA2ODQ5IC0wLjEzNzQ4NFMzLjI1Nzc4MyAtMC43NDEyMiAzLjI1Nzc4MyAtMS40OTQzOTZaTTEuOTA2ODQ5IC0wLjQ0ODMxOUMxLjMzMzAwMSAtMC40NDgzMTkgMC44NjY3NSAtMC45MDg1OTMgMC44NjY3NSAtMS40OTQzOTZTMS4zMzMwMDEgLTIuNTQwNDczIDEuOTA2ODQ5IC0yLjU0MDQ3M1MyLjk0Njk0OSAtMi4wODAxOTkgMi45NDY5NDkgLTEuNDk0Mzk2UzIuNDgwNjk3IC0wLjQ0ODMxOSAxLjkwNjg0OSAtMC40NDgzMTlaJy8+DQo8L2RlZnM+DQo8ZyBpZD0ncGFnZTE1OCc+PGcgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTkuNDQxOTA5LC04MC45MzAxNylzY2FsZSgwLjk5NjI2NCwtMC45OTYyNjQpIj48ZyBzdHJva2U9IiMwMDAiIGZpbGw9IiMwMDAiPg0KPGcgc3Ryb2tlLXdpZHRoPSIwLjQiPg0KPGcgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCjxnIHN0cm9rZS1saW5lam9pbj0icm91bmQiPg0KPGcgc3Ryb2tlLXdpZHRoPSIwLjgiPg0KPHBhdGggZD0iTSAwLjAgMC4wIEwgMC4wIC01NC4zMDU3NCIgZmlsbD0ibm9uZSIvPg0KPGcgdHJhbnNmb3JtPSJtYXRyaXgoMC4wLC0xLjAsMS4wLDAuMCwwLjAsLTU0LjMwNTc0KSI+DQo8cGF0aCBkPSIgTSAyLjU5OTk1IDAuMCBMIC0xLjU1OTk3IDIuMDc5OTYgTCAwLjAgMC4wIEwgLTEuNTU5OTcgLTIuMDc5OTYgICIgc3Ryb2tlPSJub25lIi8+DQo8L2c+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNC43NzI5MiwtNjkuMTI5MjEpIj4NCjxnIHN0cm9rZT0ibm9uZSIgdHJhbnNmb3JtPSJzY2FsZSgtMS4wMDM3NSwxLjAwMzc1KXRyYW5zbGF0ZSgtMTkuNDQxOTA5LC04MC45MzAxNylzY2FsZSgtMSwtMSkiPjxnIGZpbGw9IiMwMDAiPg0KPGcgc3Ryb2tlPSJub25lIj48dXNlIHg9Jy0xOS40NDE5MDknIHk9Jy04Ni4zNzY0MDYnIHhsaW5rOmhyZWY9JyNnMS0wJy8+DQo8dXNlIHg9Jy0xOC40MDAxMDEnIHk9Jy04Ni4zNzY0MDYnIHhsaW5rOmhyZWY9JyNnMS0zMycvPg0KPHVzZSB4PSctMTkuNDQxOTA5JyB5PSctODAuOTMwMTcnIHhsaW5rOmhyZWY9JyNnMi03MCcvPg0KPHVzZSB4PSctMTQuMDgyNzc5JyB5PSctNzkuODIzMjIyJyB4bGluazpocmVmPScjZzMtNDknLz48L2c+PC9nPg0KPC9nPjwvZz4NCjwvZz4NCjxnIHN0cm9rZS13aWR0aD0iMC44Ij4NCjxwYXRoIGQ9Ik0gMC4wIDAuMCBMIDMzLjgxOTgyIDAuMCIgZmlsbD0ibm9uZSIvPg0KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzMuODE5ODIsMC4wKSI+DQo8cGF0aCBkPSIgTSAyLjU5OTk1IDAuMCBMIC0xLjU1OTk3IDIuMDc5OTYgTCAwLjAgMC4wIEwgLTEuNTU5OTcgLTIuMDc5OTYgICIgc3Ryb2tlPSJub25lIi8+DQo8L2c+DQo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MC4xNTI3NCwtMTIuMjIzNTMpIj4NCjxnIHN0cm9rZT0ibm9uZSIgdHJhbnNmb3JtPSJzY2FsZSgtMS4wMDM3NSwxLjAwMzc1KXRyYW5zbGF0ZSgtMTkuNDQxOTA5LC04MC45MzAxNylzY2FsZSgtMSwtMSkiPjxnIGZpbGw9IiMwMDAiPg0KPGcgc3Ryb2tlPSJub25lIj48dXNlIHg9Jy0xOS40NDE5MDknIHk9Jy04Ni4zNzY0MDYnIHhsaW5rOmhyZWY9JyNnMS0wJy8+DQo8dXNlIHg9Jy0xOC40MDAxMDEnIHk9Jy04Ni4zNzY0MDYnIHhsaW5rOmhyZWY9JyNnMS0zMycvPg0KPHVzZSB4PSctMTkuNDQxOTA5JyB5PSctODAuOTMwMTcnIHhsaW5rOmhyZWY9JyNnMi03MCcvPg0KPHVzZSB4PSctMTQuMDgyNzc5JyB5PSctNzkuODIzMjIyJyB4bGluazpocmVmPScjZzMtNTAnLz48L2c+PC9nPg0KPC9nPjwvZz4NCjwvZz4NCjxnIHN0cm9rZS13aWR0aD0iMC44Ij4NCjxwYXRoIGQ9Ik0gMC4wIDAuMCBMIC0zMi44MzkzNiA1Ni44Nzk1MyIgZmlsbD0ibm9uZSIvPg0KPGcgdHJhbnNmb3JtPSJtYXRyaXgoLTAuNTAxNTcsMC44Njg3NywtMC44Njg3NywtMC41MDE1NywtMzIuODM5MzQsNTYuODc5NTMpIj4NCjxwYXRoIGQ9IiBNIDIuNTk5OTUgMC4wIEwgLTEuNTU5OTcgMi4wNzk5NiBMIDAuMCAwLjAgTCAtMS41NTk5NyAtMi4wNzk5NiAgIiBzdHJva2U9Im5vbmUiLz4NCjwvZz4NCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00Ny40MjIyMSw2My45ODIzNikiPg0KPGcgc3Ryb2tlPSJub25lIiB0cmFuc2Zvcm09InNjYWxlKC0xLjAwMzc1LDEuMDAzNzUpdHJhbnNsYXRlKC0xOS40NDE5MDksLTgwLjkzMDE3KXNjYWxlKC0xLC0xKSI+PGcgZmlsbD0iIzAwMCI+DQo8ZyBzdHJva2U9Im5vbmUiPjx1c2UgeD0nLTE5LjQ0MTkwOScgeT0nLTg2LjM3NjQwNicgeGxpbms6aHJlZj0nI2cxLTAnLz4NCjx1c2UgeD0nLTE4LjQwMDEwMScgeT0nLTg2LjM3NjQwNicgeGxpbms6aHJlZj0nI2cxLTMzJy8+DQo8dXNlIHg9Jy0xOS40NDE5MDknIHk9Jy04MC45MzAxNycgeGxpbms6aHJlZj0nI2cyLTcwJy8+DQo8dXNlIHg9Jy0xNC4wODI3NzknIHk9Jy03OS44MjMyMjInIHhsaW5rOmhyZWY9JyNnMy01MScvPjwvZz48L2c+DQo8L2c+PC9nPg0KPC9nPg0KPHBhdGggZD0iTSA0LjU1MjM4IDAuMCBMIDQuNTUyMzggLTQuNTUyMzggTCAwLjAgLTQuNTUyMzgiIGZpbGw9Im5vbmUiLz4NCjxnIHN0cm9rZT0iI2YwMCIgZmlsbD0iI2YwMCI+DQo8cGF0aCBkPSJNIDkuMTA0NzcgMC4wIEMgOS4xMDQ3NyA1LjAyODQ5IDUuMDI4NDkgOS4xMDQ3NyAwLjAgOS4xMDQ3NyBDIC0xLjU5NzggOS4xMDQ3NyAtMy4xNjg2NyA4LjY4MzggLTQuNTUyMzggNy44ODQ5OCIgZmlsbD0ibm9uZSIvPg0KPC9nPg0KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOC4wODUzNiwxMC4zNjE3MSkiPg0KPGcgc3Ryb2tlPSJub25lIiB0cmFuc2Zvcm09InNjYWxlKC0xLjAwMzc1LDEuMDAzNzUpdHJhbnNsYXRlKC0xOS40NDE5MDksLTgwLjkzMDE3KXNjYWxlKC0xLC0xKSI+PGcgZmlsbD0iIzAwMCI+DQo8ZyBzdHJva2U9Im5vbmUiPjx1c2UgeD0nLTE5LjQ0MTkwOScgeT0nLTgwLjkzMDE3JyB4bGluazpocmVmPScjZzQtNDknLz4NCjx1c2UgeD0nLTE1LjIwNzcyNicgeT0nLTgwLjkzMDE3JyB4bGluazpocmVmPScjZzQtNTAnLz4NCjx1c2UgeD0nLTEwLjk3MzU0MycgeT0nLTgwLjkzMDE3JyB4bGluazpocmVmPScjZzQtNDgnLz4NCjx1c2UgeD0nLTYuNzM5MzYxJyB5PSctODMuNzQyOTU1JyB4bGluazpocmVmPScjZzAtMTQnLz48L2c+PC9nPg0KPC9nPjwvZz4NCjxwYXRoIGQ9Ik0gMC4wIDAuMCBNIDEuMDQgMC4wIEMgMS4wNCAwLjU3NDM3IDAuNTc0MzcgMS4wNCAwLjAgMS4wNCBDIC0wLjU3NDM3IDEuMDQgLTEuMDQgMC41NzQzNyAtMS4wNCAwLjAgQyAtMS4wNCAtMC41NzQzNyAtMC41NzQzNyAtMS4wNCAwLjAgLTEuMDQgQyAwLjU3NDM3IC0xLjA0IDEuMDQgLTAuNTc0MzcgMS4wNCAwLjAgWiBNIDAuMCAwLjAiIHN0cm9rZT0ibm9uZSIvPg0KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTkuODk5NzMsLTIuNzMzMzIpIj4NCjxnIHN0cm9rZT0ibm9uZSIgdHJhbnNmb3JtPSJzY2FsZSgtMS4wMDM3NSwxLjAwMzc1KXRyYW5zbGF0ZSgtMTkuNDQxOTA5LC04MC45MzAxNylzY2FsZSgtMSwtMSkiPjxnIGZpbGw9IiMwMDAiPg0KPGcgc3Ryb2tlPSJub25lIj48dXNlIHg9Jy0xOS40NDE5MDknIHk9Jy04MC45MzAxNycgeGxpbms6aHJlZj0nI2cyLTY1Jy8+PC9nPjwvZz4NCjwvZz48L2c+DQo8L2c+DQo8L2c+DQo8L2c+DQo8L2c+DQo8L2c+PC9nPg0KPC9zdmc+'>","solution":"Ta có $\\overrightarrow{F_1}\\perp\\overrightarrow{F_2}$, $\\left(\\overrightarrow{F_2},\\overrightarrow{F_3}\\right)=120^\\circ$, $\\left(\\overrightarrow{F_1},\\overrightarrow{F_3}\\right)=360^\\circ-90^\\circ-120^\\circ=150^\\circ$ và $\\overrightarrow{F_1}+\\overrightarrow{F_2}+\\overrightarrow{F_3}=\\overrightarrow{0}$.<br><b>Cách 1 (tích vô hướng).<\/b> Nhân vô hướng hai vế với $\\overrightarrow{F_1}$: \\[\n F_1^2+0+F_1F_3\\cos 150^\\circ=0\\Leftrightarrow 400-10\\sqrt{3}F_3=0\\Leftrightarrow F_3=\\dfrac{40\\sqrt{3}}{3}\\ \\text{(N)}.\n \\]<br>Nhân vô hướng hai vế với $\\overrightarrow{F_2}$: $0+F_2^2+F_2F_3\\cos 120^\\circ=0\\Leftrightarrow F_2=\\dfrac{F_3}{2}=\\dfrac{20\\sqrt{3}}{3}$ (N). Vậy $\\left|\\overrightarrow{F_3}\\right|+\\left|\\overrightarrow{F_2}\\right|=20\\sqrt{3}\\approx 34{,}64$ (N).<br><b>Cách 2 (tọa độ).<\/b> Chọn $Ox$ cùng hướng $\\overrightarrow{F_2}$: $\\overrightarrow{F_1}=(0;-20)$, $\\overrightarrow{F_2}=(m;0)$, $\\overrightarrow{F_3}=\\left(-\\dfrac{n}{2};\\dfrac{n\\sqrt{3}}{2}\\right)$ với $m=F_2$, $n=F_3$. Tổng bằng $\\overrightarrow{0}$ cho $m=\\dfrac{n}{2}$ và $\\dfrac{n\\sqrt{3}}{2}=20$, nên $n=\\dfrac{40\\sqrt{3}}{3}$, $m=\\dfrac{20\\sqrt{3}}{3}$ và $m+n=20\\sqrt{3}\\approx 34{,}64$ (N)."},{"stem":"Cho tam giác $ABC$ có $BC=a$, $CA=b$, $BA=c$ và diện tích là $S$. Biết $S=b^2-(a-c)^2$. Tính $\\tan B$.","fig":"","solution":"<b>Cách 1.<\/b> $S=b^2-(a-c)^2\\Leftrightarrow\\dfrac{1}{2}ac\\sin B=a^2+c^2-2ac\\cos B-a^2-c^2+2ac=2ac(1-\\cos B)$, nên $\\sin B=4(1-\\cos B)$, tức $\\cos B=1-\\dfrac{1}{4}\\sin B$.<br>Thay vào $\\sin^2B+\\cos^2B=1$: $\\dfrac{17}{16}\\sin^2B-\\dfrac{1}{2}\\sin B=0$, mà $\\sin B&gt;0$ nên $\\sin B=\\dfrac{8}{17}$, $\\cos B=\\dfrac{15}{17}$, $\\tan B=\\dfrac{8}{15}$.<br><b>Cách 2 (công thức Hê-rông).<\/b> Gọi $I$ là tâm đường tròn nội tiếp, $p$ là nửa chu vi: $S=pr$ và $\\tan\\dfrac{B}{2}=\\dfrac{r}{p-b}$. Mặt khác $b^2-(a-c)^2=(b-a+c)(b+a-c)=4(p-a)(p-c)$ và $S^2=p(p-a)(p-b)(p-c)$, nên $S=4(p-a)(p-c)$ suy ra $\\dfrac{(p-a)(p-c)}{S}=\\dfrac{1}{4}$, tức $\\tan\\dfrac{B}{2}=\\dfrac{S}{p(p-b)}=\\dfrac{(p-a)(p-c)}{S}=\\dfrac{1}{4}$. Do đó $\\tan B=\\dfrac{2\\cdot\\dfrac{1}{4}}{1-\\dfrac{1}{16}}=\\dfrac{8}{15}$."},{"stem":"<div class='enum-list'><div class='enum-item'><span class='enum-lb'>a)<\/span><div>Cho tam giác $ABC$ vuông cân tại $A$ có cạnh bằng $AB=AC=2$. Tính tích vô hướng $\\overrightarrow{BA}\\cdot \\overrightarrow{BC}$.<\/div><\/div><div class='enum-item'><span class='enum-lb'>b)<\/span><div>Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1;2)$, $B(2;-1)$, $C(2;4)$. Tính số đo góc $A$ của tam giác đã cho.<\/div><\/div><\/div>","fig":"","solution":"<div class='enum-list'><div class='enum-item'><span class='enum-lb'>a)<\/span><div>Tam giác $ABC$ vuông cân tại $A$ nên $\\widehat{ABC}=45^\\circ$ và $BC=\\sqrt{AB^2+AC^2}=2\\sqrt{2}$. Do đó \\[\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=BA\\cdot BC\\cdot\\cos\\widehat{ABC}=2\\cdot2\\sqrt{2}\\cdot\\dfrac{\\sqrt{2}}{2}=4.\\]<\/div><\/div><div class='enum-item'><span class='enum-lb'>b)<\/span><div>Ta có $\\overrightarrow{AB}=(1;-3)$, $\\overrightarrow{AC}=(1;2)$, $AB=\\sqrt{10}$, $AC=\\sqrt{5}$ và $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=1\\cdot1+(-3)\\cdot2=-5$. Do đó \\[\\cos\\widehat{BAC}=\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{AB\\cdot AC}=\\dfrac{-5}{\\sqrt{10}\\cdot\\sqrt{5}}=-\\dfrac{\\sqrt{2}}{2}\\Rightarrow\\widehat{BAC}=135^\\circ.\\]<\/div><\/div><\/div>"}]};
+const D = EXAM_DATA, M = D.meta, SC = D.scoring;
+const P1 = D.part1, P2 = D.part2, P3 = D.part3, P4 = D.part4;
+const LETTERS = ['A', 'B', 'C', 'D'];
+const TFL = ['a)', 'b)', 'c)', 'd)'];
+const ROMAN = ['I', 'II', 'III', 'IV'];
+const STORE_KEY = 'de2html:' + M.file + ':' + M.code;
+
+let submitted = false;
+let deadline = 0;            // mốc hết giờ (ms)
+let startedAt = 0;
+let timerInterval = null;
+let userState = freshState();
+
+function freshState() {
+  return {
+    p1: P1.map(() => null),
+    p2: P2.map(() => [null, null, null, null]),
+    p3: P3.map(() => ''),
+    p4: P4.map(() => '')
+  };
+}
+function fmt(x) { return (Math.round(x * 100) / 100).toFixed(2).replace('.', ','); }
+function fmtTime(sec) {
+  sec = Math.max(0, Math.round(sec));
+  return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+}
+const totalQ = P1.length + P2.length + P3.length + P4.length;
+const maxP1 = P1.length * SC.mc, maxP2 = P2.length * SC.tf[4], maxP3 = P3.length * SC.sa;
+const maxAuto = maxP1 + maxP2 + maxP3;
+
+// Thứ tự phần: chỉ các phần có câu
+const SECTIONS = [];
+if (P1.length) SECTIONS.push('p1');
+if (P2.length) SECTIONS.push('p2');
+if (P3.length) SECTIONS.push('p3');
+if (P4.length) SECTIONS.push('p4');
+function secRoman(key) { return ROMAN[SECTIONS.indexOf(key)] || ''; }
+
+/* ---------------- Lưu bài trên máy ---------------- */
+function saveState() {
+  if (!D.options.autosave) return;
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      s: userState, deadline, startedAt, submitted,
+      name: document.getElementById('studentName').value,
+      id: document.getElementById('studentId').value
+    }));
+  } catch (e) {}
+}
+function loadState() {
+  if (!D.options.autosave) return null;
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; }
+}
+function clearState() { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+
+/* ---------------- Giao diện ---------------- */
+function renderHeader() {
+  document.title = document.title || M.subject;
+  document.getElementById('brandText').textContent = (M.subject.replace(/^Môn:\s*/i, '') || 'ĐỀ') + (M.school ? ' — ' + M.school : '');
+  if (M.deso) document.getElementById('hdrDate').style.display = 'none';
+  const bc = document.getElementById('badgeCode');
+  if (M.deso) bc.textContent = 'Đề số ' + M.deso;
+  else if (M.code) bc.textContent = 'Mã đề ' + M.code; else bc.style.display = 'none';
+  document.getElementById('hdrOrg').textContent = M.org;
+  document.getElementById('hdrSchool').textContent = M.school;
+  const ht = document.getElementById('hdrTitle');
+  ht.style.whiteSpace = 'pre-line';
+  ht.textContent = M.deso ? 'ĐỀ SỐ ' + M.deso : M.title;
+  if (M.deso) {
+    ht.style.fontSize = '1.35rem';
+    const grid = document.querySelector('.header-grid');
+    grid.style.gridTemplateColumns = '1fr';
+    grid.firstElementChild.style.display = 'none';
+  }
+  document.getElementById('hdrSubject').textContent = M.subject;
+  document.getElementById('hdrDate').textContent = M.date;
+  document.getElementById('hdrTime').textContent = 'Thời gian làm bài: ' + M.duration + ' phút, không kể thời gian phát đề';
+  document.getElementById('hdrCount').textContent = '(Đề gồm ' + totalQ + ' câu — ' + SECTIONS.length + ' phần' + (M.deso && M.code ? ' — mã ' + M.code : '') + ')';
+  document.getElementById('totalCount').textContent = totalQ;
+  if (M.deso) document.getElementById('hdrTime').textContent += ' (đề gồm ' + totalQ + ' câu)';
+}
+
+function body(q) {
+  if (q.fig) return `<div class="q-body-flex"><div class="q-stem">${q.stem}</div><div class="q-fig">${q.fig}</div></div>`;
+  return `<div class="q-stem">${q.stem}</div>`;
+}
+function solBlock(qId, q) {
+  if (!q.solution) return '';
+  const show = D.options.solAfterSubmit ? 'none' : 'inline-flex';
+  return `<button class="btn btn-sol" id="btn-sol-${qId}" style="display:${show};" onclick="toggleSol('${qId}')">📖 Xem lời giải chi tiết</button>
+    <div class="sol-box" id="sol-${qId}"><div class="sol-title">Lời giải chi tiết:</div>${q.solution}</div>`;
+}
+function head(qId, idx, key) {
+  return `<div class="q-head"><span class="q-num">Câu ${idx + 1} (Phần ${secRoman(key)})</span><span class="q-status" id="st-${qId}"></span></div>`;
+}
+function secHeader(key, title, note) {
+  return `<div class="section-header"><h2>PHẦN ${secRoman(key)}. ${title}</h2><p>${note}</p></div>`;
+}
+
+function renderExam() {
+  let html = '', nav = '';
+  if (P1.length) {
+    html += secHeader('p1', `Câu trắc nghiệm nhiều phương án lựa chọn (${fmt(maxP1)} điểm)`,
+      `Thí sinh trả lời từ câu 1 đến câu ${P1.length}. Mỗi câu hỏi thí sinh chỉ chọn một phương án (${fmt(SC.mc)} điểm/câu).`);
+    nav += `<div class="nav-group-title">Phần ${secRoman('p1')} (1–${P1.length})</div><div class="nav-grid">`;
+    P1.forEach((q, idx) => {
+      const qId = `p1-q${idx}`;
+      html += `<div class="q-card" id="${qId}">${head(qId, idx, 'p1')}${body(q)}
+        <div class="mc-grid">${q.options.map((opt, o) => `
+          <label class="mc-opt" id="opt-${qId}-${o}" onclick="selectP1(${idx}, ${o})">
+            <span class="opt-letter">${LETTERS[o]}</span><span>${opt}</span></label>`).join('')}
+        </div>${solBlock(qId, q)}</div>`;
+      nav += `<div class="nav-dot" id="nav-${qId}" onclick="scrollToQ('${qId}')">${idx + 1}</div>`;
+    });
+    nav += `</div>`;
+  }
+  if (P2.length) {
+    html += secHeader('p2', `Câu trắc nghiệm đúng sai (${fmt(maxP2)} điểm)`,
+      `Thí sinh trả lời từ câu 1 đến câu ${P2.length}. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn Đúng hoặc Sai (tối đa ${fmt(SC.tf[4])} điểm/câu).`);
+    nav += `<div class="nav-group-title">Phần ${secRoman('p2')} (1–${P2.length})</div><div class="nav-grid">`;
+    P2.forEach((q, idx) => {
+      const qId = `p2-q${idx}`;
+      html += `<div class="q-card" id="${qId}">${head(qId, idx, 'p2')}${body(q)}
+        <div class="tf-list">${q.options.map((opt, s) => `
+          <div class="tf-row" id="tfrow-${qId}-${s}">
+            <div class="tf-statement"><strong>${TFL[s]}</strong> ${opt} <span class="tf-ans-tag" id="tfans-${qId}-${s}" style="display:none;"></span></div>
+            <div class="tf-btns">
+              <button type="button" class="tf-btn" id="tfbtn-${qId}-${s}-T" onclick="selectP2(${idx}, ${s}, true)">Đúng</button>
+              <button type="button" class="tf-btn" id="tfbtn-${qId}-${s}-F" onclick="selectP2(${idx}, ${s}, false)">Sai</button>
+            </div></div>`).join('')}
+        </div>${solBlock(qId, q)}</div>`;
+      nav += `<div class="nav-dot" id="nav-${qId}" onclick="scrollToQ('${qId}')">${secRoman('p2')}.${idx + 1}</div>`;
+    });
+    nav += `</div>`;
+  }
+  if (P3.length) {
+    html += secHeader('p3', `Câu trắc nghiệm trả lời ngắn (${fmt(maxP3)} điểm)`,
+      `Thí sinh trả lời từ câu 1 đến câu ${P3.length}. Điền kết quả số vào ô trống tương ứng (${fmt(SC.sa)} điểm/câu).`);
+    nav += `<div class="nav-group-title">Phần ${secRoman('p3')} (1–${P3.length})</div><div class="nav-grid">`;
+    P3.forEach((q, idx) => {
+      const qId = `p3-q${idx}`;
+      html += `<div class="q-card" id="${qId}">${head(qId, idx, 'p3')}${body(q)}
+        <div class="sa-box"><label for="sa-${qId}" style="font-weight:600;">Đáp số:</label>
+          <input type="text" class="sa-input" id="sa-${qId}" placeholder="Nhập kết quả..." oninput="inputP3(${idx}, this.value)">
+          <span class="sa-feedback" id="safb-${qId}"></span></div>${solBlock(qId, q)}</div>`;
+      nav += `<div class="nav-dot" id="nav-${qId}" onclick="scrollToQ('${qId}')">${secRoman('p3')}.${idx + 1}</div>`;
+    });
+    nav += `</div>`;
+  }
+  if (P4.length) {
+    html += secHeader('p4', `Tự luận`, `Thí sinh trình bày lời giải vào giấy (có thể ghi tóm tắt vào ô bên dưới). Phần này giáo viên chấm.`);
+    nav += `<div class="nav-group-title">Phần ${secRoman('p4')} (1–${P4.length})</div><div class="nav-grid">`;
+    P4.forEach((q, idx) => {
+      const qId = `p4-q${idx}`;
+      html += `<div class="q-card" id="${qId}">${head(qId, idx, 'p4')}${body(q)}
+        <textarea class="essay-box" id="es-${qId}" placeholder="Ghi tóm tắt bài làm..." oninput="inputP4(${idx}, this.value)"></textarea>${solBlock(qId, q)}</div>`;
+      nav += `<div class="nav-dot" id="nav-${qId}" onclick="scrollToQ('${qId}')">${secRoman('p4')}.${idx + 1}</div>`;
+    });
+    nav += `</div>`;
+  }
+  document.getElementById('questionsRoot').innerHTML = html;
+  document.getElementById('navRoot').innerHTML = nav;
+}
+
+function applyStateToUI() {
+  userState.p1.forEach((v, i) => { for (let o = 0; o < 4; o++) { const el = document.getElementById(`opt-p1-q${i}-${o}`); if (el) el.classList.toggle('selected', v === o); } });
+  userState.p2.forEach((arr, i) => arr.forEach((v, s) => {
+    document.getElementById(`tfbtn-p2-q${i}-${s}-T`).classList.toggle('active-true', v === true);
+    document.getElementById(`tfbtn-p2-q${i}-${s}-F`).classList.toggle('active-false', v === false);
+  }));
+  userState.p3.forEach((v, i) => { document.getElementById(`sa-p3-q${i}`).value = v; });
+  userState.p4.forEach((v, i) => { document.getElementById(`es-p4-q${i}`).value = v; });
+  updateProgress();
+}
+
+function scrollToQ(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function toggleSol(qId) { const b = document.getElementById('sol-' + qId); if (b) b.classList.toggle('open'); }
+let allOpen = false;
+function toggleAllSol() {
+  allOpen = !allOpen;
+  document.querySelectorAll('.sol-box').forEach(b => b.classList.toggle('open', allOpen));
+}
+
+function updateProgress() {
+  let done = 0;
+  const mark = (id, on) => { const n = document.getElementById(id); if (n && !submitted) n.classList.toggle('done', on); if (on) done++; };
+  userState.p1.forEach((v, i) => mark(`nav-p1-q${i}`, v !== null));
+  userState.p2.forEach((a, i) => mark(`nav-p2-q${i}`, a.some(x => x !== null)));
+  userState.p3.forEach((v, i) => mark(`nav-p3-q${i}`, String(v).trim() !== ''));
+  userState.p4.forEach((v, i) => mark(`nav-p4-q${i}`, String(v).trim() !== ''));
+  document.getElementById('doneCount').textContent = done;
+  return done;
+}
+
+function selectP1(q, o) {
+  if (submitted) return;
+  userState.p1[q] = (userState.p1[q] === o) ? null : o;   // bấm lần nữa để bỏ chọn
+  for (let i = 0; i < 4; i++) document.getElementById(`opt-p1-q${q}-${i}`).classList.toggle('selected', userState.p1[q] === i);
+  updateProgress(); saveState();
+}
+function selectP2(q, s, val) {
+  if (submitted) return;
+  userState.p2[q][s] = (userState.p2[q][s] === val) ? null : val;
+  const v = userState.p2[q][s];
+  document.getElementById(`tfbtn-p2-q${q}-${s}-T`).classList.toggle('active-true', v === true);
+  document.getElementById(`tfbtn-p2-q${q}-${s}-F`).classList.toggle('active-false', v === false);
+  updateProgress(); saveState();
+}
+function inputP3(q, val) { if (submitted) return; userState.p3[q] = val; updateProgress(); saveState(); }
+function inputP4(q, val) { if (submitted) return; userState.p4[q] = val; updateProgress(); saveState(); }
+
+/* ---------------- Thời gian ---------------- */
+function startTimer() {
+  clearInterval(timerInterval);
+  const timerEl = document.getElementById('timerText'), pill = document.getElementById('timerPill');
+  const tick = () => {
+    if (submitted) return;
+    const left = (deadline - Date.now()) / 1000;
+    timerEl.textContent = fmtTime(left);
+    pill.classList.toggle('timer-warn', left <= 300);
+    if (left <= 0) { clearInterval(timerInterval); submitExam(true); }
+  };
+  tick();
+  timerInterval = setInterval(tick, 1000);
+}
+
+/* ---------------- Chấm điểm ---------------- */
+function normalizeNumStr(s) {
+  return String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/,/g, '.');
+}
+function isShortAnsMatch(userVal, targetVal) {
+  const u = normalizeNumStr(userVal), t = normalizeNumStr(targetVal);
+  if (!u) return false;
+  if (u === t) return true;
+  const nu = Number(u), nt = Number(t);
+  return !Number.isNaN(nu) && !Number.isNaN(nt) && Math.abs(nu - nt) < 1e-9;
+}
+function setStatus(qId, text, cls) {
+  const st = document.getElementById('st-' + qId), nav = document.getElementById('nav-' + qId);
+  st.textContent = text; st.className = 'q-status show ' + cls;
+  nav.classList.remove('done'); nav.classList.add(cls.replace('st-', 'res-'));
+  const b = document.getElementById('btn-sol-' + qId); if (b) b.style.display = 'inline-flex';
+}
+
+function submitExam(auto = false, silent = false) {
+  if (submitted) return;
+  const done = updateProgress();
+  if (!auto) {
+    const msg = done < totalQ ? `Bạn mới hoàn thành ${done}/${totalQ} câu. Bạn có chắc chắn muốn nộp bài ngay bây giờ?`
+                              : `Bạn đã hoàn thành ${totalQ}/${totalQ} câu. Xác nhận nộp bài?`;
+    if (!confirm(msg)) return;
+  }
+  submitted = true;
+  clearInterval(timerInterval);
+  const spent = Math.min(M.duration * 60, (Math.min(Date.now(), deadline) - startedAt) / 1000);
+  document.getElementById('submitBtn').style.display = 'none';
+  document.getElementById('resetBtn').style.display = 'inline-flex';
+  document.querySelectorAll('.sa-input, .essay-box').forEach(el => el.disabled = true);
+
+  const key = [];
+  let c1 = 0;
+  P1.forEach((q, i) => {
+    const qId = `p1-q${i}`, ch = userState.p1[i], corr = q.answer;
+    for (let o = 0; o < 4; o++) {
+      const el = document.getElementById(`opt-${qId}-${o}`);
+      if (o === corr) el.classList.add('correct'); else if (o === ch) el.classList.add('wrong');
+    }
+    if (ch !== null && ch === corr) { c1++; setStatus(qId, `Đúng (+${fmt(SC.mc)}đ)`, 'st-ok'); }
+    else setStatus(qId, ch === null ? 'Bỏ trống (0đ)' : 'Sai (0đ)', 'st-err');
+    key.push({ n: `${secRoman('p1')}.${i + 1}`, a: corr >= 0 ? LETTERS[corr] : '?', u: ch === null ? '–' : LETTERS[ch], ok: ch === corr });
+  });
+  let s2 = 0, full2 = 0;
+  P2.forEach((q, i) => {
+    const qId = `p2-q${i}`;
+    let right = 0;
+    q.answers.forEach((a, s) => {
+      const u = userState.p2[i][s];
+      const tag = document.getElementById(`tfans-${qId}-${s}`);
+      tag.style.display = 'inline-block'; tag.textContent = 'Đáp án: ' + (a ? 'Đúng' : 'Sai');
+      if (u === a) { right++; document.getElementById(`tfrow-${qId}-${s}`).classList.add('tf-correct'); }
+      else document.getElementById(`tfrow-${qId}-${s}`).classList.add('tf-wrong');
+    });
+    const pts = SC.tf[right]; s2 += pts; if (right === 4) full2++;
+    setStatus(qId, `Đúng ${right}/4 ý (+${fmt(pts)}đ)`, right === 4 ? 'st-ok' : (right > 0 ? 'st-part' : 'st-err'));
+    key.push({ n: `${secRoman('p2')}.${i + 1}`, a: q.answers.map((a, s) => TFL[s][0] + (a ? 'Đ' : 'S')).join(' '),
+      u: userState.p2[i].map((v, s) => TFL[s][0] + (v === null ? '–' : (v ? 'Đ' : 'S'))).join(' '), ok: right === 4 });
+  });
+  let c3 = 0;
+  P3.forEach((q, i) => {
+    const qId = `p3-q${i}`, inp = document.getElementById(`sa-${qId}`), fb = document.getElementById(`safb-${qId}`);
+    const ok = isShortAnsMatch(userState.p3[i], q.answer);
+    if (ok) { c3++; inp.classList.add('sa-correct'); fb.innerHTML = '<span style="color:var(--success);">✓ Chính xác!</span>'; setStatus(qId, `Đúng (+${fmt(SC.sa)}đ)`, 'st-ok'); }
+    else { inp.classList.add('sa-wrong'); fb.innerHTML = `<span style="color:var(--danger);">✗ Đáp án đúng: <strong>${q.answer}</strong></span>`; setStatus(qId, 'Sai (0đ)', 'st-err'); }
+    key.push({ n: `${secRoman('p3')}.${i + 1}`, a: q.answer, u: String(userState.p3[i]).trim() || '–', ok });
+  });
+  P4.forEach((q, i) => setStatus(`p4-q${i}`, 'Giáo viên chấm', 'st-part'));
+
+  const s1 = c1 * SC.mc, s3 = c3 * SC.sa, total = s1 + s2 + s3;
+  const who = document.getElementById('studentName').value.trim();
+  document.getElementById('resultWho').textContent = who ? '— ' + who : '';
+  document.getElementById('totalScoreText').textContent = `${fmt(total)} / ${fmt(maxAuto)} điểm`;
+  document.getElementById('essayNote').textContent = P4.length ? `Chưa tính ${P4.length} câu tự luận (giáo viên chấm).` : '';
+  document.getElementById('timeSpentText').textContent = 'Thời gian làm bài: ' + fmtTime(spent);
+  let bd = '';
+  if (P1.length) bd += `<div class="breakdown-box"><strong>Phần ${secRoman('p1')} (TN 4 lựa chọn):</strong><br>${c1}/${P1.length} câu — <strong>${fmt(s1)} đ</strong></div>`;
+  if (P2.length) bd += `<div class="breakdown-box"><strong>Phần ${secRoman('p2')} (TN Đúng/Sai):</strong><br>${full2}/${P2.length} câu trọn điểm — <strong>${fmt(s2)} đ</strong></div>`;
+  if (P3.length) bd += `<div class="breakdown-box"><strong>Phần ${secRoman('p3')} (Trả lời ngắn):</strong><br>${c3}/${P3.length} câu — <strong>${fmt(s3)} đ</strong></div>`;
+  document.getElementById('scoreBreakdown').innerHTML = bd;
+  document.getElementById('keyWrap').innerHTML = `<table class="key-table"><tr><th>Câu</th><th>Đáp án</th><th>Bài làm</th><th></th></tr>${
+    key.map(k => `<tr><td>${k.n}</td><td><strong>${k.a}</strong></td><td>${k.u}</td><td class="${k.ok ? 'key-ok' : 'key-err'}">${k.ok ? '✓' : '✗'}</td></tr>`).join('')}</table>`;
+  const banner = document.getElementById('resultBanner');
+  banner.classList.add('show');
+  saveState();
+  if (!silent) banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function toggleKey() { const k = document.getElementById('keyWrap'); k.style.display = k.style.display === 'none' ? 'block' : 'none'; }
+
+function resetExam() {
+  if (!confirm('Bạn muốn xóa toàn bộ bài làm hiện tại và làm lại từ đầu?')) return;
+  submitted = false; allOpen = false;
+  userState = freshState();
+  startedAt = Date.now(); deadline = startedAt + M.duration * 60000;
+  document.getElementById('submitBtn').style.display = 'inline-flex';
+  document.getElementById('resetBtn').style.display = 'none';
+  document.getElementById('resultBanner').classList.remove('show');
+  document.getElementById('keyWrap').style.display = 'none';
+  renderExam(); applyStateToUI(); saveState(); startTimer();
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------------- Khởi động ---------------- */
+renderHeader();
+renderExam();
+(function init() {
+  const st = loadState();
+  if (st && st.s && st.s.p1 && st.s.p1.length === P1.length && st.s.p2.length === P2.length && st.s.p3.length === P3.length) {
+    userState = Object.assign(freshState(), st.s);
+    deadline = st.deadline; startedAt = st.startedAt;
+    document.getElementById('studentName').value = st.name || '';
+    document.getElementById('studentId').value = st.id || '';
+  } else {
+    startedAt = Date.now(); deadline = startedAt + M.duration * 60000;
+  }
+  applyStateToUI();
+  if (st && st.submitted) { document.getElementById('timerText').textContent = '00:00'; submitExam(true, true); }
+  else startTimer();
+  saveState();
+})();
+</script>
+</body>
+</html>

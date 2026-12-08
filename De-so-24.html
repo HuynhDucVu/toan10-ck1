@@ -1107,7 +1107,7 @@ function sessionId(renew) {
 function track(ev, msg) {
   if (!TRACK) return Promise.resolve();
   const name = document.getElementById('studentName').value.trim();
-  if (!name && ev !== 'error') return Promise.resolve();
+  if (!name) return Promise.resolve();
   if (submitted && ev !== 'help' && ev !== 'error') return Promise.resolve();
   if (name) trackStarted = true;
   const body = {
@@ -1147,9 +1147,16 @@ if (TRACK) {
     } else track('beat');
   });
   window.addEventListener('pagehide', () => { if (!submitted && trackStarted) track('leave'); });
-  const onErr = (m) => { if (errCount++ < 3) track('error', m); };
-  window.addEventListener('error', e => onErr((e.message || 'Lỗi') + (e.lineno ? ' (dòng ' + e.lineno + ')' : '')));
-  window.addEventListener('unhandledrejection', e => onErr('Lỗi: ' + (e.reason && e.reason.message || e.reason)));
+  // Chỉ báo lỗi của chính trang đề; bỏ lỗi do ứng dụng (Zalo, Facebook...) chèn vào trình duyệt
+  const laLoiNgoai = m => /zalo|jsv2|fbq|webkit\.messageHandlers|Script error/i.test(String(m));
+  const onErr = (m) => { if (!laLoiNgoai(m) && errCount++ < 3) track('error', m); };
+  window.addEventListener('error', e => {
+    const f = (e.filename || '').split('#')[0].split('?')[0];
+    const trang = location.href.split('#')[0].split('?')[0];
+    if (f && f !== trang && !/mathjax/i.test(f)) return;     // lỗi từ tệp khác (tiện ích, ứng dụng)
+    if (!f) return;                                           // lỗi không rõ nguồn: bỏ qua
+    onErr((e.message || 'Lỗi') + (e.lineno ? ' (dòng ' + e.lineno + ')' : ''));
+  });
   try { awayCount = parseInt(localStorage.getItem(STORE_KEY + ':away') || '0', 10) || 0; } catch (e) {}
 }
 

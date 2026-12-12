@@ -1228,110 +1228,109 @@ if (D.options.scoreUrl) document.getElementById('studentEmail').style.display = 
   saveState();
 })();
 </script>
-<!-- LAM-MOI: nút "Làm mới đề" + tự kiểm tra bản đề mới (dán trước </body> trong mau-de.html) -->
+<!-- LAM-MOI: nút "Làm mới đề" + tự kiểm tra bản đề mới trên web (không dùng cache) -->
 <script>
 (function () {
-  if (window.__lamMoiLoaded) return; window.__lamMoiLoaded = true;
-  var GAP_AUTO = 60000;      // tối thiểu 60 giây giữa hai lần tự tải lại
-  var CHECK_EVERY = 180000;  // 3 phút kiểm tra một lần
-  var running = false;
-
-  function dataText(txt) {
-    var k = 'const EXAM_DATA = ';
-    var i = txt.indexOf(k); if (i < 0) return null;
-    i += k.length;
-    var m = /\};\r?\n/.exec(txt.slice(i));
-    return m ? txt.slice(i, i + m.index + 1) : null;
+  var host = document.getElementById('submitBtn');
+  if (!host || document.getElementById('btn-lam-moi')) return;
+  function dataOf(html) {
+    var m = html.match(/const EXAM_DATA = (\{.*\});/);
+    return m ? m[1] : null;
   }
-  var mine = null;
-  (function () {
-    var ss = document.getElementsByTagName('script');
-    for (var i = 0; i < ss.length; i++) {
-      var t = ss[i].textContent || '';
-      if (!ss[i].src && t.indexOf('const EXAM_DATA = ') >= 0) { mine = dataText(t); break; }
-    }
-  })();
+  var cur = dataOf(document.documentElement.outerHTML);
+  var b = document.createElement('button');
+  b.id = 'btn-lam-moi';
+  b.type = 'button';
+  b.className = 'btn btn-outline';
+  b.title = 'Tải lại bản đề mới nhất từ web';
+  b.textContent = '🔄 Làm mới đề';
+  host.parentNode.insertBefore(b, host);
 
-  function nDone() {
-    var e = document.getElementById('doneCount');
-    return e ? (parseInt(e.textContent, 10) || 0) : 0;
-  }
-  function isSubmitted() { try { return !!submitted; } catch (e) { return false; } }
-
-  function say(msg, ok) {
-    var b = document.getElementById('lamMoiToast');
-    if (!b) {
-      b = document.createElement('div'); b.id = 'lamMoiToast';
-      b.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;padding:10px 18px;border-radius:10px;font:600 14px Segoe UI,Roboto,Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:90vw;text-align:center';
-      document.body.appendChild(b);
-    }
-    b.style.background = ok ? '#dcfce7' : '#fef3c7';
-    b.style.color = ok ? '#15803d' : '#b45309';
-    b.textContent = msg; b.style.display = 'block';
-    clearTimeout(b._t); b._t = setTimeout(function () { b.style.display = 'none'; }, 3500);
-  }
-
-  function reloadFresh() {
-    try { sessionStorage.setItem('lamMoi:t', String(Date.now())); } catch (e) {}
-    var u = location.pathname + '?v=' + Date.now() + location.hash;
-    location.replace(u);
-  }
-
-  function banner() {
-    if (document.getElementById('lamMoiBanner')) return;
-    var d = document.createElement('div'); d.id = 'lamMoiBanner';
-    d.style.cssText = 'position:sticky;top:0;z-index:9999;background:#fef3c7;border-bottom:2px solid #f59e0b;color:#92400e;padding:10px 14px;text-align:center;font:600 14px Segoe UI,Roboto,Arial,sans-serif';
-    d.innerHTML = 'Thầy vừa cập nhật đề. Bấm nút để tải đề mới (các câu em đã chọn được giữ lại). ';
-    var b = document.createElement('button');
-    b.textContent = 'Tải đề mới'; b.style.cssText = 'margin-left:8px;padding:6px 14px;border:0;border-radius:8px;background:#1e40af;color:#fff;font-weight:700;cursor:pointer';
-    b.onclick = reloadFresh; d.appendChild(b);
-    document.body.insertBefore(d, document.body.firstChild);
-  }
-
-  // manual = true: học sinh bấm nút; false: tự kiểm tra
-  function check(manual) {
-    if (running || !mine) return;
-    running = true;
-    fetch(location.pathname + '?_=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function (txt) {
-        var theirs = dataText(txt);
-        if (!theirs) throw new Error('no data');
-        if (theirs === mine) { if (manual) say('Đề đã là bản mới nhất ✓', true); return; }
-        // có bản mới
-        var last = 0; try { last = parseInt(sessionStorage.getItem('lamMoi:t'), 10) || 0; } catch (e) {}
-        if (manual) {
-          if (nDone() > 0 && !isSubmitted() && !confirm('Có bản đề mới. Tải lại trang, các câu đã chọn vẫn được giữ. Tiếp tục?')) return;
-          reloadFresh();
-        } else if (nDone() === 0 && !isSubmitted() && Date.now() - last > GAP_AUTO) {
-          reloadFresh();
-        } else if (!isSubmitted()) {
-          banner();
+  function kiemTra(hienThongBao) {
+    return fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (html) {
+        var moi = dataOf(html);
+        if (!moi || !cur) {
+          if (hienThongBao) alert('Không kiểm tra được bản đề mới.');
+          return;
+        }
+        if (moi === cur) {
+          b.textContent = '🔄 Làm mới đề';
+          if (hienThongBao) alert('Đề này đã là bản mới nhất.');
+          return;
+        }
+        b.textContent = '🔄 Có bản mới - bấm để cập nhật';
+        if (hienThongBao && confirm('Có bản đề mới. Tải lại trang? Bài làm đang dở vẫn được giữ nếu số câu không đổi.')) {
+          location.reload();
         }
       })
-      .catch(function () { if (manual) say('Không kiểm tra được (mất mạng?). Em thử lại nhé.', false); })
-      .then(function () { running = false; });
+      .catch(function () {
+        if (hienThongBao) alert('Không kết nối được để kiểm tra bản mới. Kiểm tra mạng rồi thử lại.');
+      });
   }
-
-  // nút trên thanh trên cùng
-  var hud = document.querySelector('.hud');
-  if (hud) {
-    var btn = document.createElement('button');
-    btn.className = 'btn btn-outline'; btn.id = 'lamMoiBtn';
-    btn.title = 'Tải bản đề mới nhất trước khi làm bài';
-    btn.innerHTML = '🔄<span class="lbl"> Làm mới đề</span>';
-    btn.onclick = function () { check(true); };
-    hud.insertBefore(btn, hud.firstChild);
-  }
-
-  // bỏ ?v=... khỏi thanh địa chỉ cho gọn
-  try { if (/[?&]v=\d+/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
-
-  setTimeout(function () { check(false); }, 800);
-  setInterval(function () { check(false); }, CHECK_EVERY);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(false); });
+  b.addEventListener('click', function () { kiemTra(true); });
+  kiemTra(false);
 })();
 </script>
+<!-- TAI-DE-PDF: ba nút lưu PDF sau khi nộp bài: đề kèm lời giải, bài làm, đề chưa làm -->
+<script>
+(function () {
+  var row = document.querySelector('#resultBanner .tool-row');
+  if (!row || row.querySelector('.btn-tai-de')) return;
+  var st = null;
+  var CSS_NHAN = '*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}' +
+    '.mc-opt.selected::after{content:" \\2190 b\\00e0i l\\00e0m";font-weight:700}' +
+    '.mc-opt.correct::after{content:" \\2713 \\0111\\00e1p \\00e1n \\0111\\00fang";font-weight:700}' +
+    '.mc-opt.wrong::after{content:" \\2717 sai";font-weight:700}' +
+    '.tf-row.tf-correct::after{content:" \\2713 \\0111\\00fang";font-weight:700}' +
+    '.tf-row.tf-wrong::after{content:" \\2717 sai";font-weight:700}' +
+    '#keyWrap{display:block!important}';
+  var CSS_CHUA = '*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}' +
+    '.mc-opt.selected,.mc-opt.correct,.mc-opt.wrong{background:none!important;border-color:#94a3b8!important}' +
+    '.mc-opt::after,.tf-row::after{content:none!important}' +
+    '.mc-opt .opt-letter{background:none!important;color:inherit!important}' +
+    '.tf-btn.active-true,.tf-btn.active-false{background:none!important;color:inherit!important;border-color:#94a3b8!important}' +
+    '.tf-row.tf-correct,.tf-row.tf-wrong{background:none!important}' +
+    '.sa-input.sa-correct,.sa-input.sa-wrong{background:none!important;border-color:#94a3b8!important}' +
+    '#resultBanner,.sol-box,#keyWrap,.q-status,.sa-feedback,.photo-list{display:none!important}';
 
+  function luuPDF(che) {
+    if (st) st.remove();
+    var daXoa = [];
+    if (che === 'chualam') {
+      document.querySelectorAll('.sa-input, .essay-box').forEach(function (el) {
+        daXoa.push([el, el.value]);
+        el.value = '';
+      });
+    }
+    st = document.createElement('style');
+    var css = che === 'chualam' ? CSS_CHUA : CSS_NHAN;
+    if (che === 'loigiai') css += '.sol-box{display:block!important}';
+    else if (che === 'bailam') css += '.sol-box{display:none!important}';
+    st.textContent = css;
+    document.head.appendChild(st);
+    window.addEventListener('afterprint', function done() {
+      window.removeEventListener('afterprint', done);
+      daXoa.forEach(function (p) { p[0].value = p[1]; });
+      if (st) { st.remove(); st = null; }
+    });
+    window.print();
+  }
+
+  function nut(label, che) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn-sol btn-tai-de';
+    b.style.marginTop = '0';
+    b.textContent = label;
+    b.addEventListener('click', function () { luuPDF(che); });
+    return b;
+  }
+  row.appendChild(nut('⬇ Đề kèm lời giải (PDF)', 'loigiai'));
+  row.appendChild(nut('⬇ Bài làm (PDF)', 'bailam'));
+  row.appendChild(nut('⬇ Đề chưa làm (PDF)', 'chualam'));
+})();
+</script>
 </body>
 </html>

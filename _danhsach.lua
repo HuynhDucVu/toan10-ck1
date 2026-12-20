@@ -341,7 +341,7 @@ return {
     ["school"] = "",
     ["source"] = "deso-8cae534e6387f93fe34097ee0bc3276e",
     ["subject"] = "Môn: TOÁN",
-    ["time"] = "20/12/2026 17:12",
+    ["time"] = "20/12/2026 18:00",
     ["title"] = "",
   },
   ["De-so-24.html"] = {

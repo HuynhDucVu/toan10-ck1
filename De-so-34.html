@@ -732,7 +732,7 @@ function emailHopLe(e) { return !e || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
 function linkBangDiem() {
   const SURL = D.options.scoreUrl, em = document.getElementById('studentEmail').value.trim();
   if (!SURL || !em) return '';
-  return SURL + '?xem=bangdiem&email=' + encodeURIComponent(em) +
+  return SURL + (SURL.indexOf('?') >= 0 ? '&' : '?') + 'xem=bangdiem&email=' + encodeURIComponent(em) +
     '&ten=' + encodeURIComponent(document.getElementById('studentName').value.trim());
 }
 function loadState() {
@@ -1102,9 +1102,9 @@ function sendScore(r) {
       if (lk) {
         st.appendChild(document.createElement('br'));
         st.appendChild(document.createTextNode('Bảng điểm các đề em đã làm được gửi về ' + payload.email + '. '));
-        const a = document.createElement('a'); a.href = lk; a.target = '_blank'; a.rel = 'noopener';
-        a.textContent = '📊 Xem bảng điểm của em'; a.style.fontWeight = '700';
-        st.appendChild(a);
+        const fr = document.createElement('iframe'); fr.src = lk; fr.title = 'Bảng điểm của em';
+        fr.style.cssText = 'display:block;width:100%;max-width:900px;height:460px;border:1px solid #cbd5e1;border-radius:10px;margin-top:8px;background:#fff';
+        st.appendChild(fr);
       }
     })
     .catch(() => { st.style.color = 'var(--danger)'; st.textContent = '✗ Chưa gửi được điểm (mất mạng?). Hãy chụp màn hình kết quả gửi giáo viên.'; });

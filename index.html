@@ -74,7 +74,7 @@ function applyDL() {
   document.querySelectorAll('.card[data-de]').forEach(c => {
     const el = c.querySelector('.dl');
     if (!el) return;
-    const n = DEM[c.dataset.de] || 0;
+    const n = (DEM[c.dataset.de] || DEM[c.dataset.de.replace(/\d+/, x => String(+x))] || 0);
     el.textContent = n ? 'Đã làm ' + n + ' lần' : 'Chưa làm';
     el.style.color = n ? '#15803d' : '#b45309';
     el.style.fontWeight = '700';
@@ -85,7 +85,7 @@ function hienDaLam() {
   try { em = ((JSON.parse(localStorage.getItem('de2html:hoso') || 'null') || {}).email || '').trim(); } catch (e) {}
   if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return;
   const cb = 'dadoiCb' + Date.now();
-  window[cb] = (d) => { DEM = (d && d.dem) || {}; applyDL(); delete window[cb]; };
+  window[cb] = (d) => { DEM = {}; Object.keys((d && d.dem) || {}).forEach(k => { DEM[k.replace(/\d+/, x => String(+x))] = d.dem[k]; }); applyDL(); delete window[cb]; };
   const s = document.createElement('script');
   s.src = DIEM_URL + '&xem=dadoi&email=' + encodeURIComponent(em) + '&callback=' + cb;
   s.onerror = () => { delete window[cb]; };

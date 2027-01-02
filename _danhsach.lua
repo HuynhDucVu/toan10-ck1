@@ -821,7 +821,7 @@ return {
     ["school"] = "",
     ["source"] = "deso-8c57ed5b24702e9b9878d8213086e4c7",
     ["subject"] = "Môn: TOÁN",
-    ["time"] = "02/01/2027 19:55",
+    ["time"] = "02/01/2027 19:57",
     ["title"] = "",
   },
   ["De-so-56.html"] = {
